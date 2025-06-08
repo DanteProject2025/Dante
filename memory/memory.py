@@ -15,10 +15,8 @@ CHROMA_DIR = os.path.join(os.path.dirname(__file__), "chroma_db")
 EMBEDDING_MODEL_NAME = "all-MiniLM-L6-v2"
 # ─────────────────────────────────────────────────────────────
 
-# Initialize (or connect to) ChromaDB client using the new "chroma_api_impl" key:
-_chroma_client = chromadb.Client(
-    Settings(chroma_api_impl="duckdb+parquet", persist_directory=CHROMA_DIR)
-)
+# Initialize (or connect to) ChromaDB client using SQLite persistence:
+_chroma_client = chromadb.Client(Settings(persist_directory=CHROMA_DIR))
 
 # Create (or get) a collection named "memory_store"
 try:
