@@ -28,6 +28,24 @@ except chromadb.errors.NotFoundError:
 _embedder = SentenceTransformer(EMBEDDING_MODEL_NAME)
 
 
+def _normalize_metadata(metadata: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Convert any list values in metadata to comma‑separated strings,
+    and ensure all values are primitives (str, int, float, bool, or None).
+    """
+    normalized = {}
+    for key, value in metadata.items():
+        if isinstance(value, list):
+            # Join list items into a single string
+            normalized[key] = ", ".join(map(str, value))
+        elif isinstance(value, (str, int, float, bool)) or value is None:
+            normalized[key] = value
+        else:
+            # Fallback: convert other types to string
+            normalized[key] = str(value)
+    return normalized
+
+
 def ingest_documents(docs: List[Dict[str, Any]]) -> None:
     """
     Ingests a list of documents into Chroma. Each document dict must have:
@@ -43,7 +61,10 @@ def ingest_documents(docs: List[Dict[str, Any]]) -> None:
     for doc in docs:
         doc_id = doc["id"]
         doc_text = doc["text"]
+        # Extract metadata, then normalize
         metadata = {k: v for k, v in doc.items() if k not in ("id", "text")}
+        metadata = _normalize_metadata(metadata)
+
         ids.append(doc_id)
         texts.append(doc_text)
         metadatas.append(metadata)
