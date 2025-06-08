@@ -1,6 +1,7 @@
 import ollama
 from memory.memory import ingest_from_folder, collection  # Adjust if import paths differ
 
+
 model = 'mistral'
 
 def chat_with_model(prompt):
@@ -45,6 +46,11 @@ def main():
             break
         reply = agent.chat(user_input)
         print(f"AI: {reply}\n")
+
+    # After exit, summarize session
+    print("\nGenerating session summary...")
+    summary = agent.reflect_and_save_summary()
+    print(f"\nSession Summary:\n{summary}\n")
 
 if __name__ == "__main__":
     main()
