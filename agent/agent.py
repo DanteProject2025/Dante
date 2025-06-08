@@ -6,6 +6,7 @@ from typing import List, Dict
 
 from memory.memory import query_similar, ingest_from_folder
 from history.history import load_history, append_to_history
+from reflection.reflection import summarize_session, save_summary
 
 # ─── CONFIG ──────────────────────────────────────────────────
 MODEL_NAME = "mistral"
@@ -69,6 +70,11 @@ class Agent:
         # 3. Finally, add the new user query
         messages.append({"role": "user", "content": user_query})
         return messages
+    
+    def reflect_and_save_summary(self):
+        summary = summarize_session(self.history)
+        save_summary(summary)
+        return summary
 
     def chat(self, user_query: str) -> str:
         """
