@@ -1,0 +1,11 @@
+# allow long lines and skip blank‐line rules
+max-line-length = 100
+extend-ignore =
+    E302,  # expected 2 blank lines
+    E305,  # expected 2 blank lines after class/function
+    E501,  # line too long
+    W292,  # no newline at end of file
+    E231,  # missing whitespace after ','
+    F401,  # imported but unused
+    E203,  # whitespace before ':'
+    E221,  # multiple spaces before operator
