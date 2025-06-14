@@ -1,17 +1,13 @@
-# .flake8
 [flake8]
-# Allow up to 100 characters per line
 max-line-length = 100
-
-# Ignore style rules that Black/isort normally fix
 extend-ignore =
-    E501,  # line too long
-    E302,  # expected 2 blank lines
-    E305,  # expected 2 blank lines after class/function
-    E203,  # whitespace before ':'
-    E231,  # missing whitespace after ','
-    E221,  # multiple spaces before operator
-    E402,  # module level import not at top of file
-    W292,  # no newline at end of file
-    F401,  # imported but unused
-    F811   # redefinition of unused name
+    E501,
+    E302,
+    E305,
+    E203,
+    E231,
+    E221,
+    E402,
+    W292,
+    F401,
+    F811
