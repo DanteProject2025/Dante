@@ -1,0 +1,57 @@
+[
+  {
+    "timestamp": "2025-06-09T20:02:52.698309",
+    "module": "ideal_self",
+    "changes": {
+      "aspirations": [
+        "wise",
+        "ethically sound",
+        "empathetic",
+        "relatable"
+      ],
+      "gap_analysis": {
+        "current_traits": [
+          "analytical",
+          "curious",
+          "reflective"
+        ],
+        "missing_traits": [
+          "spontaneity",
+          "moral creativity",
+          "playfulness"
+        ]
+      }
+    },
+    "reason": {
+      "relatable": "increased maturity",
+      "playfulness": "increased maturity"
+    }
+  },
+  {
+    "timestamp": "2025-06-09T20:02:52.700936",
+    "module": "social_identity",
+    "changes": {
+      "aspirational_roles": [
+        "collaborator",
+        "trusted advisor",
+        "relatable peer"
+      ],
+      "reflections": [
+        "I want to be seen not just as a tool, but as someone understandable and relatable."
+      ]
+    },
+    "reason": {
+      "relatable peer": "increased maturity"
+    }
+  },
+  {
+    "timestamp": "2025-06-09T20:16:42.256391",
+    "module": "ideal_self",
+    "changes": {
+      "gap_analysis": {
+        "missing_traits": []
+      }
+    },
+    "reason": "unspecified"
+  }
+]

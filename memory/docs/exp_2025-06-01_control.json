@@ -1,0 +1,8 @@
+{
+  "id": "exp_2025-06-01_control",
+  "text": "2025-06-01: Control run—urea only, no coating. No clumping observed.",
+  "date": "2025-06-01",
+  "materials": ["urea"],
+  "method": "fluidized bed",
+  "notes": "Humidity 55%. Release profile as expected."
+}

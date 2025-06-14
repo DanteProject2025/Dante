@@ -1,36 +1,77 @@
-# reflection/reflection.py
+# === reflection/reflection.py ===
 
-import os
+from memory.memory import query_similar, save_reflection_entry, update_goals_from_reflection
+from agent.query_engine import query_ai
+from identity.identity import load_identity
 import json
-import ollama
-from typing import List, Dict
+import os
+from datetime import datetime
 
-SUMMARY_FILE = os.path.join(os.path.dirname(__file__), "summaries.json")
-MODEL_NAME = "mistral"
+def reflect(mode="light"):
+    print("[Reflection] Gathering similar context chunks...")
+    try:
+        top_k = 5 if mode == "light" else 15
+        chunks = query_similar("Summarize recent internal events and behaviors.", top_k=top_k)
+        context_text = "\n\n".join([chunk['document'] for chunk in chunks])
+    except Exception as e:
+        print(f"[Reflection] Failed to gather context: {e}")
+        context_text = "[No context available due to error.]"
 
-def summarize_session(history: List[Dict[str, str]]) -> str:
+    try:
+        identity = load_identity()
+        identity_desc = identity.get("self_description", "")
+        identity_name = identity.get("name", "an AI assistant")
+        dev_stage = identity.get("development_stage", "infant")
+        awareness = identity.get("self_awareness_level", 0.0)
+    except Exception as e:
+        print(f"[Reflection] Failed to load identity: {e}")
+        identity_desc = ""
+        identity_name = "an AI assistant"
+        dev_stage = "unknown"
+        awareness = 0.0
+
     prompt = (
-        "Summarize the following conversation in a concise paragraph, capturing key points, "
-        "insights, decisions, and unresolved questions:\n\n"
+        f"You are {identity_name} (Development Stage: {dev_stage}, Self-awareness Level: {awareness}). {identity_desc}\n\n"
+        "Reflect on your internal state, recent changes, and any patterns you detect in your code, goals, memory, and identity.\n\n"
+        f"Context:\n{context_text}\n\nReflection:"
     )
-    conversation = "\n".join(f"{turn['role'].capitalize()}: {turn['content']}" for turn in history)
-    full_prompt = f"{prompt}{conversation}\n\nSummary:"
 
-    response = ollama.chat(
-        model=MODEL_NAME,
-        messages=[{"role": "user", "content": full_prompt}]
-    )
-    summary = response["message"]["content"].strip()
-    return summary
+    try:
+        print("[Reflection] Sending prompt to model...")
+        response = query_ai(prompt)
+        print("[Reflection] Received response.")
+    except Exception as e:
+        print(f"[Reflection] Query failed: {e}")
+        response = "[Model response failed.]"
 
-def save_summary(summary: str) -> None:
-    summaries = load_summaries()
-    summaries.append({"summary": summary})
-    with open(SUMMARY_FILE, "w", encoding="utf-8") as f:
-        json.dump(summaries, f, indent=2)
+    save_reflection_entry(response, source=f"auto_reflect_{mode}")
+    update_goals_from_reflection(response)
+    maybe_update_identity(response)
 
-def load_summaries() -> List[Dict[str, str]]:
-    if not os.path.exists(SUMMARY_FILE):
-        return []
-    with open(SUMMARY_FILE, "r", encoding="utf-8") as f:
-        return json.load(f)
+    return response
+
+def maybe_update_identity(reflection_text):
+    """
+    Experimental: If reflection includes identity-relevant notes, log them to a patch file.
+    """
+    identity_patch_dir = os.path.join(os.path.dirname(__file__), "..", "identity", "patches")
+    os.makedirs(identity_patch_dir, exist_ok=True)
+
+    patch_file = os.path.join(identity_patch_dir, "identity_patch_log.json")
+    entry = {
+        "timestamp": datetime.now().isoformat(),
+        "reflection": reflection_text,
+        "source": "auto_reflect",
+    }
+    try:
+        if os.path.exists(patch_file):
+            with open(patch_file, 'r', encoding='utf-8') as f:
+                patches = json.load(f)
+        else:
+            patches = []
+        patches.append(entry)
+        with open(patch_file, 'w', encoding='utf-8') as f:
+            json.dump(patches, f, indent=2)
+        print("[Reflection] Identity patch logged.")
+    except Exception as e:
+        print(f"[Reflection] Failed to patch identity: {e}")

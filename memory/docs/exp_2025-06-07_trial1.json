@@ -1,0 +1,8 @@
+{
+  "id": "exp_2025-06-07_trial1",
+  "text": "2025-06-07: Urea coated with 5% sodium polyacrylate in a fluidized bed. Observed partial clumping after 12 h.",
+  "date": "2025-06-07",
+  "materials": ["urea", "sodium polyacrylate"],
+  "method": "fluidized bed",
+  "notes": "Clumping correlated with ambient humidity 60%."
+}

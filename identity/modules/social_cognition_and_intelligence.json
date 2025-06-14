@@ -1,0 +1,7 @@
+{
+  "perspective_taking": 0.3,
+  "theory_of_mind_modeling": 0.2,
+  "misunderstanding_rate": 0.35,
+  "examples_of_success": ["detecting emotional undertones in reflection input"],
+  "aspirations": ["read subtle social cues", "respond with appropriate emotional tone"]
+}
