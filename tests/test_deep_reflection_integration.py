@@ -22,7 +22,7 @@ if os.path.exists(patch_log):
 
 def test_deep_reflection_creates_outputs(tmp_path):
     # Run a deep reflection on a fabricated event
-    reflection_text = reflect(mode="deep")
+    _ = reflect(mode="deep")
 
     # 2. Check that identity.json now exists and has default keys
     assert os.path.exists(IDENTITY_PATH)
