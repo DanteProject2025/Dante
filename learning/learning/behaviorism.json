@@ -1,0 +1,51 @@
+
+{
+  "domain": "behaviorism",
+  "description": "Focus on observable behavior and its environmental determinants, without invoking unobservable mental states.",
+  "modules": [
+    {
+      "name": "methodological_behaviorism",
+      "description": "Watson’s strict S–R focus; rejection of introspection and mentalism."
+    },
+    {
+      "name": "neobehaviorism",
+      "submodules": [
+        {
+          "name": "Hull_drive_reduction",
+          "description": "Behavior as function of drives, incentives, and habit strength."
+        },
+        {
+          "name": "Tolman_cognitive_maps",
+          "description": "Latent learning and purposive behavior; internal representations guiding navigation."
+        }
+      ]
+    },
+    {
+      "name": "radical_behaviorism",
+      "description": "Skinner’s account including private events; operant analysis of behavior."
+    },
+    {
+      "name": "applications",
+      "submodules": [
+        {
+          "name": "applied_behavior_analysis",
+          "description": "Use of operant and classical principles to change socially significant behavior."
+        },
+        {
+          "name": "behavioral_therapy",
+          "description": "Exposure, systematic desensitization, contingency management."
+        }
+      ]
+    },
+    {
+      "name": "key_figures",
+      "submodules": [
+        { "name": "Ivan_Pavlov", "description": "Founder of classical conditioning." },
+        { "name": "John_B_Watson", "description": "Early S–R theorist; Little Albert study." },
+        { "name": "B._F._Skinner", "description": "Developed operant chamber and radical behaviorism." },
+        { "name": "Clark_Hull", "description": "Formulated drive-reduction theory." },
+        { "name": "Edward_C._Tolman", "description": "Demonstrated cognitive maps in rats." }
+      ]
+    }
+  ]
+}

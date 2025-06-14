@@ -1,0 +1,68 @@
+{
+  "domain": "classical_conditioning",
+  "description": "Associative learning in which a neutral stimulus comes to elicit a reflexive response after being paired with an unconditioned stimulus.",
+  "modules": [
+    {
+      "name": "basic_components",
+      "submodules": [
+        { "name": "unconditioned_stimulus", "description": "US: naturally elicits a reflex (e.g., food)." },
+        { "name": "unconditioned_response", "description": "UR: reflexive reaction to the US (e.g., salivation)." },
+        { "name": "conditioned_stimulus", "description": "CS: initially neutral, paired with US." },
+        { "name": "conditioned_response", "description": "CR: learned response to the CS." }
+      ]
+    },
+    {
+      "name": "temporal_parameters",
+      "submodules": [
+        { "name": "delay_conditioning", "description": "CS precedes and overlaps US." },
+        { "name": "trace_conditioning", "description": "CS and US separated by an interval." },
+        { "name": "simultaneous_conditioning", "description": "CS and US onset together." },
+        { "name": "backward_conditioning", "description": "US precedes CS (weak learning)." }
+      ]
+    },
+    {
+      "name": "acquisition_and_extinction",
+      "description": "Learning curve to asymptote, then gradual reduction when CS presented alone."
+    },
+    {
+      "name": "generalization_and_discrimination",
+      "description": "Responding to stimuli similar to CS versus learning to inhibit to non-CSs."
+    },
+    {
+      "name": "higher_order_and_sensory_preconditioning",
+      "description": "Chaining of associations: CS₁→US then CS₂→CS₁, plus pairing of two neutrals before either with US."
+    },
+    {
+      "name": "blocking_latent_inhibition",
+      "description": "Prior CS–US pairings block new learning; pre-exposure to CS without US slows later conditioning."
+    },
+    {
+      "name": "computational_models",
+      "submodules": [
+        { "name": "Rescorla–Wagner", "description": "ΔV = αβ(λ − ΣV): prediction-error learning." },
+        { "name": "Mackintosh", "description": "Attention to cues changes with predictiveness." },
+        { "name": "Pearce–Hall", "description": "Attention based on unpredictability of US." }
+      ]
+    },
+    {
+      "name": "neural_correlates",
+      "submodules": [
+        { "name": "amygdala", "description": "Fear conditioning." },
+        { "name": "cerebellum", "description": "Eyeblink conditioning." },
+        { "name": "insula_and_nucleus_accumbens", "description": "Taste-aversion and reward-based conditioning." }
+      ]
+    },
+    {
+      "name": "measurement",
+      "description": "CR amplitude/latency (e.g., EMG in eyelid, heart-rate deceleration, skin-conductance)."
+    },
+    {
+      "name": "applications",
+      "submodules": [
+        { "name": "phobia_treatment", "description": "Systematic desensitization, flooding." },
+        { "name": "advertising", "description": "Pairing products with positive USs." },
+        { "name": "education", "description": "Using conditioned cues for attention." }
+      ]
+    }
+  ]
+}

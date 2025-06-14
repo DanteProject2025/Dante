@@ -1,0 +1,50 @@
+{
+  "domain": "modeling",
+  "description": "Observational (social) learning: acquiring behaviors by watching others.",
+  "modules": [
+    {
+      "name": "attention",
+      "description": "Selecting which models and behaviors to observe; influenced by salience and similarity."
+    },
+    {
+      "name": "retention",
+      "description": "Encoding observed behavior symbolically—mental rehearsal or imagery."
+    },
+    {
+      "name": "reproduction",
+      "description": "Translating mental images into overt action; motor skill and self-efficacy."
+    },
+    {
+      "name": "motivation",
+      "description": "Likelihood of imitation increases if model is rewarded or if observer expects reinforcement."
+    },
+    {
+      "name": "vicarious_reinforcement",
+      "description": "Learning about consequences by seeing models rewarded or punished."
+    },
+    {
+      "name": "social_cognitive_theory",
+      "description": "Bandura’s integration of cognitive, behavioral, and environmental determinants."
+    },
+    {
+      "name": "neural_basis",
+      "description": "Mirror neuron system (premotor cortex, inferior parietal), theory of mind networks."
+    },
+    {
+      "name": "developmental_variation",
+      "submodules": [
+        { "name": "infancy_to_childhood", "description": "Early imitation and deferred imitation." },
+        { "name": "adolescence", "description": "Peer and media models dominate." },
+        { "name": "adulthood", "description": "Selective modeling based on goals and values." }
+      ]
+    },
+    {
+      "name": "applications",
+      "submodules": [
+        { "name": "social_skills_training", "description": "Teaching prosocial behavior." },
+        { "name": "media_effects", "description": "Violence exposure and prosocial media." },
+        { "name": "safety_training", "description": "Demonstration of procedures." }
+      ]
+    }
+  ]
+}

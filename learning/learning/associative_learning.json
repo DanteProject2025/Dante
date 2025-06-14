@@ -1,0 +1,87 @@
+
+{
+  "domain": "associative_learning",
+  "description": "Learning by forming predictive relationships between stimuli or between actions and outcomes.",
+  "modules": [
+    {
+      "name": "classical_conditioning",
+      "submodules": [
+        {
+          "name": "basic_components",
+          "description": "US, UR, CS, CR; acquisition curves and asymptotes."
+        },
+        {
+          "name": "acquisition_and_extinction",
+          "description": "Rate and strength of learning; extinction, spontaneous recovery, renewal, reinstatement."
+        },
+        {
+          "name": "generalization_and_discrimination",
+          "description": "Responding to similar stimuli vs. learning to differentiate."
+        },
+        {
+          "name": "higher_order_and_second_order",
+          "description": "Chaining new CSs onto established CS–US associations."
+        },
+        {
+          "name": "blocking_and_overshadowing",
+          "description": "Prior learning blocks new associations; more salient CS captures associative strength."
+        },
+        {
+          "name": "latent_inhibition",
+          "description": "Pre-exposure to CS alone retards later conditioning."
+        },
+        {
+          "name": "contiguity_vs_contingency",
+          "description": "Temporal pairing vs. predictive value requirements for learning."
+        }
+      ]
+    },
+    {
+      "name": "operant_conditioning",
+      "submodules": [
+        {
+          "name": "reinforcement_and_punishment",
+          "description": "Positive/negative reinforcement; positive/negative punishment; primary vs. secondary reinforcers."
+        },
+        {
+          "name": "schedules_of_reinforcement",
+          "description": "FR, VR, FI, VI schedules and their effects on response rate, pattern, and resistance to extinction."
+        },
+        {
+          "name": "shaping_and_chaining",
+          "description": "Successive approximations; linking discrete behaviors into complex sequences."
+        },
+        {
+          "name": "stimulus_control",
+          "description": "Discriminative stimuli, generalization gradients, stimulus fading."
+        },
+        {
+          "name": "avoidance_and_escape_learning",
+          "description": "Acquisition of behaviors that prevent (avoidance) or terminate (escape) aversive events."
+        },
+        {
+          "name": "adjunctive_behaviors",
+          "description": "Interim or schedule-induced behaviors emerging under certain reinforcement schedules."
+        }
+      ]
+    },
+    {
+      "name": "computational_models",
+      "description": "Quantitative theories of how associations form and change.",
+      "submodules": [
+        {
+          "name": "Rescorla_Wagner",
+          "description": "Error-correction model predicting associative strength updates."
+        },
+        {
+          "name": "Pearce_Hall",
+          "description": "Attention-based modulation of cue associability."
+        },
+        {
+          "name": "Temporal_Difference",
+          "description": "Trial-to-trial learning via prediction errors over time."
+        }
+      ]
+    }
+  ]
+}

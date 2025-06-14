@@ -1,0 +1,55 @@
+{
+  "domain": "cognitive_psychology",
+  "description": "Study of internal mental processes underlying learning, memory, decision-making, and problem-solving.",
+  "modules": [
+    {
+      "name": "information_processing_model",
+      "description": "Encoding → storage → retrieval analogy to computer processing."
+    },
+    {
+      "name": "working_memory",
+      "submodules": [
+        { "name": "phonological_loop", "description": "Temporary storage of verbal information." },
+        { "name": "visuospatial_sketchpad", "description": "Temporary storage of visual/spatial data." },
+        { "name": "central_executive", "description": "Attention control, task coordination." },
+        { "name": "episodic_buffer", "description": "Integrates information across domains." }
+      ]
+    },
+    {
+      "name": "latent_learning",
+      "description": "Tolman’s rats form cognitive maps without visible reinforcement."
+    },
+    {
+      "name": "insight_learning",
+      "description": "Köhler’s chimps show sudden reorganization of problem elements."
+    },
+    {
+      "name": "cognitive_maps",
+      "description": "Mental representations of spatial layouts or conceptual relations."
+    },
+    {
+      "name": "schema_theory",
+      "description": "Frameworks organizing knowledge; influence on perception and inference."
+    },
+    {
+      "name": "connectionist_models",
+      "description": "Parallel distributed processing; learning via weight adjustments in networks."
+    },
+    {
+      "name": "attention_theories",
+      "submodules": [
+        { "name": "selective_attention", "description": "Filter models, early vs. late selection." },
+        { "name": "divided_attention", "description": "Dual-task performance and resource allocation." },
+        { "name": "sustained_attention", "description": "Vigilance and signal detection over time." }
+      ]
+    },
+    {
+      "name": "problem_solving_and_decision_making",
+      "submodules": [
+        { "name": "means_end_analysis", "description": "Breaking problems into subgoals." },
+        { "name": "heuristics_and_biases", "description": "Representativeness, availability, anchoring." },
+        { "name": "prospect_theory", "description": "Value function for gains vs. losses." }
+      ]
+    }
+  ]
+}

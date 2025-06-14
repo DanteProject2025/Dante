@@ -1,0 +1,62 @@
+{
+  "domain": "memory_types",
+  "description": "Classifications by duration, content, and awareness.",
+  "modules": [
+    {
+      "name": "sensory_memory",
+      "submodules": [
+        {
+          "name": "iconic_memory",
+          "description": "Visual register (~0.5 s)."
+        },
+        {
+          "name": "echoic_memory",
+          "description": "Auditory register (~2–4 s)."
+        },
+        {
+          "name": "haptic_memory",
+          "description": "Touch register (<1 s)."
+        }
+      ]
+    },
+    {
+      "name": "short_term_memory",
+      "description": "Working store for seconds; capacity limited, reliant on rehearsal."
+    },
+    {
+      "name": "long_term_memory",
+      "submodules": [
+        {
+          "name": "explicit_memory",
+          "submodules": [
+            {
+              "name": "semantic_memory",
+              "description": "Facts, concepts, general knowledge."
+            },
+            {
+              "name": "episodic_memory",
+              "description": "Personal events in context of time and place."
+            }
+          ]
+        },
+        {
+          "name": "implicit_memory",
+          "submodules": [
+            {
+              "name": "procedural_memory",
+              "description": "Skills and habits (e.g., riding a bike)."
+            },
+            {
+              "name": "priming",
+              "description": "Exposure influences response without conscious awareness."
+            },
+            {
+              "name": "classical_and_operant_conditioning_memory",
+              "description": "Learned associations influencing behavior."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

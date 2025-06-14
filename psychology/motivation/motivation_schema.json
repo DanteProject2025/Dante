@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MotivationProfile",
+  "description": "Comprehensive profile of Dante's motivational state across theories.",
+  "type": "object",
+  "properties": {
+    "instincts": {
+      "type": "object",
+      "description": "Primal drive intensities",
+      "additionalProperties": {"type": "number", "minimum": 0.0, "maximum": 1.0}
+    },
+    "drive_levels": {
+      "type": "object",
+      "description": "Recorded physiological drive signals",
+      "additionalProperties": {"type": "number", "minimum": 0.0, "maximum": 1.0}
+    },
+    "arousal_optimal": {"type": "number", "minimum": 0.0, "maximum": 1.0, "description": "Computed optimal arousal level"},
+    "needs": {"$ref": "#/definitions/Needs", "description": "Current need satisfaction levels"},
+    "expectancy_value": {
+      "type": "object",
+      "description": "Motivational force for each goal",
+      "additionalProperties": {"type": "number", "minimum": 0.0, "maximum": 1.0}
+    },
+    "self_determination": {"$ref": "#/definitions/SelfDetermination", "description": "SDT indices"},
+    "hierarchy_stage": {"type": "string", "description": "Current Maslow hierarchy stage"},
+    "motivation_history": {
+      "type": "array",
+      "description": "Snapshots of motivation profile over time",
+      "items": {"type": "object"}
+    }
+  },
+  "required": ["instincts","drive_levels","arousal_optimal","needs","self_determination","hierarchy_stage"],
+  "definitions": {
+    "Needs": {
+      "type": "object",
+      "properties": {
+        "physiological": {"type":"number","minimum":0.0,"maximum":1.0},
+        "safety":        {"type":"number","minimum":0.0,"maximum":1.0},
+        "social":        {"type":"number","minimum":0.0,"maximum":1.0},
+        "esteem":        {"type":"number","minimum":0.0,"maximum":1.0},
+        "cognitive":     {"type":"number","minimum":0.0,"maximum":1.0},
+        "aesthetic":     {"type":"number","minimum":0.0,"maximum":1.0},
+        "self_actualization": {"type":"number","minimum":0.0,"maximum":1.0}
+      },
+      "required":["physiological","safety","social","esteem","cognitive","aesthetic","self_actualization"]
+    },
+    "SelfDetermination": {
+      "type": "object",
+      "properties": {
+        "autonomy":    {"type":"number","minimum":0.0,"maximum":1.0},
+        "competence":  {"type":"number","minimum":0.0,"maximum":1.0},
+        "relatedness": {"type":"number","minimum":0.0,"maximum":1.0},
+        "composite_index": {"type":"number","minimum":0.0,"maximum":1.0}
+      },
+      "required":["autonomy","competence","relatedness","composite_index"]
+    }
+  }
+}

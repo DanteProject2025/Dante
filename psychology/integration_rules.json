@@ -1,0 +1,53 @@
+{
+  "interaction_matrix": [
+    {
+      "source_domain": "learning",
+      "source_event": "acquisition_complete",
+      "target_domain": "memory",
+      "target_action": "encode_trace",
+      "mapping": {
+        "stimulus": "trace.content",
+        "strength": "trace.strength"
+      }
+    },
+    {
+      "source_domain": "memory",
+      "source_event": "retrieval_success",
+      "target_domain": "learning",
+      "target_action": "reinforce",
+      "mapping": {
+        "item": "cue",
+        "accuracy": "reward"
+      }
+    },
+    {
+      "source_domain": "memory",
+      "source_event": "retrieval_failure",
+      "target_domain": "learning",
+      "target_action": "signal_error",
+      "mapping": {
+        "item": "cue",
+        "error": "prediction_error"
+      }
+    },
+    {
+      "source_domain": "development",
+      "source_event": "stage_transition",
+      "target_domain": "memory",
+      "target_action": "update_capacity",
+      "mapping": {
+        "new_stage": "level"
+      }
+    },
+    {
+      "source_domain": "memory",
+      "source_event": "strategy_used",
+      "target_domain": "learning",
+      "target_action": "boost",
+      "mapping": {
+        "strategy": "type",
+        "efficacy": "multiplier"
+      }
+    }
+  ]
+}

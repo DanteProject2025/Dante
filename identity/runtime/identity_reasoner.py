@@ -3,6 +3,23 @@ import pprint
 from identity.runtime.identity_loader import load_identity_modules
 from identity.runtime.identity_patcher import apply_patch
 
+from memory.structured_memory_loader import load_all_structured_memory
+
+structured_memory = load_all_structured_memory()
+
+def simulate_update_effects(proposed_patch: dict) -> dict:
+    """Use structured memory modules to evaluate identity patch impact."""
+    effect_log = {}
+    identity_links = proposed_patch.get("identity_link", [])
+    
+    for link in identity_links:
+        for domain, modules in structured_memory.items():
+            for name, module in modules.items():
+                domains = module.get("domains", [])
+                if isinstance(domains, list) and link in str(module):
+                    effect_log[link] = f"Modulated by {name} in {domain} domain"
+                    break
+    return effect_log
 
 def review_discrepancies():
     identity = load_identity_modules()

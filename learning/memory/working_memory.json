@@ -1,0 +1,53 @@
+
+{
+  "domain": "working_memory",
+  "description": "Temporary holding and manipulation of information for cognitive tasks.",
+  "modules": [
+    {
+      "name": "components",
+      "submodules": [
+        {
+          "name": "phonological_loop",
+          "description": "Holds verbal–auditory information; rehearsal buffer."
+        },
+        {
+          "name": "visuospatial_sketchpad",
+          "description": "Maintains visual and spatial data."
+        },
+        {
+          "name": "central_executive",
+          "description": "Directs attention, coordinates subsystems, manages goals."
+        },
+        {
+          "name": "episodic_buffer",
+          "description": "Integrates multimodal information into unitary episodes."
+        }
+      ]
+    },
+    {
+      "name": "capacity_and_duration",
+      "description": "Limited to ~7±2 items without rehearsal; decays in ~20–30 s."
+    },
+    {
+      "name": "serial_position_effect",
+      "submodules": [
+        {
+          "name": "primacy_effect",
+          "description": "Superior recall for first items (due to transfer to LTM)."
+        },
+        {
+          "name": "recency_effect",
+          "description": "Superior recall for last items (still in WM)."
+        }
+      ]
+    },
+    {
+      "name": "maintenance_rehearsal",
+      "description": "Simple repetition to keep information active."
+    },
+    {
+      "name": "executive_functions",
+      "description": "Updating, shifting, and inhibition processes enabling complex cognition."
+    }
+  ]
+}

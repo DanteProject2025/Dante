@@ -1,0 +1,124 @@
+{
+  "domain": "early_development",
+  "description": "From birth through early childhood: neural, cognitive, emotional, social, and motor milestones.",
+  "modules": [
+    {
+      "name": "neural_development",
+      "submodules": [
+        {
+          "name": "neurogenesis_and_migration",
+          "description": "Birth of neurons and their migration to cortical layers."
+        },
+        {
+          "name": "synaptogenesis_and_pruning",
+          "description": "Rapid formation of synapses followed by activity-dependent elimination."
+        },
+        {
+          "name": "myelination",
+          "description": "Insulation of axons improving transmission speed; continues into adolescence."
+        },
+        {
+          "name": "critical_periods",
+          "description": "Time windows when experience has outsized impact (e.g., vision, language)."
+        }
+      ]
+    },
+    {
+      "name": "perceptual_development",
+      "submodules": [
+        {
+          "name": "vision",
+          "description": "Contrast sensitivity, depth perception (visual cliff), face recognition."
+        },
+        {
+          "name": "hearing",
+          "description": "Phoneme discrimination, localization, preference for mother's voice."
+        },
+        {
+          "name": "intermodal_perception",
+          "description": "Integrating sight, sound, and touch (e.g., matching mouth movements to speech sounds)."
+        }
+      ]
+    },
+    {
+      "name": "motor_development",
+      "submodules": [
+        {
+          "name": "gross_motor_skills",
+          "description": "Head control, rolling, sitting, crawling, walking—guided by dynamic systems theory."
+        },
+        {
+          "name": "fine_motor_skills",
+          "description": "Reaching, grasping (palmar to pincer), drawing, self-feeding."
+        }
+      ]
+    },
+    {
+      "name": "cognitive_development",
+      "submodules": [
+        {
+          "name": "Piaget_sensorimotor",
+          "subsubmodules": [
+            { "name": "reflexive_schemes", "description": "Neonatal reflexes." },
+            { "name": "primary_circular_reactions", "description": "Repetition of own actions (sucking thumb)." },
+            { "name": "secondary_circular_reactions", "description": "Actions affecting external objects." },
+            { "name": "coordination_of_reactions", "description": "Intentional, goal-directed behavior." },
+            { "name": "tertiary_circular_reactions", "description": "Experimentation with new behaviors." },
+            { "name": "mental_representation", "description": "Internal images; deferred imitation; object permanence." }
+          ]
+        },
+        {
+          "name": "Vygotsky_social_cognition",
+          "subsubmodules": [
+            {
+              "name": "zone_of_proximal_development",
+              "description": "Difference between what a child can do alone vs. with help."
+            },
+            {
+              "name": "scaffolding",
+              "description": "Adult support tailored to the learner’s current level."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "language_acquisition",
+      "submodules": [
+        {
+          "name": "prelinguistic",
+          "description": "Crying, cooing, babbling."
+        },
+        {
+          "name": "first_words_and_grammar",
+          "description": "Holophrases, two-word telegraphic speech, overregularization errors."
+        }
+      ]
+    },
+    {
+      "name": "emotional_and_social_development",
+      "submodules": [
+        {
+          "name": "temperament",
+          "description": "Easy, difficult, slow-to-warm; interaction with caregiving (goodness-of-fit)."
+        },
+        {
+          "name": "attachment_phases",
+          "description": "Bowlby’s preattachment, attachment-in-the-making, clear-cut attachment, goal-corrected partnership."
+        },
+        {
+          "name": "basic_and_self-conscious_emotions",
+          "description": "Joy, anger, fear → embarrassment, pride, guilt; emotion regulation emerging."
+        },
+        {
+          "name": "social_referencing",
+          "description": "Using caregiver’s emotional cues to guide behavior."
+        },
+        {
+          "name": "play",
+          "description": "Solitary, parallel, associative play; role in cognitive and social learning."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "domain": "observational_learning",
+  "description": "Acquiring behaviors, attitudes, and emotional reactions by watching others.",
+  "modules": [
+    {
+      "name": "modeling_components",
+      "submodules": [
+        {
+          "name": "attention",
+          "description": "Selecting models and behaviors to observe."
+        },
+        {
+          "name": "retention",
+          "description": "Symbolic encoding and mental rehearsal."
+        },
+        {
+          "name": "reproduction",
+          "description": "Motor ability and self-efficacy to imitate."
+        },
+        {
+          "name": "motivation",
+          "description": "Expectancy of reinforcement or punishment."
+        }
+      ]
+    },
+    {
+      "name": "vicarious_reinforcement",
+      "description": "Learning from observed consequences of models’ actions."
+    },
+    {
+      "name": "social_cognitive_theory",
+      "description": "Bandura’s integration of cognitive, behavioral, and environmental factors."
+    },
+    {
+      "name": "mirror_neurons",
+      "description": "Neural substrates for action observation and imitation."
+    },
+    {
+      "name": "developmental_factors",
+      "submodules": [
+        {
+          "name": "age_effects",
+          "description": "Changes in modeling ability across the lifespan."
+        },
+        {
+          "name": "cultural_modulation",
+          "description": "Influences of cultural norms on observational learning."
+        },
+        {
+          "name": "media_exposure",
+          "description": "Impact of television, video games, social media."
+        }
+      ]
+    }
+  ]
+}

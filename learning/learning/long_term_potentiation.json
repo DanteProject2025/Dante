@@ -1,0 +1,57 @@
+{
+  "domain": "long_term_potentiation",
+  "description": "Hebbian synaptic plasticity underlying many forms of learning and memory.",
+  "modules": [
+    {
+      "name": "induction_mechanisms",
+      "submodules": [
+        {
+          "name": "NMDA_receptor_activation",
+          "description": "Mg²⁺ unblock and Ca²⁺ influx."
+        },
+        {
+          "name": "AMPA_receptor_trafficking",
+          "description": "Phosphorylation and membrane insertion."
+        }
+      ]
+    },
+    {
+      "name": "early_ltp_vs_late_ltp",
+      "description": "Post-translational vs. gene transcription–dependent phases."
+    },
+    {
+      "name": "stdp",
+      "description": "Spike-timing dependent plasticity rules."
+    },
+    {
+      "name": "regional_variants",
+      "submodules": [
+        {
+          "name": "hippocampal_ca1",
+          "description": "Schaffer collateral potentiation."
+        },
+        {
+          "name": "amygdala",
+          "description": "Emotionally modulated plasticity."
+        }
+      ]
+    },
+    {
+      "name": "molecular_pathways",
+      "submodules": [
+        {
+          "name": "CaMKII_MAPK_CREBs",
+          "description": "Kinase cascades and transcription factors."
+        }
+      ]
+    },
+    {
+      "name": "behavioral_correlates",
+      "description": "Spatial memory, fear conditioning, skill learning."
+    },
+    {
+      "name": "pathology",
+      "description": "Impairments in Alzheimer’s, stress, developmental disorders."
+    }
+  ]
+}

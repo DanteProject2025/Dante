@@ -1,0 +1,53 @@
+
+{
+  "domain": "memory_strategies",
+  "description": "Techniques to boost encoding, storage, and retrieval.",
+  "modules": [
+    {
+      "name": "mnemonics",
+      "submodules": [
+        {
+          "name": "acronyms",
+          "description": "Using initial letters (e.g., HOMES for Great Lakes)."
+        },
+        {
+          "name": "method_of_loci",
+          "description": "Placing items along a familiar route."
+        },
+        {
+          "name": "peg_word_system",
+          "description": "Linking items to a pre–memorized rhyme list."
+        },
+        {
+          "name": "keyword_method",
+          "description": "Imagery linking a foreign word to a similar-sounding native word."
+        }
+      ]
+    },
+    {
+      "name": "chunking",
+      "description": "Grouping information into larger, meaningful units (e.g., phone numbers)."
+    },
+    {
+      "name": "rehearsal",
+      "submodules": [
+        {
+          "name": "maintenance_rehearsal",
+          "description": "Rote repetition."
+        },
+        {
+          "name": "elaborative_rehearsal",
+          "description": "Linking new information to existing schemas."
+        }
+      ]
+    },
+    {
+      "name": "hierarchies",
+      "description": "Tree-like organization from broad to narrow categories."
+    },
+    {
+      "name": "spacing_effect",
+      "description": "Distributing study over time for better long-term retention."
+    }
+  ]
+}

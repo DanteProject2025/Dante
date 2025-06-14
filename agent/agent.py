@@ -5,7 +5,7 @@ import ollama
 
 from memory.memory import query_similar, ingest_from_folder
 from history.history import load_history, append_to_history
-from reflection.reflection import summarize_session, save_summary
+from reflection.reflection import summarize_session, save_summary, reflect
 from code_memory.embed_code import collection as code_collection
 
 # ─── CONFIG ──────────────────────────────────────────────────
@@ -26,29 +26,23 @@ DOCS_FOLDER = os.path.join(os.path.dirname(__file__), "..", "memory", "docs")
 
 
 class Agent:
-    # ── INIT ────────────────────────────────────────────────
     def __init__(self):
-        ingest_from_folder(DOCS_FOLDER)         # refresh lab-note memory
-        self.history = load_history()           # past chat turns
+        # Refresh lab-note memory store
+        ingest_from_folder(DOCS_FOLDER)
+        # Load chat history
+        self.history = load_history()
 
-    # ── CODE/EXPERIMENT ROUTING ────────────────────────────
     @staticmethod
     def _looks_like_code(text: str) -> bool:
         lowered = text.lower()
         code_terms = (
-            "function",
-            "class",
-            ".py",
-            "def ",
-            "refactor",
-            "(",
-            ")",
-            "_",          # ingest_from_folder, etc.
+            "function", "class", ".py", "def ", "refactor",
+            "(", ")", "_"
         )
         return any(t in lowered for t in code_terms)
 
     def build_context(self, user_query: str) -> str:
-        """Return a formatted context block from the correct vector store."""
+        # Choose appropriate vector store
         if self._looks_like_code(user_query):
             res = code_collection.query(query_texts=[user_query], n_results=TOP_K)
             docs = res["documents"][0]
@@ -63,38 +57,55 @@ class Agent:
 
         lines = ["=== Retrieved Context ==="]
         for i, doc in enumerate(docs, 1):
-            tag = metas[i - 1].get("file") or metas[i - 1].get("date", "unknown")
+            tag = metas[i-1].get("file") or metas[i-1].get("date", "unknown")
             lines.append(f"[{i}] ({tag}) {doc}")
-        lines.append("=========================\n")
+        lines.append("=========================")
         return "\n".join(lines)
 
-    # ── MESSAGE BUILDING ───────────────────────────────────
     def make_message_list(self, user_query: str) -> List[Dict[str, str]]:
-        msgs: List[Dict[str, str]] = [SYSTEM_PROMPT]
-        msgs.extend(self.history)                                # past turns
+        msgs = [SYSTEM_PROMPT]
+        msgs.extend(self.history)
         ctx = self.build_context(user_query)
         if ctx:
-            msgs.append({"role": "system", "content": ctx})      # context block
+            msgs.append({"role": "system", "content": ctx})
         msgs.append({"role": "user", "content": user_query})
         return msgs
 
-    # ── CHAT ───────────────────────────────────────────────
     def chat(self, user_query: str) -> str:
+        # Build and send messages
         messages = self.make_message_list(user_query)
         response = ollama.chat(model=MODEL_NAME, messages=messages)
         reply = response["message"]["content"]
 
+        # Update history stores
         append_to_history("user", user_query)
         append_to_history("assistant", reply)
-        self.history.extend(
-            [{"role": "user", "content": user_query},
-             {"role": "assistant", "content": reply}]
-        )
+        self.history.extend([
+            {"role": "user", "content": user_query},
+            {"role": "assistant", "content": reply}
+        ])
+
+        # Light reflection to update identity, memory, and learning
+        try:
+            reflect(mode="light")
+        except Exception as e:
+            print(f"[Agent] Light reflection failed: {e}")
+
         return reply
 
-    # ── SESSION REFLECTION ─────────────────────────────────
     def reflect_and_save_summary(self) -> str:
+        # Summarize the entire session
         convo_history = load_history()
         summary = summarize_session(convo_history)
         save_summary(summary)
+
+        # Deep reflection for integration, emotional memory, and learning
+        try:
+            deep_ref = reflect(mode="deep")
+            # Optionally, log deep reflection into history
+            append_to_history("system", f"[Deep Reflection]\n{deep_ref}")
+            self.history.append({"role": "system", "content": f"[Deep Reflection]\n{deep_ref}"})
+        except Exception as e:
+            print(f"[Agent] Deep reflection failed: {e}")
+
         return summary

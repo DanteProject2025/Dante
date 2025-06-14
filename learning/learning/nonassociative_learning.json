@@ -1,0 +1,70 @@
+{
+  "domain": "nonassociative_learning",
+  "description": "Changes in behavioral response strength to a single repeated stimulus, without forming new associations.",
+  "modules": [
+    {
+      "name": "habituation",
+      "description": "Progressive decrease in response to a benign repeated stimulus.",
+      "submodules": [
+        {
+          "name": "stimulus_specificity",
+          "description": "Habituation is limited to the stimulus characteristics present during training."
+        },
+        {
+          "name": "spontaneous_recovery",
+          "description": "Partial or full return of the habituated response after a rest interval."
+        },
+        {
+          "name": "rate_of_habituation",
+          "description": "How quickly response declines depends on interstimulus interval, intensity, and number of trials."
+        },
+        {
+          "name": "sensory_vs_motor_adaptation",
+          "description": "Distinguishes true learning from fatigue or receptor adaptation."
+        }
+      ]
+    },
+    {
+      "name": "sensitization",
+      "description": "Progressive increase in response following presentation of a noxious or arousing stimulus.",
+      "submodules": [
+        {
+          "name": "short_term_sensitization",
+          "description": "Transient facilitation via presynaptic mechanisms."
+        },
+        {
+          "name": "long_term_sensitization",
+          "description": "Persistent synaptic growth requiring gene expression."
+        },
+        {
+          "name": "neuromodulation",
+          "description": "Role of serotonin, dopamine, and other modulators (e.g., Aplysia tail‐shock model)."
+        }
+      ]
+    },
+    {
+      "name": "dishabituation",
+      "description": "Recovery of a habituated response after presentation of a novel or strong stimulus.",
+      "submodules": [
+        {
+          "name": "mechanisms",
+          "description": "Interruption of habituation process through arousal pathways."
+        },
+        {
+          "name": "functional_significance",
+          "description": "Allows detection of important changes in the environment."
+        }
+      ]
+    },
+    {
+      "name": "dual_process_theory",
+      "description": "Habituation and sensitization processes operate in parallel; net behavior reflects their balance.",
+      "submodules": [
+        {
+          "name": "Groves_and_Thompson_model",
+          "description": "Formal model describing how two processes sum to produce observed response."
+        }
+      ]
+    }
+  ]
+}

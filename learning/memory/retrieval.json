@@ -1,0 +1,70 @@
+
+{
+  "domain": "retrieval",
+  "description": "Mechanisms by which stored information is accessed.",
+  "modules": [
+    {
+      "name": "recall",
+      "submodules": [
+        {
+          "name": "free_recall",
+          "description": "Retrieve without cues."
+        },
+        {
+          "name": "cued_recall",
+          "description": "Retrieve with specific prompts."
+        },
+        {
+          "name": "serial_recall",
+          "description": "Recall in exact order."
+        }
+      ]
+    },
+    {
+      "name": "recognition",
+      "description": "Identifying previously encountered items; easier than recall."
+    },
+    {
+      "name": "relearning",
+      "description": "Savings in time/effort on second learning trial."
+    },
+    {
+      "name": "retrieval_cues",
+      "submodules": [
+        {
+          "name": "context_dependent_memory",
+          "description": "External environment matches encoding context."
+        },
+        {
+          "name": "state_dependent_memory",
+          "description": "Internal states (e.g., mood, drug state) match at encoding and retrieval."
+        },
+        {
+          "name": "mnemonic_cues",
+          "description": "Purposefully created prompts (e.g., acronyms)."
+        }
+      ]
+    },
+    {
+      "name": "interference",
+      "submodules": [
+        {
+          "name": "proactive_interference",
+          "description": "Old information disrupts new learning."
+        },
+        {
+          "name": "retroactive_interference",
+          "description": "New information disrupts old memories."
+        }
+      ]
+    },
+    {
+      "name": "encoding_specificity",
+      "description": "Match between encoding and retrieval conditions enhances performance."
+    },
+    {
+      "name": "tip_of_the_tongue",
+      "description": "Temporary retrieval failure with partial recall."
+    }
+  ]
+}

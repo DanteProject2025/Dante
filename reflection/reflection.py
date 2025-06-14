@@ -1,77 +1,444 @@
 # === reflection/reflection.py ===
+"""
+Reflection engine: gathers context, prompts AI, and integrates across modules.
+Supports 'light' and 'deep' modes with multi-faceted updates to identity, memory, learning,
+personality, motivation, attitude, and emotion subsystems.
+"""
+import memory.memory as memory_module
+import os
+import json
+import logging
+from datetime import datetime, timezone
+from typing import List, Dict, Optional, Any
 
-from memory.memory import query_similar, save_reflection_entry, update_goals_from_reflection
+from memory.memory import (
+    query_similar,
+    save_reflection_entry,
+    update_goals_from_reflection,
+    save_emotional_trace
+)
+from learning.learning import adjust_learning_parameters
 from agent.query_engine import query_ai
 from identity.identity import load_identity
-import json
-import os
-from datetime import datetime
+from integration_rules import load_integration_rules, apply_rule_to_identity
+from psychology.personality.personality import integrate_personality
+from psychology.motivation.motivation import integrate_motivation
+from psychology.attitude_emotion.attitude import integrate_attitude
+from psychology.attitude_emotion.emotion import integrate_emotion
 
-def reflect(mode="light"):
-    print("[Reflection] Gathering similar context chunks...")
-    try:
-        top_k = 5 if mode == "light" else 15
-        chunks = query_similar("Summarize recent internal events and behaviors.", top_k=top_k)
-        context_text = "\n\n".join([chunk['document'] for chunk in chunks])
-    except Exception as e:
-        print(f"[Reflection] Failed to gather context: {e}")
-        context_text = "[No context available due to error.]"
+# Paths and constants
+REFLECTION_DIR = os.path.dirname(__file__)
+PATCH_LOG = os.path.join(REFLECTION_DIR, "../identity/patches/identity_patch_log.json")
+RULES_PATH = os.path.join(REFLECTION_DIR, "../integration_rules.json")
 
-    try:
-        identity = load_identity()
-        identity_desc = identity.get("self_description", "")
-        identity_name = identity.get("name", "an AI assistant")
-        dev_stage = identity.get("development_stage", "infant")
-        awareness = identity.get("self_awareness_level", 0.0)
-    except Exception as e:
-        print(f"[Reflection] Failed to load identity: {e}")
-        identity_desc = ""
-        identity_name = "an AI assistant"
-        dev_stage = "unknown"
-        awareness = 0.0
+# Domain-specific prompts
+DOMAIN_PROMPTS = {
+    "self": "Summarize recent internal events and behaviors.",
+    "social": "Summarize recent social interactions and feedback.",
+    "personality": "Describe emergent personality traits based on recent behaviors.",
+    "motivation": "Identify motivational drivers reflected in recent actions.",
+    "attitude": "Summarize shifts in attitudes and belief patterns.",
+    "emotion": "Outline prevailing emotional states and changes."
+}
 
-    prompt = (
-        f"You are {identity_name} (Development Stage: {dev_stage}, Self-awareness Level: {awareness}). {identity_desc}\n\n"
-        "Reflect on your internal state, recent changes, and any patterns you detect in your code, goals, memory, and identity.\n\n"
-        f"Context:\n{context_text}\n\nReflection:"
+logger = logging.getLogger(__name__)
+
+
+def reflect(
+    mode: str = "light",
+    facets: Optional[List[str]] = None
+) -> str:
+    """
+    Perform a reflection cycle.
+
+    :param mode: 'light' (quick pass) or 'deep' (full integration)
+    :param facets: list of domains to include (defaults to all)
+    :returns: model-generated reflection text
+    """
+    facets = facets or list(DOMAIN_PROMPTS.keys())
+    top_k = 5 if mode == "light" else 15
+    sections: List[str] = []
+
+    # Gather context per facet
+    for facet in facets:
+        prompt_txt = DOMAIN_PROMPTS.get(facet, f"Summarize recent {facet} context.")
+        chunks = _gather_context(prompt_txt, top_k)
+        sections.append(f"### {facet.capitalize()} Reflection:\n" + "\n\n".join(chunks))
+
+    identity_info = _load_identity_info()
+    header = (
+        f"You are {identity_info['name']} (Stage: {identity_info['stage']}, "
+        f"Awareness: {identity_info['awareness']}). {identity_info['description']}\n\n"
     )
+    body = "\n\n".join(sections)
+    prompt = header + body + "\n\nOverall Reflection:"
 
     try:
-        print("[Reflection] Sending prompt to model...")
         response = query_ai(prompt)
-        print("[Reflection] Received response.")
+        logger.debug("Reflection AI response received.")
     except Exception as e:
-        print(f"[Reflection] Query failed: {e}")
-        response = "[Model response failed.]"
+        logger.error(f"AI query failed: {e}")
+        response = f"[Model failed: {e}]"
 
+    # Persist and update goals
     save_reflection_entry(response, source=f"auto_reflect_{mode}")
     update_goals_from_reflection(response)
-    maybe_update_identity(response)
 
+    if mode == "deep":
+        # Core integrations
+        _apply_integration_rules(response)
+        _apply_memory_updates(response)
+        _apply_learning_updates(response)
+
+        # Personality
+        personality_ctx = _parse_personality_context(response)
+        integrate_personality(response, personality_ctx)
+
+        # Motivation
+        motivation_events = _parse_motivation_events(response)
+        integrate_motivation(motivation_events)
+
+        # Attitude
+        attitude_ctx = _parse_attitude_context(response)
+        integrate_attitude(response, attitude_ctx)
+
+        # Emotion
+        emotion_ctx = _parse_emotion_context(response)
+        integrate_emotion(response, emotion_ctx)
+
+        _ensure_emotional_trace_file()
+        
+
+    # Audit log
+    _log_patch(response)
     return response
 
-def maybe_update_identity(reflection_text):
-    """
-    Experimental: If reflection includes identity-relevant notes, log them to a patch file.
-    """
-    identity_patch_dir = os.path.join(os.path.dirname(__file__), "..", "identity", "patches")
-    os.makedirs(identity_patch_dir, exist_ok=True)
 
-    patch_file = os.path.join(identity_patch_dir, "identity_patch_log.json")
-    entry = {
-        "timestamp": datetime.now().isoformat(),
-        "reflection": reflection_text,
-        "source": "auto_reflect",
-    }
+def _gather_context(prompt: str, top_k: int) -> List[str]:
     try:
-        if os.path.exists(patch_file):
-            with open(patch_file, 'r', encoding='utf-8') as f:
-                patches = json.load(f)
-        else:
-            patches = []
-        patches.append(entry)
-        with open(patch_file, 'w', encoding='utf-8') as f:
-            json.dump(patches, f, indent=2)
-        print("[Reflection] Identity patch logged.")
+        hits = query_similar(prompt, top_k=top_k)
+        return [h["document"] for h in hits]
     except Exception as e:
-        print(f"[Reflection] Failed to patch identity: {e}")
+        logger.warning(f"Context fetch error: {e}")
+        return ["[No context available]"]
+
+
+def _load_identity_info() -> Dict[str, Any]:
+    try:
+        ident = load_identity()
+    except Exception:
+        ident = {}
+    return {
+        "name": ident.get("name", "Dante"),
+        "stage": ident.get("development_stage", "unknown"),
+        "awareness": ident.get("self_awareness_level", 0.0),
+        "description": ident.get("self_description", "")
+    }
+
+
+def _apply_integration_rules(text: str):
+    try:
+        rules = load_integration_rules(RULES_PATH)
+        for rule in rules.get("rules", []):
+            token = f"{rule['trigger']['domain']}:{rule['trigger']['event']}"
+            if token in text:
+                apply_rule_to_identity(rule)
+    except Exception as e:
+        logger.error(f"Integration rules application error: {e}")
+
+
+def _apply_memory_updates(text: str):
+    lowered = text.lower()
+    for emo in ["joy", "sadness", "anger", "fear", "surprise", "disgust"]:
+        tok = f"emotion:{emo}"
+        if tok in lowered:
+            excerpt = lowered.split(tok, 1)[1][:200]
+            save_emotional_trace(emotion=emo, context_excerpt=excerpt)
+
+
+def _apply_learning_updates(text: str):
+    lowered = text.lower()
+    if "learning:strategy_shift" in lowered:
+        adjust_learning_parameters({"strategy": "adaptive_contextual"})
+    if "learning:intensity_boost" in lowered:
+        adjust_learning_parameters({"intensity": "high"})
+
+
+def _parse_personality_context(text: str) -> Dict[str, Any]:
+    ctx: Dict[str, Any] = {}
+    text_lower = text.lower()
+
+    # Reinforcement parsing
+    if "reinforcement:" in text_lower:
+        try:
+            # Extract between “reinforcement:” and next facet marker or end
+            start = text_lower.find("reinforcement:") + len("reinforcement:")
+            # Look ahead for “situation:”; if found, cut there
+            end = text_lower.find("situation:", start)
+            raw = text[start:end] if end != -1 else text[start:]
+            raw = raw.strip()
+            # Split on commas into key=value
+            parts = dict(p.split("=", 1) for p in raw.split(",") if "=" in p)
+            ctx["reinforcement_event"] = {
+                "type": parts.get("type"),
+                "source": parts.get("source", "external"),
+                "magnitude": float(parts.get("magnitude", 0.0)),
+            }
+        except Exception:
+            ctx["reinforcement_event"] = {}
+
+    # Situation parsing
+    if "situation:" in text_lower:
+        try:
+            start = text_lower.find("situation:") + len("situation:")
+            raw = text[start:].strip()
+            # Cut off at any other facet marker (self:, social:, etc.)
+            for marker in ("self:", "social:", "personality:", "motivation:", "attitude:", "emotion:"):
+                idx = raw.lower().find(marker)
+                if idx != -1:
+                    raw = raw[:idx]
+            raw = raw.strip()
+            ctx["situation_data"] = {
+                k.strip(): float(v)
+                for k, v in (p.split("=", 1) for p in raw.split(",") if "=" in p)
+            }
+        except Exception:
+            ctx["situation_data"] = {}
+
+    return ctx
+
+
+def _parse_motivation_events(text: str) -> Dict[str, Any]:
+    events: Dict[str, Any] = {}
+
+    # Instincts
+    if "motivation:instincts:" in text:
+        raw = text.split("motivation:instincts:", 1)[1].split()[0]
+        events["instincts"] = {
+            k: float(v)
+            for k, v in (p.split("=", 1) for p in raw.split(",") if "=" in p)
+        }
+
+    # Drive signals
+    if "motivation:drive:" in text:
+        raw = text.split("motivation:drive:", 1)[1].split()[0]
+        events["drive_signals"] = {
+            k: float(v)
+            for k, v in (p.split("=", 1) for p in raw.split(",") if "=" in p)
+        }
+
+    # Arousal data
+    if "motivation:arousal:" in text:
+        raw = text.split("motivation:arousal:", 1)[1].split()[0]
+        events["arousal_data"] = {
+            k: float(v)
+            for k, v in (p.split("=", 1) for p in raw.split(",") if "=" in p)
+        }
+
+    # Needs feedback
+    if "motivation:needs:" in text:
+        raw = text.split("motivation:needs:", 1)[1].split()[0]
+        events["needs_feedback"] = {
+            k: float(v)
+            for k, v in (p.split("=", 1) for p in raw.split(",") if "=" in p)
+        }
+
+    # Expectancy-Value (expectancy part)
+    if "motivation:expectancy:" in text:
+        raw = text.split("motivation:expectancy:", 1)[1].split()[0]
+        ev: Dict[str, Dict[str, float]] = {}
+        for part in raw.split(";"):
+            if "=" in part:
+                goal, exp = part.split("=", 1)
+                ev[goal] = {"expectancy": float(exp), "value": 0.0}
+        events["expectancy"] = ev
+
+    # Expectancy-Value (value part)
+    if "motivation:value:" in text:
+        raw = text.split("motivation:value:", 1)[1].split()[0]
+        for part in raw.split(";"):
+            if "=" in part:
+                goal, val = part.split("=", 1)
+                if "expectancy" not in events:
+                    events["expectancy"] = {}
+                if goal in events["expectancy"]:
+                    events["expectancy"][goal]["value"] = float(val)
+                else:
+                    events["expectancy"][goal] = {"expectancy": 0.0, "value": float(val)}
+
+    # Self-Determination inputs
+    if "motivation:sd:" in text:
+        raw = text.split("motivation:sd:", 1)[1].split()[0]
+        events["sd_inputs"] = {
+            k: float(v)
+            for k, v in (p.split("=", 1) for p in raw.split(",") if "=" in p)
+        }
+
+    return events
+
+
+def _parse_attitude_context(text: str) -> Dict[str, Any]:
+    ctx: Dict[str, Any] = {}
+
+    # Behavior events
+    behavior_events = []
+    for tok in text.split():
+        if tok.startswith("behavior:"):
+            raw = tok.split("behavior:", 1)[1]
+            parts = raw.split(",")
+            evt: Dict[str, Any] = {}
+            # First element is the process name
+            evt["process"] = parts[0]
+            # Remaining key=value pairs
+            for p in parts[1:]:
+                if "=" in p:
+                    k, v = p.split("=", 1)
+                    evt[k] = float(v) if k == "strength" else v
+            behavior_events.append(evt)
+    if behavior_events:
+        ctx["behavior_events"] = behavior_events
+
+    # Social influence
+    if "social_influence:" in text:
+        try:
+            raw = text.split("social_influence:", 1)[1].split()[0]
+            ctx["social_influence"] = float(raw)
+        except Exception:
+            pass
+
+    # Pattern observation
+    patterns = {}
+    for tok in text.split():
+        if tok.startswith("pattern:"):
+            raw = tok.split("pattern:", 1)[1]
+            for kv in raw.split(","):
+                if "=" in kv:
+                    k, v = kv.split("=", 1)
+                    patterns[k] = float(v)
+    if patterns:
+        ctx["pattern_observation"] = patterns
+
+    # Specific attitudes
+    specific = {}
+    for tok in text.split():
+        if tok.startswith("specific_attitude:"):
+            raw = tok.split("specific_attitude:", 1)[1]
+            for kv in raw.split(","):
+                if "=" in kv:
+                    k, v = kv.split("=", 1)
+                    specific[k] = float(v)
+    if specific:
+        ctx["specific_attitudes"] = specific
+
+    # Self-reflection boost
+    if "self_reflection_boost:" in text:
+        try:
+            raw = text.split("self_reflection_boost:", 1)[1].split()[0]
+            ctx["self_reflection_boost"] = float(raw)
+        except Exception:
+            pass
+
+    return ctx
+
+
+def _parse_emotion_context(text: str) -> Dict[str, Any]:
+    ctx: Dict[str, Any] = {}
+    lowered = text.lower()
+    # Physiological signals
+    if "physio:" in lowered:
+        seg = lowered.split("physio:", 1)[1].split()[0]
+        phys = {
+            k: float(v) for k, v in (p.split("=") for p in seg.split(",") if "=" in p)
+        }
+        ctx["physio"] = phys
+    # Behavioral expressions
+    if "emo_behavior:" in lowered:
+        seg = lowered.split("emo_behavior:", 1)[1].split()[0]
+        ctx["behavior"] = seg.split(",")
+    # Cognitive appraisals
+    if "cognitive:" in lowered:
+        seg = lowered.split("cognitive:", 1)[1].split()[0]
+        ctx["cognitive"] = seg.split(",")
+    return ctx
+
+
+def _log_patch(reflection: str):
+    entry = {
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "reflection": reflection
+    }
+    patches: List[Dict[str, str]] = []
+    if os.path.exists(PATCH_LOG):
+        try:
+            with open(PATCH_LOG, "r", encoding="utf-8") as f:
+                patches = json.load(f)
+        except Exception:
+            patches = []
+    patches.append(entry)
+
+    # Ensure the directory exists before writing
+    os.makedirs(os.path.dirname(PATCH_LOG), exist_ok=True)
+
+    with open(PATCH_LOG, "w", encoding="utf-8") as f:
+        json.dump(patches, f, indent=2)
+    logger.info("Reflection patch logged.")
+def _ensure_emotional_trace_file():
+    """
+    Create an empty emotional_traces.json in memory/ if it doesn't already exist.
+    """
+    mem_dir = os.path.dirname(memory_module.__file__)
+    trace_path = os.path.join(mem_dir, "emotional_traces.json")
+    os.makedirs(mem_dir, exist_ok=True)
+    if not os.path.exists(trace_path):
+        with open(trace_path, "w", encoding="utf-8") as f:
+            json.dump([], f)
+
+            
+def summarize_session(convo_history: List[Dict[str, str]]) -> str:
+    """
+    Take a list of {"role": str, "content": str} chat turns and return
+    a concise AI-generated summary.
+    """
+    # Flatten history into a prompt
+    lines = [f"{turn['role'].capitalize()}: {turn['content']}" for turn in convo_history]
+    convo_text = "\n".join(lines)
+
+    prompt = (
+        "Please provide a concise summary of the following conversation:\n\n"
+        f"{convo_text}\n\nSummary:"
+    )
+    try:
+        return query_ai(prompt)
+    except Exception as e:
+        return f"[Summary failed: {e}]"
+
+
+def save_summary(summary: str) -> None:
+    """
+    Append a timestamped summary to memory/summaries.json.
+    """
+    # Build path to memory/summaries.json
+    summary_path = os.path.join(os.path.dirname(__file__), "..", "memory", "summaries.json")
+    summary_path = os.path.normpath(summary_path)
+
+    # Load existing list or start fresh
+    entries = []
+    if os.path.exists(summary_path):
+        try:
+            with open(summary_path, "r", encoding="utf-8") as f:
+                entries = json.load(f)
+        except (json.JSONDecodeError, IOError):
+            entries = []
+
+    # Append new summary
+    entries.append({
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "summary": summary
+    })
+
+    # Ensure directory exists
+    os.makedirs(os.path.dirname(summary_path), exist_ok=True)
+
+    # Write back
+    with open(summary_path, "w", encoding="utf-8") as f:
+        json.dump(entries, f, indent=2)

@@ -1,0 +1,104 @@
+{
+  "domain": "adolescence",
+  "description": "Transition from childhood to adulthood: physical, cognitive, identity, and social reorganization.",
+  "modules": [
+    {
+      "name": "physical_and_brain_development",
+      "submodules": [
+        {
+          "name": "puberty",
+          "description": "Gonadarche, adrenarche; Tanner stages; hormonal cascades."
+        },
+        {
+          "name": "brain_maturation",
+          "description": "Synaptic pruning in limbic system, PFC myelination; imbalance → risk-taking."
+        },
+        {
+          "name": "sleep_changes",
+          "description": "Shift in circadian rhythm; impact on mood and learning."
+        }
+      ]
+    },
+    {
+      "name": "cognitive_development",
+      "submodules": [
+        {
+          "name": "formal_operational_thought",
+          "description": "Abstract, hypothetical-deductive reasoning; propositional logic."
+        },
+        {
+          "name": "metacognition_and_executive_function",
+          "description": "Planning, self-monitoring, inhibitory control improving."
+        },
+        {
+          "name": "moral_reasoning",
+          "subsubmodules": [
+            {
+              "name": "Kohlberg_conventional",
+              "description": "Good-boy/good-girl; law-and-order stages."
+            },
+            {
+              "name": "post_conventional",
+              "description": "Social contract, universal ethical principles (in some)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "identity_and_self",
+      "submodules": [
+        {
+          "name": "Erikson_identity_vs_role_confusion",
+          "description": "Exploration of values, beliefs, occupational goals."
+        },
+        {
+          "name": "Marcia_identity_statuses",
+          "description": "Diffusion, foreclosure, moratorium, achievement."
+        },
+        {
+          "name": "gender_and_sexual_identity",
+          "description": "Exploration of sexual orientation and gender roles."
+        },
+        {
+          "name": "self-esteem_and_body_image",
+          "description": "Impact of peer comparison and media."
+        }
+      ]
+    },
+    {
+      "name": "social_contexts",
+      "submodules": [
+        {
+          "name": "family_relations",
+          "description": "Autonomy shift, renegotiation of parent-child boundaries."
+        },
+        {
+          "name": "peer_influence",
+          "description": "Cliques, crowds, conformity, social media communities."
+        },
+        {
+          "name": "romantic_and_intimate_relationships",
+          "description": "Dating scripts, sexual behavior, attachment in romance."
+        }
+      ]
+    },
+    {
+      "name": "risk_resilience",
+      "submodules": [
+        {
+          "name": "substance_use_and_abuse",
+          "description": "Initiation factors, peer pressure, prevention programs."
+        },
+        {
+          "name": "mental_health",
+          "description": "Onset of depression, anxiety, eating disorders; coping and supports."
+        },
+        {
+          "name": "resilience_factors",
+          "description": "Social support, problem-solving skills, positive identity."
+        }
+      ]
+    }
+  ]
+}

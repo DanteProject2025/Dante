@@ -126,3 +126,34 @@ def update_goals_from_reflection(reflection_text):
         print(f"[Memory] Updated reflection goals in {REFLECTION_GOALS_FILE}")
     except Exception as e:
         print(f"[Memory] Failed to update goals: {e}")
+def save_emotional_trace(
+    emotion: str,
+    context_excerpt: str
+) -> None:
+    """
+    Persist an emotional trace to disk so it can be recalled in future reflections.
+
+    :param emotion: one of the recognized emotion labels (e.g., "joy", "anger", etc.)
+    :param context_excerpt: a short snippet of text around where the emotion was detected
+    """
+    trace_dir = os.path.dirname(__file__)
+    trace_path = os.path.join(trace_dir, "emotional_traces.json")
+    entry = {
+        "timestamp": datetime.utcnow().isoformat(),
+        "emotion": emotion,
+        "context_excerpt": context_excerpt
+    }
+
+    # Load existing traces
+    traces: List[Dict[str, Any]] = []
+    if os.path.exists(trace_path):
+        try:
+            with open(trace_path, "r", encoding="utf-8") as f:
+                traces = json.load(f)
+        except (json.JSONDecodeError, IOError):
+            traces = []
+
+    # Append and save
+    traces.append(entry)
+    with open(trace_path, "w", encoding="utf-8") as f:
+        json.dump(traces, f, indent=2)

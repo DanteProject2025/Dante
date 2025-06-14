@@ -1,0 +1,91 @@
+
+{
+  "domain": "adulthood",
+  "description": "Developmental tasks, transitions, and aging from early adulthood through late life.",
+  "modules": [
+    {
+      "name": "early_adulthood",
+      "submodules": [
+        {
+          "name": "intimacy_vs_isolation",
+          "description": "Forming committed relationships (friendships, partnerships)."
+        },
+        {
+          "name": "career_and_vocational_identity",
+          "description": "Job exploration, skill development, work–life balance."
+        },
+        {
+          "name": "family_and_parenthood",
+          "description": "Couple formation, cohabitation/marriage, parenting styles (authoritative, etc.)."
+        },
+        {
+          "name": "emerging_adulthood_concepts",
+          "description": "Arnett’s phase of identity exploration and instability."
+        }
+      ]
+    },
+    {
+      "name": "middle_adulthood",
+      "submodules": [
+        {
+          "name": "generativity_vs_stagnation",
+          "description": "Contributing to society and next generation vs. self-absorption."
+        },
+        {
+          "name": "physical_and_health_changes",
+          "description": "Onset of presbyopia, menopause/andropause, chronic health risks."
+        },
+        {
+          "name": "cognitive_aging",
+          "description": "Crystallized intelligence plateaus; fluid intelligence and processing speed decline."
+        },
+        {
+          "name": "midlife_career_and_life_review",
+          "description": "Career plateau, reassessment of goals; possible “midlife crisis.”"
+        }
+      ]
+    },
+    {
+      "name": "late_adulthood",
+      "submodules": [
+        {
+          "name": "integrity_vs_despair",
+          "description": "Reflecting on life with acceptance or regret (Erikson’s final stage)."
+        },
+        {
+          "name": "socioemotional_selectivity",
+          "description": "Prioritizing emotionally meaningful goals and relationships."
+        },
+        {
+          "name": "retirement_and_role_transition",
+          "description": "Adjustment to loss of work role, volunteerism, new leisure."
+        },
+        {
+          "name": "end_of_life_and_grief",
+          "description": "Bereavement, preparations, and coping."
+        },
+        {
+          "name": "successful_aging",
+          "description": "Physical activity, social engagement, cognitive stimulation."
+        }
+      ]
+    },
+    {
+      "name": "lifespan_perspectives",
+      "submodules": [
+        {
+          "name": "Baltes_principles",
+          "description": "Multidirectionality, plasticity, historical context, multiple causation."
+        },
+        {
+          "name": "life_course_theory",
+          "description": "Timing of transitions, linked lives, human agency."
+        },
+        {
+          "name": "cultural_and_contextual_variation",
+          "description": "How culture, SES, and historical era shape adult development."
+        }
+      ]
+    }
+  ]
+}

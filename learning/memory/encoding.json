@@ -1,0 +1,37 @@
+
+{
+  "domain": "encoding",
+  "description": "Processes by which incoming information is transformed into a memory trace.",
+  "modules": [
+    {
+      "name": "levels_of_processing",
+      "description": "Depth of analysis at encoding determines durability of memory.",
+      "submodules": [
+        {
+          "name": "shallow_processing",
+          "description": "Physical/perceptual features (e.g., font, sound)."
+        },
+        {
+          "name": "deep_processing",
+          "description": "Semantic, meaningful analysis (e.g., linking to prior knowledge)."
+        }
+      ]
+    },
+    {
+      "name": "elaboration",
+      "description": "Adding detail or relating to existing knowledge to enhance encoding."
+    },
+    {
+      "name": "organization",
+      "description": "Structuring information (e.g., outlines, hierarchies) to improve recall."
+    },
+    {
+      "name": "dual_coding",
+      "description": "Encoding both verbal and visual representations."
+    },
+    {
+      "name": "self_reference_effect",
+      "description": "Superior memory for information related to oneself."
+    }
+  ]
+}

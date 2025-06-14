@@ -1,0 +1,77 @@
+{
+  "domain": "operant_conditioning",
+  "description": "Learning in which the likelihood of a voluntary behavior is modified by its consequences.",
+  "modules": [
+    {
+      "name": "reinforcement",
+      "submodules": [
+        { "name": "positive_reinforcement", "description": "Adding a stimulus to increase behavior." },
+        { "name": "negative_reinforcement", "description": "Removing an aversive stimulus to increase behavior." }
+      ]
+    },
+    {
+      "name": "punishment",
+      "submodules": [
+        { "name": "positive_punishment", "description": "Adding an aversive to decrease behavior." },
+        { "name": "negative_punishment", "description": "Removing a positive to decrease behavior." }
+      ]
+    },
+    {
+      "name": "schedules_of_reinforcement",
+      "submodules": [
+        {
+          "name": "ratio_schedules",
+          "subsubmodules": [
+            { "name": "fixed_ratio", "description": "Reinforcement after N responses." },
+            { "name": "variable_ratio", "description": "Reinforcement on average every N responses." }
+          ]
+        },
+        {
+          "name": "interval_schedules",
+          "subsubmodules": [
+            { "name": "fixed_interval", "description": "First response after N time units." },
+            { "name": "variable_interval", "description": "First response after variable time." }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "shaping_and_chaining",
+      "description": "Successive approximations; linking simple behaviors into complex sequences."
+    },
+    {
+      "name": "stimulus_control",
+      "description": "Discriminative stimuli signal availability of reinforcement or punishment."
+    },
+    {
+      "name": "behavioral_economics",
+      "description": "Choices as a function of relative reinforcement rates and magnitudes."
+    },
+    {
+      "name": "computational_reinforcement_learning",
+      "submodules": [
+        { "name": "temporal_difference", "description": "Value updates via prediction error." },
+        { "name": "actor_critic", "description": "Separation of policy (actor) and value (critic)." }
+      ]
+    },
+    {
+      "name": "neurobiology",
+      "submodules": [
+        { "name": "dopamine_pathways", "description": "VTA→nucleus accumbens signaling reward prediction." },
+        { "name": "PFC_and_striatum", "description": "Action selection and habit formation." }
+      ]
+    },
+    {
+      "name": "measurement",
+      "description": "Response rate, response latency, resistance to extinction."
+    },
+    {
+      "name": "applications",
+      "submodules": [
+        { "name": "token_economy", "description": "Secondary reinforcers in clinical and educational settings." },
+        { "name": "animal_training", "description": "Shaping complex behaviors." },
+        { "name": "organizational_behavior", "description": "Incentive systems." }
+      ]
+    }
+  ]
+}

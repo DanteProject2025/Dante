@@ -1,0 +1,64 @@
+{
+  "domain": "cognitive_learning",
+  "description": "Learning driven by internal mental representations, understanding, and problem solving.",
+  "modules": [
+    {
+      "name": "latent_learning",
+      "description": "Tolman’s rats form cognitive maps without reinforcement; behavior appears when needed."
+    },
+    {
+      "name": "insight_learning",
+      "description": "Köhler’s sudden reorganization of problem elements (the “Aha!” moment)."
+    },
+    {
+      "name": "cognitive_maps",
+      "description": "Mental representations of spatial or abstract relationships; hippocampal involvement."
+    },
+    {
+      "name": "information_processing",
+      "submodules": [
+        { "name": "encoding", "description": "Attention, elaboration, organization." },
+        { "name": "storage", "description": "Working vs. long-term, consolidation processes." },
+        { "name": "retrieval", "description": "Cue-dependent recall, recognition, reconstruction." }
+      ]
+    },
+    {
+      "name": "schema_and_script_theories",
+      "description": "Frameworks guiding perception and memory; Bartlett’s “war of the ghosts.”"
+    },
+    {
+      "name": "analogical_learning",
+      "description": "Mapping relations from known domains to solve new problems."
+    },
+    {
+      "name": "metacognition",
+      "submodules": [
+        { "name": "self-monitoring", "description": "Assessing one’s own understanding." },
+        { "name": "self-regulation", "description": "Planning, goal-setting, strategy selection." }
+      ]
+    },
+    {
+      "name": "transfer_of_learning",
+      "description": "Near vs. far transfer; factors that promote generalization."
+    },
+    {
+      "name": "computational_models",
+      "submodules": [
+        { "name": "connectionist_networks", "description": "Parallel distributed processing." },
+        { "name": "Bayesian_models", "description": "Probabilistic inference." }
+      ]
+    },
+    {
+      "name": "neural_correlates",
+      "description": "Hippocampus for spatial/relational, PFC for executive control, posterior parietal for attention."
+    },
+    {
+      "name": "applications",
+      "submodules": [
+        { "name": "educational_interventions", "description": "Cognitive strategy instruction." },
+        { "name": "problem-based_learning", "description": "Real-world scenarios." },
+        { "name": "expertise_development", "description": "Deliberate practice and chunking." }
+      ]
+    }
+  ]
+}
