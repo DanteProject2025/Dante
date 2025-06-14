@@ -1,10 +1,11 @@
 # test_deep_reflection_integration.py
 
-import os
 import json
+import os
 import shutil
-from reflection.reflection import reflect
+
 from identity.identity import IDENTITY_PATH
+from reflection.reflection import reflect
 
 # 1. Ensure a clean slate
 if os.path.exists(IDENTITY_PATH):
@@ -12,9 +13,12 @@ if os.path.exists(IDENTITY_PATH):
 trace_file = os.path.join(os.path.dirname(__file__), "../memory/emotional_traces.json")
 if os.path.exists(trace_file):
     os.remove(trace_file)
-patch_log = os.path.join(os.path.dirname(__file__), "../identity/patches/identity_patch_log.json")
+patch_log = os.path.join(
+    os.path.dirname(__file__), "../identity/patches/identity_patch_log.json"
+)
 if os.path.exists(patch_log):
     shutil.rmtree(os.path.dirname(patch_log))
+
 
 def test_deep_reflection_creates_outputs(tmp_path):
     # Run a deep reflection on a fabricated event
@@ -24,7 +28,12 @@ def test_deep_reflection_creates_outputs(tmp_path):
     assert os.path.exists(IDENTITY_PATH)
     with open(IDENTITY_PATH) as f:
         identity = json.load(f)
-    for key in ("name", "development_stage", "self_awareness_level", "self_description"):
+    for key in (
+        "name",
+        "development_stage",
+        "self_awareness_level",
+        "self_description",
+    ):
         assert key in identity
 
     # 3. Check that emotional traces were logged

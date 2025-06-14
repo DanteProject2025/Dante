@@ -1,5 +1,6 @@
 from collections import defaultdict
 
+
 class EventBus:
     _subscribers = defaultdict(list)
 

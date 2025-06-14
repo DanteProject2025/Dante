@@ -2,4 +2,4 @@
 
 from .personality import integrate_personality
 
-__all__ = ['integrate_personality']
+__all__ = ["integrate_personality"]

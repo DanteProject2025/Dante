@@ -1,9 +1,11 @@
-import os
 import json
+import os
+
 
 def load_learning_module(path):
-    with open(path, 'r', encoding='utf-8') as f:
+    with open(path, "r", encoding="utf-8") as f:
         return json.load(f)
+
 
 def load_all_learning_modules():
     directory = os.path.dirname(__file__)

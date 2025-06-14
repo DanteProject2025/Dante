@@ -1,9 +1,9 @@
 # =============================
 # file: code_memory/embed_code.py
 # =============================
+import fnmatch
 import os
 import pathlib
-import fnmatch
 from typing import List
 
 from chromadb import PersistentClient
@@ -30,7 +30,10 @@ st_model = SentenceTransformer(EMBED_MODEL_NAME)
 embed_fn = ef.SentenceTransformerEmbeddingFunction(model_name=EMBED_MODEL_NAME)
 
 chroma = PersistentClient(path=str(CHROMA_DIR))
-collection = chroma.get_or_create_collection(name="code_store", embedding_function=embed_fn)
+collection = chroma.get_or_create_collection(
+    name="code_store", embedding_function=embed_fn
+)
+
 
 # ─── SPLIT & INGEST ──────────────────────────────────────────
 def split_code(code: str, max_len: int = 200) -> List[str]:
@@ -48,6 +51,7 @@ def split_code(code: str, max_len: int = 200) -> List[str]:
     if cur:
         blocks.append("\n".join(cur))
     return blocks
+
 
 def ingest_repo():
     doc_ids, docs, metas = [], [], []
@@ -71,22 +75,21 @@ def ingest_repo():
                     uid = f"{rel_path}::chunk{i}"
                     doc_ids.append(uid)
                     docs.append(chunk)
-                    metas.append({
-                        "source": "code",
-                        "file": rel_path,
-                        "chunk": i
-                    })
+                    metas.append({"source": "code", "file": rel_path, "chunk": i})
 
     if docs:
         print(f"\n[DEBUG] Embedding and saving {len(docs)} chunks...")
         embeddings = st_model.encode(docs, convert_to_numpy=True).tolist()
-        collection.upsert(ids=doc_ids, documents=docs, embeddings=embeddings, metadatas=metas)
+        collection.upsert(
+            ids=doc_ids, documents=docs, embeddings=embeddings, metadatas=metas
+        )
         print("✅ [DEBUG] Ingestion complete.")
     else:
         print("⚠️ [DEBUG] No documents were ingested!")
+
+
 collection = chroma.get_or_create_collection(
-    name="code_store",
-    embedding_function=embed_fn
+    name="code_store", embedding_function=embed_fn
 )
 
 if __name__ == "__main__":

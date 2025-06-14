@@ -6,6 +6,7 @@ Stub module for loading and applying integration rules.
 import json
 import os
 
+
 def load_integration_rules(path: str) -> dict:
     """
     Load integration rules from a JSON file at the given path.
@@ -15,6 +16,7 @@ def load_integration_rules(path: str) -> dict:
         return {"rules": []}
     with open(path, "r", encoding="utf-8") as f:
         return json.load(f)
+
 
 def apply_rule_to_identity(rule: dict) -> None:
     """

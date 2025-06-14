@@ -2,26 +2,15 @@
 
 MEMORY_SCHEMA = {
     "learning": {
-        "nonassociative": [
-            "habituation",
-            "dishabituation",
-            "sensitization"
-        ],
-        "associative": [
-            "classical_conditioning",
-            "operant_conditioning"
-        ],
+        "nonassociative": ["habituation", "dishabituation", "sensitization"],
+        "associative": ["classical_conditioning", "operant_conditioning"],
         "theoretical_frameworks": [
             "behaviorism",
             "cognitive_psychology",
-            "long_term_potentiation"
+            "long_term_potentiation",
         ],
-        "social_learning": [
-            "observational_learning",
-            "modeling"
-        ]
+        "social_learning": ["observational_learning", "modeling"],
     },
-
     "memory": {
         "encoding_strategies": [
             "mnemonics",
@@ -29,7 +18,7 @@ MEMORY_SCHEMA = {
             "rehearsal",
             "depth_of_processing",
             "hierarchies",
-            "dual_coding"
+            "dual_coding",
         ],
         "types": [
             "sensory_memory",
@@ -44,40 +33,35 @@ MEMORY_SCHEMA = {
             "explicit_memory",
             "declarative_memory",
             "semantic_memory",
-            "episodic_memory"
+            "episodic_memory",
         ],
         "retrieval": [
             "recall",
             "recognition",
             "relearning",
             "retrieval_cues",
-            "mood_dependent_memories"
+            "mood_dependent_memories",
         ],
-        "position_effects": [
-            "serial_position",
-            "primacy_effect",
-            "recency_effect"
-        ]
+        "position_effects": ["serial_position", "primacy_effect", "recency_effect"],
     },
-
     "development": {
         "early": [
             "neural_networking",
             "maturation",
             "social_development",
-            "attachment"
+            "attachment",
         ],
         "adolescence": [
             "identity_vs_role_confusion",
             "abstract_thinking",
             "peer_influence",
-            "moral_reasoning"
+            "moral_reasoning",
         ],
         "adulthood": [
             "self_actualization",
             "generativity",
             "cognitive_flexibility",
-            "life_review"
-        ]
-    }
+            "life_review",
+        ],
+    },
 }

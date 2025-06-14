@@ -1,4 +1,5 @@
 from pathlib import Path
+
 from chromadb import PersistentClient
 from chromadb.utils import embedding_functions as ef
 
@@ -7,7 +8,9 @@ embed_fn = ef.SentenceTransformerEmbeddingFunction(model_name=EMBED_MODEL_NAME)
 
 CHROMA_DIR = Path(__file__).parent / "chroma_db"
 client = PersistentClient(path=str(CHROMA_DIR))
-collection = client.get_or_create_collection(name="code_store", embedding_function=embed_fn)
+collection = client.get_or_create_collection(
+    name="code_store", embedding_function=embed_fn
+)
 
 # List everything
 docs = collection.get(include=["metadatas", "documents"])

@@ -2,10 +2,13 @@
 Package initializer for psychology.attitude_emotion
 Exports core integrators and utilities.
 """
-from .attitude import integrate_attitude, get_attitude_profile
-from .emotion import integrate_emotion, get_emotion_profile
+
+from .attitude import get_attitude_profile, integrate_attitude
+from .emotion import get_emotion_profile, integrate_emotion
 
 __all__ = [
-    'integrate_attitude', 'get_attitude_profile',
-    'integrate_emotion', 'get_emotion_profile'
+    "integrate_attitude",
+    "get_attitude_profile",
+    "integrate_emotion",
+    "get_emotion_profile",
 ]

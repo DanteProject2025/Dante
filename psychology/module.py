@@ -1,9 +1,10 @@
 from .event_bus import EventBus
 
+
 class Module:
     def __init__(self, config: dict):
         self.config = config
-        self.name = config.get('domain') or config.get('module')
+        self.name = config.get("domain") or config.get("module")
 
     def on_event(self, event: dict):
         """Override in subclass to handle incoming events."""

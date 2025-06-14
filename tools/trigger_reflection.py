@@ -1,11 +1,14 @@
 # === tools/trigger_reflection.py ===
 
 import argparse
+
 from reflection.reflection import reflect
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Trigger AI reflection process.")
-    parser.add_argument("--mode", choices=["light", "deep"], default="light", help="Reflection mode")
+    parser.add_argument(
+        "--mode", choices=["light", "deep"], default="light", help="Reflection mode"
+    )
     args = parser.parse_args()
 
     print(f"[CLI] Starting {args.mode} reflection...")
@@ -16,21 +19,24 @@ if __name__ == "__main__":
     except Exception as e:
         print(f"[CLI] Reflection failed: {e}")
 
-from identity.runtime.identity_reasoner import review_discrepancies, decide_on_patch
 from identity.runtime.identity_patcher import apply_patch
+from identity.runtime.identity_reasoner import (decide_on_patch,
+                                                review_discrepancies)
 
 # Example loop
 updates = review_discrepancies()
 for u in updates:
     print(f"[REVIEW] {u['module']} has unrealized traits: {u['unrealized_traits']}")
-    if u['actionable']:
+    if u["actionable"]:
         patch = {"gap_analysis": {"missing_traits": []}}  # placeholder patch
         decision = decide_on_patch(patch)
         if decision["accepted"]:
             apply_patch(u["module"], patch, reason=decision["reasoning"])
 
-from identity.runtime.identity_reasoner import review_discrepancies, decide_on_patch
 from identity.runtime.identity_patcher import apply_patch
+from identity.runtime.identity_reasoner import (decide_on_patch,
+                                                review_discrepancies)
+
 
 def auto_update_identity_from_reflection():
     print("[AutoPatch] Reviewing identity modules for unrealized aspirations...")
@@ -44,7 +50,7 @@ def auto_update_identity_from_reflection():
         simulated_patch = {
             "gap_analysis": {
                 "current_traits": ["analytical", "curious"],
-                "missing_traits": []  # assume gap resolved for test purposes
+                "missing_traits": [],  # assume gap resolved for test purposes
             }
         }
 

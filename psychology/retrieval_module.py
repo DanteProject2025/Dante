@@ -1,17 +1,19 @@
 # psychology/retrieval_module.py
 from .module import Module
 
+
 class RetrievalModule(Module):
     """
     Handles recall, recognition, relearning, cues, interference, and mood effects.
     """
+
     def __init__(self, config):
         super().__init__(config)
-        self.methods = {m['name']: m for m in config.get('modules', [])}
+        self.methods = {m["name"]: m for m in config.get("modules", [])}
 
     def on_event(self, event: dict):
-        action = event.get('action')
-        payload = event.get('payload', {})
+        action = event.get("action")
+        payload = event.get("payload", {})
         if hasattr(self, action):
             getattr(self, action)(payload)
 

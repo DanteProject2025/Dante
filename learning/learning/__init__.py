@@ -2,9 +2,10 @@ from .loader import load_all_learning_modules
 
 __all__ = ["load_all_learning_modules"]
 import logging
-from typing import Dict, Any
+from typing import Any, Dict
 
 logger = logging.getLogger(__name__)
+
 
 def adjust_learning_parameters(params: Dict[str, Any]) -> None:
     """

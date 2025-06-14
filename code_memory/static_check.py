@@ -3,22 +3,33 @@
 Lightweight static analysis helpers.
 """
 
-import subprocess, pathlib, textwrap
+import pathlib
+import subprocess
+import textwrap
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+
 
 def pylint_report(file_path: str) -> str:
     """Return top pylint warnings (first 20 lines)."""
     result = subprocess.run(
-        ["pylint", "--disable=all", "--enable=unused-import,unused-variable,too-many-locals",
-         file_path],
-        capture_output=True, text=True
+        [
+            "pylint",
+            "--disable=all",
+            "--enable=unused-import,unused-variable,too-many-locals",
+            file_path,
+        ],
+        capture_output=True,
+        text=True,
     )
     return "\n".join(result.stdout.splitlines()[:20]) or "No major issues found."
 
+
 def long_function_report(file_path: str, thresh: int = 200) -> str:
     """Detect overly long functions."""
-    import ast, inspect
+    import ast
+    import inspect
+
     warnings = []
     tree = ast.parse(pathlib.Path(file_path).read_text())
     for node in ast.walk(tree):

@@ -4,27 +4,23 @@ Reflection engine: gathers context, prompts AI, and integrates across modules.
 Supports 'light' and 'deep' modes with multi-faceted updates to identity, memory, learning,
 personality, motivation, attitude, and emotion subsystems.
 """
-import memory.memory as memory_module
-import os
 import json
 import logging
+import os
 from datetime import datetime, timezone
-from typing import List, Dict, Optional, Any
+from typing import Any, Dict, List, Optional
 
-from memory.memory import (
-    query_similar,
-    save_reflection_entry,
-    update_goals_from_reflection,
-    save_emotional_trace
-)
-from learning.learning import adjust_learning_parameters
+import memory.memory as memory_module
 from agent.query_engine import query_ai
 from identity.identity import load_identity
-from integration_rules import load_integration_rules, apply_rule_to_identity
-from psychology.personality.personality import integrate_personality
-from psychology.motivation.motivation import integrate_motivation
+from integration_rules import apply_rule_to_identity, load_integration_rules
+from learning.learning import adjust_learning_parameters
+from memory.memory import (query_similar, save_emotional_trace,
+                           save_reflection_entry, update_goals_from_reflection)
 from psychology.attitude_emotion.attitude import integrate_attitude
 from psychology.attitude_emotion.emotion import integrate_emotion
+from psychology.motivation.motivation import integrate_motivation
+from psychology.personality.personality import integrate_personality
 
 # Paths and constants
 REFLECTION_DIR = os.path.dirname(__file__)
@@ -38,16 +34,13 @@ DOMAIN_PROMPTS = {
     "personality": "Describe emergent personality traits based on recent behaviors.",
     "motivation": "Identify motivational drivers reflected in recent actions.",
     "attitude": "Summarize shifts in attitudes and belief patterns.",
-    "emotion": "Outline prevailing emotional states and changes."
+    "emotion": "Outline prevailing emotional states and changes.",
 }
 
 logger = logging.getLogger(__name__)
 
 
-def reflect(
-    mode: str = "light",
-    facets: Optional[List[str]] = None
-) -> str:
+def reflect(mode: str = "light", facets: Optional[List[str]] = None) -> str:
     """
     Perform a reflection cycle.
 
@@ -107,7 +100,6 @@ def reflect(
         integrate_emotion(response, emotion_ctx)
 
         _ensure_emotional_trace_file()
-        
 
     # Audit log
     _log_patch(response)
@@ -132,7 +124,7 @@ def _load_identity_info() -> Dict[str, Any]:
         "name": ident.get("name", "Dante"),
         "stage": ident.get("development_stage", "unknown"),
         "awareness": ident.get("self_awareness_level", 0.0),
-        "description": ident.get("self_description", "")
+        "description": ident.get("self_description", ""),
     }
 
 
@@ -193,7 +185,14 @@ def _parse_personality_context(text: str) -> Dict[str, Any]:
             start = text_lower.find("situation:") + len("situation:")
             raw = text[start:].strip()
             # Cut off at any other facet marker (self:, social:, etc.)
-            for marker in ("self:", "social:", "personality:", "motivation:", "attitude:", "emotion:"):
+            for marker in (
+                "self:",
+                "social:",
+                "personality:",
+                "motivation:",
+                "attitude:",
+                "emotion:",
+            ):
                 idx = raw.lower().find(marker)
                 if idx != -1:
                     raw = raw[:idx]
@@ -264,7 +263,10 @@ def _parse_motivation_events(text: str) -> Dict[str, Any]:
                 if goal in events["expectancy"]:
                     events["expectancy"][goal]["value"] = float(val)
                 else:
-                    events["expectancy"][goal] = {"expectancy": 0.0, "value": float(val)}
+                    events["expectancy"][goal] = {
+                        "expectancy": 0.0,
+                        "value": float(val),
+                    }
 
     # Self-Determination inputs
     if "motivation:sd:" in text:
@@ -365,7 +367,7 @@ def _parse_emotion_context(text: str) -> Dict[str, Any]:
 def _log_patch(reflection: str):
     entry = {
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "reflection": reflection
+        "reflection": reflection,
     }
     patches: List[Dict[str, str]] = []
     if os.path.exists(PATCH_LOG):
@@ -382,6 +384,8 @@ def _log_patch(reflection: str):
     with open(PATCH_LOG, "w", encoding="utf-8") as f:
         json.dump(patches, f, indent=2)
     logger.info("Reflection patch logged.")
+
+
 def _ensure_emotional_trace_file():
     """
     Create an empty emotional_traces.json in memory/ if it doesn't already exist.
@@ -393,14 +397,16 @@ def _ensure_emotional_trace_file():
         with open(trace_path, "w", encoding="utf-8") as f:
             json.dump([], f)
 
-            
+
 def summarize_session(convo_history: List[Dict[str, str]]) -> str:
     """
     Take a list of {"role": str, "content": str} chat turns and return
     a concise AI-generated summary.
     """
     # Flatten history into a prompt
-    lines = [f"{turn['role'].capitalize()}: {turn['content']}" for turn in convo_history]
+    lines = [
+        f"{turn['role'].capitalize()}: {turn['content']}" for turn in convo_history
+    ]
     convo_text = "\n".join(lines)
 
     prompt = (
@@ -418,7 +424,9 @@ def save_summary(summary: str) -> None:
     Append a timestamped summary to memory/summaries.json.
     """
     # Build path to memory/summaries.json
-    summary_path = os.path.join(os.path.dirname(__file__), "..", "memory", "summaries.json")
+    summary_path = os.path.join(
+        os.path.dirname(__file__), "..", "memory", "summaries.json"
+    )
     summary_path = os.path.normpath(summary_path)
 
     # Load existing list or start fresh
@@ -431,10 +439,9 @@ def save_summary(summary: str) -> None:
             entries = []
 
     # Append new summary
-    entries.append({
-        "timestamp": datetime.now(timezone.utc).isoformat(),
-        "summary": summary
-    })
+    entries.append(
+        {"timestamp": datetime.now(timezone.utc).isoformat(), "summary": summary}
+    )
 
     # Ensure directory exists
     os.makedirs(os.path.dirname(summary_path), exist_ok=True)

@@ -1,13 +1,14 @@
 # history/history.py
 
-import os
 import json
-from typing import List, Dict
+import os
+from typing import Dict, List
 
 # ─── CONFIG ──────────────────────────────────────────────────
 # File where chat history is stored persistently
 HISTORY_FILE = os.path.join(os.path.dirname(__file__), "chat_history.json")
 # ─────────────────────────────────────────────────────────────
+
 
 def load_history() -> List[Dict[str, str]]:
     """
@@ -22,6 +23,7 @@ def load_history() -> List[Dict[str, str]]:
     with open(HISTORY_FILE, "r", encoding="utf-8") as f:
         return json.load(f)
 
+
 def append_to_history(role: str, content: str) -> None:
     """
     Appends a single turn to the history file. Role is "user" or "assistant".
@@ -30,6 +32,7 @@ def append_to_history(role: str, content: str) -> None:
     history.append({"role": role, "content": content})
     with open(HISTORY_FILE, "w", encoding="utf-8") as f:
         json.dump(history, f, indent=2)
+
 
 def clear_history() -> None:
     """

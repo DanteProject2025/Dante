@@ -1,14 +1,15 @@
 """
 Needs Theory: deficiency vs. growth needs and satisfaction tracking.
 """
+
 import logging
 from datetime import datetime, timezone
 from typing import Dict
 
 logger = logging.getLogger(__name__)
 # Maslow’s need categories
-DEFICIENCY_NEEDS = ['physiological','safety','social','esteem']
-GROWTH_NEEDS = ['cognitive','aesthetic','self_actualization']
+DEFICIENCY_NEEDS = ["physiological", "safety", "social", "esteem"]
+GROWTH_NEEDS = ["cognitive", "aesthetic", "self_actualization"]
 ALL_NEEDS = DEFICIENCY_NEEDS + GROWTH_NEEDS
 
 
@@ -27,8 +28,10 @@ def update_needs(feedback: Dict[str, float], identity: Dict) -> Dict:
         if need in DEFICIENCY_NEEDS and level < 0.3:
             unmet.append(need)
 
-    identity['needs'] = needs
-    identity.setdefault('needs_history', []).append({'timestamp': timestamp, 'needs': needs, 'unmet_deficiency': unmet})
+    identity["needs"] = needs
+    identity.setdefault("needs_history", []).append(
+        {"timestamp": timestamp, "needs": needs, "unmet_deficiency": unmet}
+    )
 
     logger.debug(f"Needs updated: {needs}, unmet deficiency: {unmet}")
     return identity

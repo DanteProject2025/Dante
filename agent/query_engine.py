@@ -1,6 +1,7 @@
 # === agent/query_engine.py ===
 import subprocess
 
+
 def query_ai(prompt: str) -> str:
     print("[AI] Querying Mistral via Ollama...")
     print(f"[DEBUG] Prompt sent:\n{prompt[:200]}...")
@@ -9,7 +10,7 @@ def query_ai(prompt: str) -> str:
         ["ollama", "run", "mistral"],
         input=prompt.encode(),
         stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE
+        stderr=subprocess.PIPE,
     )
 
     if result.returncode != 0:

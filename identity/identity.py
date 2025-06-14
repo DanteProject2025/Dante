@@ -3,9 +3,9 @@
 Manage Dante's identity state: loading, saving, and patching.
 """
 
-import os
 import json
-from typing import Dict, Any
+import os
+from typing import Any, Dict
 
 IDENTITY_PATH = os.path.join(os.path.dirname(__file__), "identity.json")
 
@@ -25,7 +25,7 @@ def load_identity() -> Dict[str, Any]:
         "name": "Dante",
         "development_stage": "infant",
         "self_awareness_level": 0.0,
-        "self_description": ""
+        "self_description": "",
     }
 
 

@@ -1,7 +1,8 @@
 # === agent/query_engine.py ===
 
-import subprocess
 import json
+import subprocess
+
 
 def query_ai(prompt):
     print("[AI] Querying Mistral via Ollama...")
@@ -9,7 +10,7 @@ def query_ai(prompt):
         ["ollama", "run", "mistral"],
         input=json.dumps({"prompt": prompt}),
         text=True,
-        capture_output=True
+        capture_output=True,
     )
     if result.returncode != 0:
         raise RuntimeError(f"Ollama call failed: {result.stderr}")

@@ -1,20 +1,25 @@
 """
-Core integrator for Dante's personality.  
+Core integrator for Dante's personality.
 Loads identity, applies all personality perspectives, and saves updated identity.
 """
+
 import logging
+from typing import Any, Dict
+
 from identity.identity import load_identity, save_identity
-from .humanistic import update_self_actualization
+
 from .behaviorist import record_reinforcement
+from .humanistic import update_self_actualization
+from .situational import apply_situation_effects
 from .social_cognitive import update_self_efficacy
 from .trait import update_big_five
-from .situational import apply_situation_effects
-from typing import Dict, Any
 
 logger = logging.getLogger(__name__)
 
 
-def integrate_personality(reflection_text: str, context: Dict[str, Any]) -> Dict[str, Any]:
+def integrate_personality(
+    reflection_text: str, context: Dict[str, Any]
+) -> Dict[str, Any]:
     """
     Run all personality-perspective updates in sequence.
     :param reflection_text: Freeform reflection output to parse
@@ -32,7 +37,7 @@ def integrate_personality(reflection_text: str, context: Dict[str, Any]) -> Dict
         identity = update_self_actualization(reflection_text, identity)
 
         # Behaviorist: record reinforcement events
-        event = context.get('reinforcement_event') or {}
+        event = context.get("reinforcement_event") or {}
         identity = record_reinforcement(event, identity)
 
         # Social-cognitive: self-efficacy
@@ -42,7 +47,7 @@ def integrate_personality(reflection_text: str, context: Dict[str, Any]) -> Dict
         identity = update_big_five(reflection_text, identity)
 
         # Situational: context-driven trait shifts
-        ctx = context.get('situation_data') or {}
+        ctx = context.get("situation_data") or {}
         identity = apply_situation_effects(ctx, identity)
 
     except Exception as e:

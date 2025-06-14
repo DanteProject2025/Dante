@@ -1,12 +1,12 @@
 import os
-from typing import List, Dict
+from typing import Dict, List
 
 import ollama
 
-from memory.memory import query_similar, ingest_from_folder
-from history.history import load_history, append_to_history
-from reflection.reflection import summarize_session, save_summary, reflect
 from code_memory.embed_code import collection as code_collection
+from history.history import append_to_history, load_history
+from memory.memory import ingest_from_folder, query_similar
+from reflection.reflection import reflect, save_summary, summarize_session
 
 # ─── CONFIG ──────────────────────────────────────────────────
 MODEL_NAME = "mistral"
@@ -35,10 +35,7 @@ class Agent:
     @staticmethod
     def _looks_like_code(text: str) -> bool:
         lowered = text.lower()
-        code_terms = (
-            "function", "class", ".py", "def ", "refactor",
-            "(", ")", "_"
-        )
+        code_terms = ("function", "class", ".py", "def ", "refactor", "(", ")", "_")
         return any(t in lowered for t in code_terms)
 
     def build_context(self, user_query: str) -> str:
@@ -57,7 +54,7 @@ class Agent:
 
         lines = ["=== Retrieved Context ==="]
         for i, doc in enumerate(docs, 1):
-            tag = metas[i-1].get("file") or metas[i-1].get("date", "unknown")
+            tag = metas[i - 1].get("file") or metas[i - 1].get("date", "unknown")
             lines.append(f"[{i}] ({tag}) {doc}")
         lines.append("=========================")
         return "\n".join(lines)
@@ -80,10 +77,12 @@ class Agent:
         # Update history stores
         append_to_history("user", user_query)
         append_to_history("assistant", reply)
-        self.history.extend([
-            {"role": "user", "content": user_query},
-            {"role": "assistant", "content": reply}
-        ])
+        self.history.extend(
+            [
+                {"role": "user", "content": user_query},
+                {"role": "assistant", "content": reply},
+            ]
+        )
 
         # Light reflection to update identity, memory, and learning
         try:
@@ -104,7 +103,9 @@ class Agent:
             deep_ref = reflect(mode="deep")
             # Optionally, log deep reflection into history
             append_to_history("system", f"[Deep Reflection]\n{deep_ref}")
-            self.history.append({"role": "system", "content": f"[Deep Reflection]\n{deep_ref}"})
+            self.history.append(
+                {"role": "system", "content": f"[Deep Reflection]\n{deep_ref}"}
+            )
         except Exception as e:
             print(f"[Agent] Deep reflection failed: {e}")
 
