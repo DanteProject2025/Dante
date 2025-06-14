@@ -39,9 +39,8 @@ jobs:
         with:
           python-version: 3.13
 
-      - name: Install lint tools
-        run: |
-          pip install flake8
+      - name: Install lint tool
+        run: pip install flake8
 
       - name: Lint with flake8
         run: flake8 .
