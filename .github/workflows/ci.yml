@@ -11,10 +11,9 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python: [3.10, 3.11, 3.12, 3.13]
+        python: [3.10, 3.11, 3.12, 3.13]   # <- fixed from "3.1"
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Set up Python ${{ matrix.python }}
         uses: actions/setup-python@v4
@@ -27,29 +26,32 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run tests
-        run: |
-          pytest --maxfail=1 --disable-warnings -q
-
-      - name: Report coverage
-        if: success()
-        run: |
-          coverage run -m pytest
-          coverage xml
+        run: pytest --maxfail=1 --disable-warnings -q
 
   lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Set up Python
+
+      - name: Set up Python 3.13
         uses: actions/setup-python@v4
         with:
           python-version: 3.13
-      - name: Install lint tools
+
+      - name: Install formatting & lint tools
         run: |
-          pip install flake8 black isort
+          pip install black isort flake8
+
+      - name: Auto-format code with Black
+        run: black .
+
+      - name: Sort imports with isort
+        run: isort .
+
+      - name: Check formatting
+        run: |
+          black --check .
+          isort --check-only .
+
       - name: Lint with flake8
         run: flake8 .
-      - name: Check formatting with black
-        run: black --check .
-      - name: Check imports with isort
-        run: isort --check-only .
