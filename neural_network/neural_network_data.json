@@ -1,0 +1,28 @@
+{
+  "modules": [
+    {"id": "Input1", "name": "Input1", "type": "input"},
+    {"id": "Input2", "name": "Input2", "type": "input"},
+    {"id": "Hid1_1", "name": "Hid1_1", "type": "hidden"},
+    {"id": "Hid1_2", "name": "Hid1_2", "type": "hidden"},
+    {"id": "Hid1_3", "name": "Hid1_3", "type": "hidden"},
+    {"id": "Hid2_1", "name": "Hid2_1", "type": "hidden"},
+    {"id": "Hid2_2", "name": "Hid2_2", "type": "hidden"},
+    {"id": "Hid2_3", "name": "Hid2_3", "type": "hidden"},
+    {"id": "Output1", "name": "Output1", "type": "output"},
+    {"id": "Output2", "name": "Output2", "type": "output"}
+  ],
+  "connections": [
+    {"src": "Input1", "dst": "Hid1_1", "weight": 0.8, "event": "forward", "synapse_type": "excitatory"},
+    {"src": "Input1", "dst": "Hid1_2", "weight": 0.5, "event": "forward", "synapse_type": "excitatory"},
+    {"src": "Input2", "dst": "Hid1_2", "weight": 0.7, "event": "forward", "synapse_type": "excitatory"},
+    {"src": "Input2", "dst": "Hid1_3", "weight": 1.2, "event": "forward", "synapse_type": "excitatory"},
+    {"src": "Hid1_1", "dst": "Hid2_1", "weight": 0.6, "event": "forward", "synapse_type": "excitatory"},
+    {"src": "Hid1_2", "dst": "Hid2_2", "weight": 1.0, "event": "forward", "synapse_type": "excitatory"},
+    {"src": "Hid1_3", "dst": "Hid2_3", "weight": 1.1, "event": "forward", "synapse_type": "excitatory"},
+    {"src": "Hid2_1", "dst": "Output1", "weight": 0.9, "event": "forward", "synapse_type": "excitatory"},
+    {"src": "Hid2_2", "dst": "Output1", "weight": 1.4, "event": "forward", "synapse_type": "excitatory"},
+    {"src": "Hid2_3", "dst": "Output2", "weight": 0.86, "event": "forward", "synapse_type": "excitatory"},
+    {"src": "Hid1_2", "dst": "Hid2_3", "weight": 0.41, "event": "lateral", "synapse_type": "excitatory"},
+    {"src": "Output1", "dst": "Hid2_1", "weight": 0.2, "event": "feedback", "synapse_type": "inhibitory"}
+  ]
+}

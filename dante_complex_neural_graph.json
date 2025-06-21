@@ -1,0 +1,376 @@
+{
+  "modules": [
+    {
+      "id": "Input_1_3b6b7c",
+      "name": "Input_1",
+      "type": "input",
+      "meta": {
+        "layer": 0,
+        "activation_function": "relu",
+        "bias": 0.23
+      },
+      "state": "idle"
+    },
+    {
+      "id": "Input_2_83d9ea",
+      "name": "Input_2",
+      "type": "input",
+      "meta": {
+        "layer": 0,
+        "activation_function": "relu",
+        "bias": -0.966
+      },
+      "state": "active"
+    },
+    {
+      "id": "Input_3_98ea96",
+      "name": "Input_3",
+      "type": "input",
+      "meta": {
+        "layer": 0,
+        "activation_function": "relu",
+        "bias": -0.502
+      },
+      "state": "idle"
+    },
+    {
+      "id": "Hidden1_1_0a030f",
+      "name": "Hidden1_1",
+      "type": "hidden",
+      "meta": {
+        "layer": 1,
+        "activation_function": "relu",
+        "bias": 0.021
+      },
+      "state": "idle"
+    },
+    {
+      "id": "Hidden1_2_a6cf7a",
+      "name": "Hidden1_2",
+      "type": "hidden",
+      "meta": {
+        "layer": 1,
+        "activation_function": "relu",
+        "bias": 0.025
+      },
+      "state": "idle"
+    },
+    {
+      "id": "Hidden1_3_7488a7",
+      "name": "Hidden1_3",
+      "type": "hidden",
+      "meta": {
+        "layer": 1,
+        "activation_function": "relu",
+        "bias": 0.924
+      },
+      "state": "idle"
+    },
+    {
+      "id": "Hidden1_4_be9f9a",
+      "name": "Hidden1_4",
+      "type": "hidden",
+      "meta": {
+        "layer": 1,
+        "activation_function": "relu",
+        "bias": -0.342
+      },
+      "state": "idle"
+    },
+    {
+      "id": "Hidden2_1_ad0a79",
+      "name": "Hidden2_1",
+      "type": "hidden",
+      "meta": {
+        "layer": 2,
+        "activation_function": "relu",
+        "bias": 0.673
+      },
+      "state": "idle"
+    },
+    {
+      "id": "Hidden2_2_39894f",
+      "name": "Hidden2_2",
+      "type": "hidden",
+      "meta": {
+        "layer": 2,
+        "activation_function": "relu",
+        "bias": 0.599
+      },
+      "state": "idle"
+    },
+    {
+      "id": "Hidden2_3_d76c3c",
+      "name": "Hidden2_3",
+      "type": "hidden",
+      "meta": {
+        "layer": 2,
+        "activation_function": "relu",
+        "bias": 0.446
+      },
+      "state": "idle"
+    },
+    {
+      "id": "Output_1_1a3621",
+      "name": "Output_1",
+      "type": "output",
+      "meta": {
+        "layer": 3,
+        "activation_function": "softmax",
+        "bias": -0.192
+      },
+      "state": "idle"
+    },
+    {
+      "id": "Output_2_165b6d",
+      "name": "Output_2",
+      "type": "output",
+      "meta": {
+        "layer": 3,
+        "activation_function": "softmax",
+        "bias": -0.862
+      },
+      "state": "idle"
+    }
+  ],
+  "connections": [
+    {
+      "src": "Input_1_3b6b7c",
+      "dst": "Hidden1_1_0a030f",
+      "weight": 0.68632,
+      "event": "signal",
+      "synapse_type": "excitatory"
+    },
+    {
+      "src": "Input_1_3b6b7c",
+      "dst": "Hidden1_2_a6cf7a",
+      "weight": 0.64032,
+      "event": "signal",
+      "synapse_type": "excitatory"
+    },
+    {
+      "src": "Input_1_3b6b7c",
+      "dst": "Hidden1_3_7488a7",
+      "weight": 1.31468,
+      "event": "signal",
+      "synapse_type": "excitatory"
+    },
+    {
+      "src": "Input_1_3b6b7c",
+      "dst": "Hidden1_4_be9f9a",
+      "weight": 1.26316,
+      "event": "signal",
+      "synapse_type": "excitatory"
+    },
+    {
+      "src": "Input_2_83d9ea",
+      "dst": "Hidden1_1_0a030f",
+      "weight": 1.1086,
+      "event": "signal",
+      "synapse_type": "excitatory"
+    },
+    {
+      "src": "Input_2_83d9ea",
+      "dst": "Hidden1_2_a6cf7a",
+      "weight": 0.56488,
+      "event": "signal",
+      "synapse_type": "excitatory"
+    },
+    {
+      "src": "Input_2_83d9ea",
+      "dst": "Hidden1_3_7488a7",
+      "weight": 0.80316,
+      "event": "signal",
+      "synapse_type": "excitatory"
+    },
+    {
+      "src": "Input_2_83d9ea",
+      "dst": "Hidden1_4_be9f9a",
+      "weight": 0.8059200000000001,
+      "event": "signal",
+      "synapse_type": "excitatory"
+    },
+    {
+      "src": "Input_3_98ea96",
+      "dst": "Hidden1_1_0a030f",
+      "weight": 1.17484,
+      "event": "signal",
+      "synapse_type": "excitatory"
+    },
+    {
+      "src": "Input_3_98ea96",
+      "dst": "Hidden1_2_a6cf7a",
+      "weight": 1.2374,
+      "event": "signal",
+      "synapse_type": "excitatory"
+    },
+    {
+      "src": "Input_3_98ea96",
+      "dst": "Hidden1_3_7488a7",
+      "weight": 1.3671200000000001,
+      "event": "signal",
+      "synapse_type": "excitatory"
+    },
+    {
+      "src": "Input_3_98ea96",
+      "dst": "Hidden1_4_be9f9a",
+      "weight": 1.04512,
+      "event": "signal",
+      "synapse_type": "excitatory"
+    },
+    {
+      "src": "Hidden1_1_0a030f",
+      "dst": "Hidden2_1_ad0a79",
+      "weight": 0.84456,
+      "event": "signal",
+      "synapse_type": "excitatory"
+    },
+    {
+      "src": "Hidden1_1_0a030f",
+      "dst": "Hidden2_2_39894f",
+      "weight": 0.9236800000000001,
+      "event": "signal",
+      "synapse_type": "inhibitory"
+    },
+    {
+      "src": "Hidden1_1_0a030f",
+      "dst": "Hidden2_3_d76c3c",
+      "weight": 0.9604800000000001,
+      "event": "signal",
+      "synapse_type": "inhibitory"
+    },
+    {
+      "src": "Hidden1_2_a6cf7a",
+      "dst": "Hidden2_1_ad0a79",
+      "weight": 0.83536,
+      "event": "signal",
+      "synapse_type": "excitatory"
+    },
+    {
+      "src": "Hidden1_2_a6cf7a",
+      "dst": "Hidden2_2_39894f",
+      "weight": 1.1969200000000002,
+      "event": "signal",
+      "synapse_type": "excitatory"
+    },
+    {
+      "src": "Hidden1_2_a6cf7a",
+      "dst": "Hidden2_3_d76c3c",
+      "weight": 0.64952,
+      "event": "signal",
+      "synapse_type": "excitatory"
+    },
+    {
+      "src": "Hidden1_3_7488a7",
+      "dst": "Hidden2_1_ad0a79",
+      "weight": 1.13896,
+      "event": "signal",
+      "synapse_type": "excitatory"
+    },
+    {
+      "src": "Hidden1_3_7488a7",
+      "dst": "Hidden2_2_39894f",
+      "weight": 0.73784,
+      "event": "signal",
+      "synapse_type": "inhibitory"
+    },
+    {
+      "src": "Hidden1_3_7488a7",
+      "dst": "Hidden2_3_d76c3c",
+      "weight": 1.0902,
+      "event": "signal",
+      "synapse_type": "inhibitory"
+    },
+    {
+      "src": "Hidden1_4_be9f9a",
+      "dst": "Hidden2_1_ad0a79",
+      "weight": 1.1297600000000003,
+      "event": "signal",
+      "synapse_type": "excitatory"
+    },
+    {
+      "src": "Hidden1_4_be9f9a",
+      "dst": "Hidden2_2_39894f",
+      "weight": 0.9991200000000001,
+      "event": "signal",
+      "synapse_type": "excitatory"
+    },
+    {
+      "src": "Hidden1_4_be9f9a",
+      "dst": "Hidden2_3_d76c3c",
+      "weight": 0.90436,
+      "event": "signal",
+      "synapse_type": "excitatory"
+    },
+    {
+      "src": "Hidden2_1_ad0a79",
+      "dst": "Output_1_1a3621",
+      "weight": 0.9660000000000001,
+      "event": "signal",
+      "synapse_type": "excitatory"
+    },
+    {
+      "src": "Hidden2_1_ad0a79",
+      "dst": "Output_2_165b6d",
+      "weight": 0.9844,
+      "event": "signal",
+      "synapse_type": "excitatory"
+    },
+    {
+      "src": "Hidden2_1_ad0a79",
+      "dst": "Hidden2_2_39894f",
+      "weight": 1.058,
+      "event": "recurrent",
+      "synapse_type": "excitatory"
+    },
+    {
+      "src": "Hidden2_2_39894f",
+      "dst": "Output_1_1a3621",
+      "weight": 1.4260000000000002,
+      "event": "signal",
+      "synapse_type": "excitatory"
+    },
+    {
+      "src": "Hidden2_2_39894f",
+      "dst": "Output_2_165b6d",
+      "weight": 1.05064,
+      "event": "signal",
+      "synapse_type": "excitatory"
+    },
+    {
+      "src": "Hidden2_2_39894f",
+      "dst": "Hidden2_1_ad0a79",
+      "weight": 0.874,
+      "event": "recurrent",
+      "synapse_type": "excitatory"
+    },
+    {
+      "src": "Hidden2_3_d76c3c",
+      "dst": "Output_1_1a3621",
+      "weight": 0.9292,
+      "event": "signal",
+      "synapse_type": "excitatory"
+    },
+    {
+      "src": "Hidden2_3_d76c3c",
+      "dst": "Output_2_165b6d",
+      "weight": 1.32572,
+      "event": "signal",
+      "synapse_type": "excitatory"
+    }
+  ],
+  "activations": {
+    "Input_1_3b6b7c": 0.75,
+    "Input_2_83d9ea": 0.75,
+    "Input_3_98ea96": 0.75,
+    "Hidden1_1_0a030f": 1.0,
+    "Hidden1_2_a6cf7a": 0.9607379305850079,
+    "Hidden1_3_7488a7": 1.0,
+    "Hidden1_4_be9f9a": 1.0,
+    "Hidden2_1_ad0a79": 1.0,
+    "Hidden2_2_39894f": 1.0,
+    "Hidden2_3_d76c3c": 0.5938046511350967,
+    "Output_1_1a3621": 1.0,
+    "Output_2_165b6d": 1.0
+  }
+}

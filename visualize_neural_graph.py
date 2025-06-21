@@ -1,34 +1,30 @@
 import matplotlib.pyplot as plt
 import networkx as nx
 from neural_network.graph import NeuralGraph
-class NeuralGraph:
-    def __init__(self):
-        import networkx as nx
-        self.graph = nx.DiGraph()  # or whatever graph you use
 
-    # Add this method so len() works
-    def __len__(self):
-        return len(self.graph)
+def build_nx_graph_from_neuralgraph(ng: NeuralGraph) -> nx.DiGraph:
+    G = nx.DiGraph()
+    for node, attrs in ng.graph.nodes(data=True):
+        G.add_node(node, **attrs)
 
-    # Also add __iter__ if needed, so NetworkX functions work with it
-    def __iter__(self):
-        return iter(self.graph)
+    for u, v, data in ng.graph.edges(data=True):
+        G.add_edge(u, v, **data)
 
-    # You might also want to proxy attribute access to self.graph for convenience
-    def __getattr__(self, attr):
-        return getattr(self.graph, attr)
-    
-def visualize_neural_graph(neural_graph):
+    return G
+
+def visualize_neural_graph(neural_graph: NeuralGraph):
+    nx_graph = build_nx_graph_from_neuralgraph(neural_graph)
+
     plt.figure(figsize=(14, 10))
-    pos = nx.spring_layout(neural_graph.graph, seed=42)  # Use internal graph here
+    pos = nx.spring_layout(nx_graph, seed=42)
 
-    edge_weights = [neural_graph.graph[u][v].get('weight', 1.0) for u, v in neural_graph.graph.edges()]
+    edge_weights = [nx_graph[u][v].get('weight', 1.0) for u, v in nx_graph.edges()]
+    nx.draw_networkx_nodes(nx_graph, pos, node_color='skyblue', node_size=800)
+    nx.draw_networkx_labels(nx_graph, pos, font_size=12, font_weight='bold')
 
-    nx.draw_networkx_nodes(neural_graph.graph, pos, node_color='skyblue', node_size=800)
-    nx.draw_networkx_labels(neural_graph.graph, pos, font_size=12, font_weight='bold')
     nx.draw_networkx_edges(
-        neural_graph.graph, pos,
-        width=[w * 3 for w in edge_weights],  # Scale edge widths by weight
+        nx_graph, pos,
+        width=[w * 3 for w in edge_weights],
         edge_color=edge_weights,
         edge_cmap=plt.cm.Blues,
         arrowsize=20,
@@ -38,25 +34,16 @@ def visualize_neural_graph(neural_graph):
     plt.title("NeuralGraph Visualization: Nodes and Weighted Connections")
     plt.axis('off')
     plt.show()
-# Usage example: Replace 'ng' with your actual NeuralGraph instance
+
 if __name__ == "__main__":
-    from neural_network.graph import NeuralGraph
     ng = NeuralGraph()
-    
-    # Add some example nodes and weighted edges
-    ng.graph.add_node("Input")
-    ng.graph.add_node("Hidden")
-    ng.graph.add_node("Output")
-    
-    ng.graph.add_edge("Input", "Hidden", weight=0.6)
-    ng.graph.add_edge("Hidden", "Output", weight=0.9)
-    ng.graph.add_edge("Input", "Output", weight=0.2)
-    
+
+    # Example: Load your real neural network JSON file if exists
+    try:
+        ng.load_from_json("neural_network_data.json")
+    except FileNotFoundError:
+        print("[visualize_neural_graph] neural_network_data.json not found. Starting with empty graph.")
+
     visualize_neural_graph(ng)
-    
-if __name__ == "__main__":
-    from neural_network.graph import NeuralGraph
-    ng = NeuralGraph()
-    # (You might want to load or build your neural graph here before visualizing)
-    visualize_neural_graph(ng)
+
 

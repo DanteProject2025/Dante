@@ -295,3 +295,9 @@ checkpoints/
 
 # ChromaDB or embedding dirs
 code_memory/chroma_db/
+
+*.bak_*
+code_review/cache/
+reports/
+*.bin
+*.png

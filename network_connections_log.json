@@ -1,0 +1,5 @@
+{"from": "integration_rules.py", "to": "refactor_system", "event": "auto_refactor_applied", "strength": 1.0, "timestamp": "2025-06-21T13:50:51.066277"}
+{"from": "integration_rules.py", "to": "refactor_system", "event": "auto_refactor_applied", "strength": 1.0, "timestamp": "2025-06-21T15:43:36.855764"}
+{"from": "agent\\query_agent.py", "to": "refactor_system", "event": "auto_refactor_applied", "strength": 1.0, "timestamp": "2025-06-21T15:43:41.700252"}
+{"from": "integration_rules.py", "to": "refactor_system", "event": "auto_refactor_applied", "strength": 1.0, "timestamp": "2025-06-21T15:51:16.940811"}
+{"from": "agent\\query_agent.py", "to": "refactor_system", "event": "auto_refactor_applied", "strength": 1.0, "timestamp": "2025-06-21T15:53:15.419275"}

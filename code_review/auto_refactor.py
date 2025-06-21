@@ -9,37 +9,15 @@ from tqdm import tqdm  # pip install tqdm
 import chromadb
 import subprocess
 import time
-
-from code_review.embed_ingest import ingest_reports
-from code_review.config import cfg  # Ensure you have a code_review/config.py with cfg defined
-
-# ---- Neural Network Growth Stubs ----
 import json
 
-NETWORK_CONNECTIONS_LOG = []
+from code_review.embed_ingest import ingest_reports
+from code_review.config import cfg  # Make sure this exists with your settings
+from code_review.analyzer import analyze_code  # Your code analyzer function
 
-def record_new_interaction(src_module, dst_module, event_type, signal_strength=1.0):
-    """
-    Log a potential neural connection between two modules.
-    """
-    entry = {
-        "from": src_module,
-        "to": dst_module,
-        "event": event_type,
-        "strength": signal_strength,
-        "timestamp": datetime.now().isoformat()
-    }
-    NETWORK_CONNECTIONS_LOG.append(entry)
-    with open("network_connections_log.json", "a") as f:
-        f.write(json.dumps(entry) + "\n")
-    print(f"[STUB] Would connect {src_module} → {dst_module} on '{event_type}' (strength={signal_strength})")
 
-def suggest_module_hooks(module_name, hook_name, reason=None):
-    """
-    Placeholder for adding hooks/callbacks to modules.
-    """
-    print(f"[STUB] Suggest adding hook '{hook_name}' to '{module_name}'. Reason: {reason or 'Future extensibility'}")
-# ---- End Neural Network Growth Stubs ----
+REPORTS_DIR = Path("reports")
+SRC_DIRS = [Path("code_review"), Path("agent"), Path("human_element")]  # Adjust source dirs here
 
 
 def connect_collection():
@@ -101,8 +79,13 @@ def git_commit(path, explanation):
 
 
 def reingest_file(path):
-    print(f"Re-ingesting {path} to update vector DB...")
-    ingest_reports([Path(path)])
+    # Assuming the report is at path + '.json'
+    json_report_path = Path(str(path) + ".json")
+    if json_report_path.exists():
+        print(f"Re-ingesting report {json_report_path} to update vector DB...")
+        ingest_reports([json_report_path])
+    else:
+        print(f"No JSON report found for {path}, skipping re-ingest.")
 
 
 def skip_file(path):
@@ -139,33 +122,12 @@ def auto_refactor_file(meta, model="mistral", dry_run=True):
     # Remove code fences if present
     new_code = strip_code_fences(new_code)
 
-    # === INSERT HERE: Format new_code with Black before comparing/writing ===
-    try:
-        import black
-        mode = black.Mode()
-        new_code = black.format_str(new_code, mode=mode)
-    except ImportError:
-        print("Black formatter not found; skipping code formatting.")
-
     if new_code.strip().upper() == "NO CHANGE NEEDED":
         return False, "No change needed."
     if new_code.strip() == original_code.strip():
         return False, "No substantive changes."
 
-    # --- Neural Network Refactor Logging ---
-    record_new_interaction(
-        src_module=meta.get('path', 'unknown'),
-        dst_module="refactor_system",
-        event_type="auto_refactor_applied"
-    )
-
-    if explanation and ("hook" in explanation or "event" in explanation or "callback" in explanation):
-        suggest_module_hooks(
-            module_name=meta.get('path', 'unknown'),
-            hook_name="proposed_hook_from_llm",
-            reason=explanation
-        )
-    # --- End Neural Network Refactor Logging ---
+    # Here you can add your neural network refactor logging if you want
 
     if not dry_run:
         backup_file(path)
@@ -176,9 +138,45 @@ def auto_refactor_file(meta, model="mistral", dry_run=True):
 
     return True, explanation or "AI Refactor applied."
 
+
 def estimate_run_time(results, model="mistral"):
     per_file_sec = 15  # Average LLM time per file, adjust as needed
     return len(results) * per_file_sec
+
+
+def generate_report_for_file(filepath: Path):
+    try:
+        code = filepath.read_text(encoding="utf-8")
+        report = analyze_code(code)
+        if not isinstance(report, list):
+            report = [report]
+        REPORTS_DIR.mkdir(exist_ok=True)
+        report_path = REPORTS_DIR / (filepath.stem + ".json")
+        with open(report_path, "w", encoding="utf-8") as f:
+            json.dump(report, f, indent=2)
+        print(f"Report generated: {report_path}")
+    except Exception as e:
+        print(f"Failed to generate report for {filepath}: {e}")
+
+
+def generate_reports(full=True):
+    for src_dir in SRC_DIRS:
+        for root, _, files in os.walk(src_dir):
+            for file in files:
+                if file.endswith(".py"):
+                    filepath = Path(root) / file
+                    generate_report_for_file(filepath)
+    print(f"Generated reports for source files.")
+
+
+def ingest_all_reports():
+    json_reports = list(REPORTS_DIR.glob("*.json"))
+    if not json_reports:
+        print("No JSON reports found for ingestion.")
+        return
+    print(f"Ingesting {len(json_reports)} reports...")
+    ingest_reports(json_reports)
+    print("Ingestion complete.")
 
 
 def main():
@@ -203,7 +201,17 @@ def main():
         "--keyword",
         type=str,
         help="Only refactor files containing keyword in filename")
+    parser.add_argument(
+        "--generate-reports",
+        action="store_true",
+        help="Generate and ingest code analysis reports before refactoring"
+    )
     args = parser.parse_args()
+
+    if args.generate_reports:
+        print("Generating code analysis reports...")
+        generate_reports(full=True)
+        ingest_all_reports()
 
     collection = connect_collection()
     all_docs = collection.get(include=["metadatas"])
@@ -250,5 +258,7 @@ def main():
     for item in change_log:
         print("  -", item)
     print("\nAll done.")
+
+
 if __name__ == "__main__":
     main()
