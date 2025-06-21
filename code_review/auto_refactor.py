@@ -116,8 +116,6 @@ def auto_refactor_file(meta, model="mistral", dry_run=True):
     if new_code.strip() == original_code.strip():
         return False, "No substantive changes."
 
-
-
     if not dry_run:
         backup_file(path)
         with open(path, "w", encoding="utf-8") as f:
@@ -126,7 +124,6 @@ def auto_refactor_file(meta, model="mistral", dry_run=True):
         reingest_file(path)
 
     return True, explanation or "AI Refactor applied."
-
 
 def estimate_run_time(results, model="mistral"):
     per_file_sec = 15  # Average LLM time per file, adjust as needed
@@ -200,12 +197,9 @@ def main():
             change_log.append(summary)
         pbar.update(1)
     pbar.close()
-
     print("\nSummary of changes:")
     for item in change_log:
         print("  -", item)
     print("\nAll done.")
-
-
 if __name__ == "__main__":
     main()
