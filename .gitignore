@@ -248,3 +248,50 @@ code_memory/chroma_db/
 # Miscellaneous
 *.bak
 *.tmp
+# Bytecode & cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pkl
+
+# Backup/junk files
+*.bak
+*.tmp
+*.swp
+*.ai
+*.old
+*.log
+
+# Environment
+.env
+.venv/
+env/
+venv/
+ENV/
+
+# Editors
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Distribution
+build/
+dist/
+*.egg-info/
+
+# Data & weights
+data/
+logs/
+checkpoints/
+*.h5
+*.pt
+*.ckpt
+
+# Jupyter
+.ipynb_checkpoints/
+
+# ChromaDB or embedding dirs
+code_memory/chroma_db/

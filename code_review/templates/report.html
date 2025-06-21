@@ -1,0 +1,58 @@
+<!-- code_review/templates/report.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Review Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    h1, h2 { color: #333; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 2rem; }
+    th, td { padding: 0.5rem; border: 1px solid #ccc; text-align: left; }
+    th { background-color: #f4f4f4; }
+    .flag { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Code Review Summary</h1>
+  <p>Generated at {{ summary.timestamp }}</p>
+  <h2>Project Overview</h2>
+  <ul>
+    <li>Total files: {{ summary.total_files }}</li>
+    <li>Total LOC: {{ summary.total_loc }}</li>
+    <li>Total SLOC: {{ summary.total_sloc }}</li>
+    <li>Average LOC per file: {{ summary.avg_loc_per_file }}</li>
+    <li>Import density: {{ summary.import_density }}</li>
+  </ul>
+  <h2>Top Offenders</h2>
+  <table>
+    <thead>
+      <tr><th>Category</th><th>Files</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>High Cyclomatic Complexity</td><td>{{ summary.top_cyclomatic_by_file | join(", ") }}</td></tr>
+      <tr><td>High Cognitive Complexity</td><td>{{ summary.top_cognitive_by_file | join(", ") }}</td></tr>
+      <tr><td>High Import Centrality</td><td>{{ summary.top_import_centrality_by_file | join(", ") }}</td></tr>
+    </tbody>
+  </table>
+  <h2>Longest Function</h2>
+  <p>File: {{ summary.longest_function.file }}, Function: {{ summary.longest_function.name }}, Lines: {{ summary.longest_function.length }}</p>
+
+  <h1>Detailed Metrics</h1>
+  {% for file in metrics %}
+    <h2>{{ file.file }}</h2>
+    <table>
+      <tr><th>LOC</th><td>{{ file.loc }}</td></tr>
+      <tr><th>SLOC</th><td>{{ file.sloc }}</td></tr>
+      <tr><th>Comments</th><td>{{ file.comments }}</td></tr>
+      <tr><th>Maintainability Index</th><td>{{ file.maintainability_index }}</td></tr>
+      <tr><th>Avg Cyclomatic Complexity</th><td>{{ file.avg_cyclomatic_complexity }}</td></tr>
+      <tr><th>Avg Cognitive Complexity</th><td>{{ file.avg_cognitive_complexity }}</td></tr>
+      <tr><th>Long Functions Count</th><td>{{ file.long_functions_count }}</td></tr>
+      <tr><th>Flake8 Errors</th><td>{{ file.flake8_errors_count }}</td></tr>
+      <tr><th>Flake8 Warnings</th><td>{{ file.flake8_warnings_count }}</td></tr>
+    </table>
+  {% endfor %}
+</body>
+</html>
