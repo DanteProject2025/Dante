@@ -116,12 +116,7 @@ def auto_refactor_file(meta, model="mistral", dry_run=True):
     if new_code.strip() == original_code.strip():
         return False, "No substantive changes."
 
-    # Diff output for summary/logging
-    diff = difflib.unified_diff(
-        original_code.splitlines(), new_code.splitlines(),
-        fromfile=path, tofile=path + ".ai", lineterm=''
-    )
-    #diff_output = "\n".join(diff)
+
 
     if not dry_run:
         backup_file(path)
@@ -191,7 +186,7 @@ def main():
         print("Aborted.")
         return
 
-    #auto_approve = True  # First question only
+    
 
     print("Processing files...\n")
     pbar = tqdm(total=len(results), ncols=80, desc="Refactor Progress")
