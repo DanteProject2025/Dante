@@ -1,35 +1,54 @@
 # === integration_rules.py ===
 """
-Stub module for loading and applying integration rules.
+Module for managing integration rules.
 """
 
 import json
 import os
 
+class IntegrationRulesManager:
+    def __init__(self, path: str):
+        self._path = path
 
-def load_integration_rules(path: str) -> dict:
-    """
-    Load integration rules from a JSON file at the given path.
-    Returns a dict with a 'rules' list.
-    """
-    if not os.path.exists(path):
-        return {"rules": []}
-    with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
+    def load(self) -> dict:
+        if not os.path.exists(self._path):
+            return {"rules": []}
+        with open(self._path, "r", encoding="utf-8") as f:
+            return json.load(f)
 
+class IntegrationRule:
+    def apply_to_identity(self, identity):
+        # Example implementation:
+        # from identity.identity import load_identity, save_identity
+        # identity = load_identity()
+        # action = self._action
+        # component = action.get("update_identity_component")
+        # delta = action.get("delta")
+        # if component and delta is not None:
+        #     identity[component] = identity.get(component, 0) + float(delta)
+        #     save_identity(identity)
 
-def apply_rule_to_identity(rule: dict) -> None:
-    """
-    Placeholder for applying a single integration rule to identity.
-    Actual identity updates should be implemented here.
-    """
-    # Example implementation:
-    # from identity.identity import load_identity, save_identity
-    # identity = load_identity()
-    # action = rule.get("action", {})
-    # component = action.get("update_identity_component")
-    # delta = action.get("delta")
-    # if component and delta is not None:
-    #     identity[component] = identity.get(component, 0) + float(delta)
-    #     save_identity(identity)
-    pass
+    @property
+    def _action(self):
+        raise NotImplementedError("Subclasses must implement this property.")
+
+class SpecificIntegrationRule(IntegrationRule):
+    def __init__(self, rule_dict):
+        self._rule_dict = rule_dict
+
+    @property
+    def _action(self):
+        action_dict = self._rule_dict.get("action")
+        return {k: v for k, v in action_dict.items() if k != "update_identity_component"}
+
+def apply_integration_rules_to_identity(identity, rules):
+    for rule in rules:
+        rule.apply_to_identity(identity)
+
+# === main.py ===
+from integration_rules import IntegrationRulesManager, SpecificIntegrationRule
+
+def load_specific_integration_rules(path: str) -> list[SpecificIntegrationRule]:
+    manager = IntegrationRulesManager(path)
+    rules = [SpecificIntegrationRule(rule) for rule in manager.load()["rules"]]
+    return rules
