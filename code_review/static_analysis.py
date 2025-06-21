@@ -192,4 +192,3 @@ def analyze_project(root: str) -> list:
                 logger.debug(f"Skipping file due to analysis error: {e}")
 
     return metrics
-

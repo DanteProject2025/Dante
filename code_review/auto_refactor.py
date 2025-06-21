@@ -121,7 +121,7 @@ def auto_refactor_file(meta, model="mistral", dry_run=True):
         original_code.splitlines(), new_code.splitlines(),
         fromfile=path, tofile=path + ".ai", lineterm=''
     )
-    diff_output = "\n".join(diff)
+    #diff_output = "\n".join(diff)
 
     if not dry_run:
         backup_file(path)
@@ -191,7 +191,7 @@ def main():
         print("Aborted.")
         return
 
-    auto_approve = True  # First question only
+    #auto_approve = True  # First question only
 
     print("Processing files...\n")
     pbar = tqdm(total=len(results), ncols=80, desc="Refactor Progress")
