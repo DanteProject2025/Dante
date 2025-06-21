@@ -20,10 +20,8 @@ class EncodingModule(Module):
             getattr(self, action)(payload)
 
     def levels_of_processing(self, payload: dict):
-        print(
-            f"[Encoding] Depth: {
-                payload.get('depth')} using settings: {
-                self.settings.get('levels_of_processing')}")
+        print(f"[Encoding] Depth: {payload.get('depth')} using settings: {self.settings.get('levels_of_processing')}")
+
 
     def elaboration(self, payload: dict):
         print("[Encoding] Performing elaboration.")

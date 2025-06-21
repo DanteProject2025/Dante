@@ -6,13 +6,13 @@
   "self_actualization": 0.08,
   "history_self_actualization": [
     {
-      "timestamp": "2025-06-21T16:09:57.910941+00:00",
+      "timestamp": "2025-06-21T16:19:13.942696+00:00",
       "score": 0.08
     }
   ],
   "self_efficacy": 0.5,
   "traits": {
-    "openness": 0.5,
+    "openness": 0.55,
     "conscientiousness": 0.5,
     "extraversion": 0.55,
     "agreeableness": 0.5,
@@ -20,7 +20,7 @@
   },
   "motivation_history": [
     {
-      "timestamp": "2025-06-21T16:09:57.919044+00:00",
+      "timestamp": "2025-06-21T16:19:13.955192+00:00",
       "before": {
         "instincts": null,
         "drive_levels": null,
@@ -67,7 +67,7 @@
   },
   "instinct_history": [
     {
-      "timestamp": "2025-06-21T16:09:57.919060+00:00",
+      "timestamp": "2025-06-21T16:19:13.955202+00:00",
       "instincts": {
         "food": 0.0,
         "shelter": 0.0,
@@ -79,14 +79,14 @@
   "drive_levels": {},
   "drive_history": [
     {
-      "timestamp": "2025-06-21T16:09:57.919095+00:00",
+      "timestamp": "2025-06-21T16:19:13.955225+00:00",
       "drive_levels": {}
     }
   ],
   "arousal_optimal": 0.5,
   "arousal_history": [
     {
-      "timestamp": "2025-06-21T16:09:57.919107+00:00",
+      "timestamp": "2025-06-21T16:19:13.955232+00:00",
       "optimal": 0.5,
       "stress": 0.0,
       "boredom": 0.0
@@ -103,7 +103,7 @@
   },
   "needs_history": [
     {
-      "timestamp": "2025-06-21T16:09:57.919117+00:00",
+      "timestamp": "2025-06-21T16:19:13.955238+00:00",
       "needs": {
         "physiological": 0.0,
         "safety": 0.0,
@@ -124,7 +124,7 @@
   "expectancy_value": {},
   "expectancy_history": [
     {
-      "timestamp": "2025-06-21T16:09:57.919140+00:00",
+      "timestamp": "2025-06-21T16:19:13.955257+00:00",
       "profile": {}
     }
   ],
@@ -136,7 +136,7 @@
   },
   "sd_history": [
     {
-      "timestamp": "2025-06-21T16:09:57.919145+00:00",
+      "timestamp": "2025-06-21T16:19:13.955260+00:00",
       "sd": {
         "autonomy": 0.0,
         "competence": 0.0,
@@ -148,29 +148,35 @@
   "hierarchy_stage": "physiological",
   "hierarchy_history": [
     {
-      "timestamp": "2025-06-21T16:09:57.919164+00:00",
+      "timestamp": "2025-06-21T16:19:13.955272+00:00",
       "stage": "physiological"
     }
   ],
   "attitudes": {},
   "attitude_history": [
     {
-      "timestamp": "2025-06-21T16:09:57.929295+00:00",
+      "timestamp": "2025-06-21T16:19:13.969599+00:00",
       "attitudes": {}
     }
   ],
   "emotional_state": {
     "expressions": [],
     "appraisals": [],
-    "detected_emotions": []
+    "detected_emotions": [
+      "sadness",
+      "fear"
+    ]
   },
   "emotion_history": [
     {
-      "timestamp": "2025-06-21T16:09:57.937851+00:00",
+      "timestamp": "2025-06-21T16:19:13.980715+00:00",
       "state": {
         "expressions": [],
         "appraisals": [],
-        "detected_emotions": []
+        "detected_emotions": [
+          "sadness",
+          "fear"
+        ]
       }
     }
   ]
