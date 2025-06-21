@@ -183,8 +183,6 @@ def main():
         print("Aborted.")
         return
 
-    
-
     print("Processing files...\n")
     pbar = tqdm(total=len(results), ncols=80, desc="Refactor Progress")
     change_log = []
