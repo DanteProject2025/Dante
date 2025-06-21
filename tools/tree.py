@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+
 def print_tree_level_1_with_files(root: Path):
     print(f"\n📁 Project Tree: {root.name}\n")
 
@@ -16,6 +17,7 @@ def print_tree_level_1_with_files(root: Path):
                     print(f"    📄 {sub.name}")
         elif entry.suffix in {".py", ".ipynb"}:
             print(f"📄 {entry.name}")
+
 
 if __name__ == "__main__":
     root_dir = Path(".").resolve()

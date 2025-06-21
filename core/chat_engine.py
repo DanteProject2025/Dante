@@ -2,15 +2,18 @@
 
 import ollama  # or use openai if you're switching later
 
+
 class ChatEngine:
     def __init__(self, model="mistral"):
         self.model = model
 
     def build_prompt(self, history):
         return [
-            {"role": "system", "content": "You are Dante, a helpful, emotionally intelligent lab assistant. Keep replies clear, brief, and humanlike."},
-            *history
-        ]
+            {
+                "role": "system",
+                "content": "You are Dante, a helpful, emotionally intelligent lab assistant. Keep replies clear, brief, and humanlike."},
+            *
+            history]
 
     def construct_message(self, chat_history):
         prompt = self.build_prompt(chat_history)

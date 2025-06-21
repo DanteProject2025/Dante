@@ -1,24 +1,28 @@
-import misc.os
-import misc.sys
-import misc.re
+import os
+import sys
+import re
 import difflib
-import misc.requests
-from misc.pathlib import Path
-from misc.misc.datetime import misc.misc.datetime
-from misc.tqdm import misc.tqdm  # pip install tqdm
+import requests
+from pathlib import Path
+from datetime import datetime
+from tqdm import tqdm  # pip install tqdm
 import chromadb
-from misc.misc.config import misc.misc.cfg
-from code_review.embed_ingest import ingest_reports
-import misc.subprocess
+import subprocess
 import time
+
+from code_review.embed_ingest import ingest_reports
+from code_review.config import cfg  # Ensure you have a code_review/config.py with cfg defined
+
 
 def connect_collection():
     chroma = chromadb.PersistentClient(path=str(cfg.cache_dir / "chroma_db"))
     return chroma.get_or_create_collection("code_review_reports")
 
+
 def strip_code_fences(text):
-    """Remove all Markdown code fences (```python, ```) from misc.text."""
+    """Remove all Markdown code fences (```python, ```) from text."""
     return "\n".join(line for line in text.splitlines() if not re.match(r"^\s*```", line))
+
 
 def ai_review_and_refactor(meta, code, model="mistral"):
     prompt = f"""You are a senior Python engineer. Review the following code and metrics:
@@ -48,6 +52,7 @@ NEW CODE: NO CHANGE NEEDED.
     r.raise_for_status()
     return r.json()["response"].strip()
 
+
 def backup_file(path):
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     backup_path = f"{path}.bak_{timestamp}"
@@ -55,18 +60,22 @@ def backup_file(path):
     print(f"Backup created: {backup_path}")
     return backup_path
 
+
 def git_commit(path, explanation):
     try:
         subprocess.run(["git", "add", path], check=True)
         commit_msg = f"[auto_refactor] {os.path.basename(path)}: {explanation[:72]}"
-        result = subprocess.run(["git", "commit", "-m", commit_msg], capture_output=True, text=True, check=True)
+        result = subprocess.run(["git", "commit", "-m", commit_msg],
+                                capture_output=True, text=True, check=True)
         print(f"Committed: {commit_msg}\n{result.stdout}")
     except Exception as e:
         print(f"Git commit failed: {e}")
 
+
 def reingest_file(path):
     print(f"Re-ingesting {path} to update vector DB...")
     ingest_reports([Path(path)])
+
 
 def skip_file(path):
     return (
@@ -77,6 +86,7 @@ def skip_file(path):
         or path.startswith('.')
         or not path.endswith('.py')
     )
+
 
 def auto_refactor_file(meta, model="mistral", dry_run=True):
     path = meta['path']
@@ -122,31 +132,46 @@ def auto_refactor_file(meta, model="mistral", dry_run=True):
 
     return True, explanation or "AI Refactor applied."
 
+
 def estimate_run_time(results, model="mistral"):
-    # This is a rough guess; you could time a sample call for accuracy.
     per_file_sec = 15  # Average LLM time per file, adjust as needed
     return len(results) * per_file_sec
 
+
 def main():
-    import misc.misc.argparse
+    import argparse
     parser = argparse.ArgumentParser(description="Self-improving AI code refactor (Ollama+Git)")
-    parser.add_argument("--model", type=str, default="mistral", help="Ollama model (default: mistral)")
-    parser.add_argument("--apply", action="store_true", help="Actually write changes (not a dry run)")
+    parser.add_argument("--model", type=str, default="mistral",
+                        help="Ollama model (default: mistral)")
+    parser.add_argument(
+        "--apply",
+        action="store_true",
+        help="Actually write changes (not a dry run)")
     parser.add_argument("--limit", type=int, help="Limit number of files to refactor")
-    parser.add_argument("--min_maintainability", type=float, help="Only refactor files with maintainability ≤ value")
-    parser.add_argument("--max_complexity", type=float, help="Only refactor files with complexity ≥ value")
-    parser.add_argument("--keyword", type=str, help="Only refactor files containing keyword in filename")
+    parser.add_argument(
+        "--min_maintainability",
+        type=float,
+        help="Only refactor files with maintainability ≤ value")
+    parser.add_argument(
+        "--max_complexity",
+        type=float,
+        help="Only refactor files with complexity ≥ value")
+    parser.add_argument(
+        "--keyword",
+        type=str,
+        help="Only refactor files containing keyword in filename")
     args = parser.parse_args()
 
     collection = connect_collection()
-    all = collection.get(include=["metadatas"])
-    metadatas = all["metadatas"]
-    ids = all["ids"]
+    all_docs = collection.get(include=["metadatas"])
+    metadatas = all_docs["metadatas"]
+    ids = all_docs["ids"]
     results = []
     for doc_id, meta in zip(ids, metadatas):
         if skip_file(meta['path']):
             continue
-        if args.min_maintainability is not None and meta.get('maintainability', 100) > args.min_maintainability:
+        if args.min_maintainability is not None and meta.get(
+                'maintainability', 100) > args.min_maintainability:
             continue
         if args.max_complexity is not None and meta.get('complexity', 0) < args.max_complexity:
             continue
@@ -155,7 +180,6 @@ def main():
         results.append((doc_id, meta))
     print(f"\nAuto-refactor: {len(results)} candidate files.\n")
 
-    # Estimate and prompt
     est_time = estimate_run_time(results, args.model)
     mins = est_time // 60
     secs = est_time % 60
@@ -173,7 +197,6 @@ def main():
     pbar = tqdm(total=len(results), ncols=80, desc="Refactor Progress")
     change_log = []
     for idx, (doc_id, meta) in enumerate(results):
-        # skip if limit reached
         if args.limit and idx >= args.limit:
             break
         success, explanation = auto_refactor_file(meta, model=args.model, dry_run=not args.apply)
@@ -187,6 +210,7 @@ def main():
     for item in change_log:
         print("  -", item)
     print("\nAll done.")
+
 
 if __name__ == "__main__":
     main()

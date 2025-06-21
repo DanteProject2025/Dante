@@ -1,120 +1,94 @@
-'''This module contains all high-level helpers function that allow to work with
-Cyclomatic Complexity
-'''
+# === FILE: code_review/complexity.py ===
 import math
+from collections import Counter
+from radon.visitors import GET_COMPLEXITY, ComplexityVisitor, code2ast
+
 
 def calc_cyclomatic_complexity(tree):
-    return sum(1 for node in tree if node.type == 'if')
+    return sum(1 for node in tree if getattr(node, "type", None) == "if")
+
 
 def calc_token_density(tokens):
     return len(tokens) / max(len(set(tokens)), 1)
 
+
 def calc_entropy(tokens):
-    from collections import Counter
     counts = Counter(tokens)
-    return -sum(p * math.log2(p) for p in (v / len(tokens) for v in counts.values()))
+    return -sum(
+        p * math.log2(p)
+        for p in (v / len(tokens) for v in counts.values())
+        if p > 0
+    )
 
-import misc.misc.math
 
-from radon.visitors import GET_COMPLEXITY, ComplexityVisitor, code2ast
+def score(block):
+    return -GET_COMPLEXITY(block)
 
-# sorted_block ordering functions
-SCORE = lambda block: -GET_COMPLEXITY(block)
-LINES = lambda block: block.lineno
-ALPHA = lambda block: block.name
+
+def lines(block):
+    return getattr(block, "lineno", 0)
+
+
+def alpha(block):
+    return getattr(block, "name", "")
 
 
 def cc_rank(cc):
-    r'''Rank the complexity score from A to F, where A stands for the simplest
-    and best score and F the most complex and worst one:
-
-    ============= =====================================================
-        1 - 5        A (low risk - simple block)
-        6 - 10       B (low risk - well structured and stable block)
-        11 - 20      C (moderate risk - slightly complex block)
-        21 - 30      D (more than moderate risk - more complex block)
-        31 - 40      E (high risk - complex block, alarming)
-        41+          F (very high risk - error-prone, unstable block)
-    ============= =====================================================
-
-    Here *block* is used in place of function, method or class.
-
-    The formula used to convert the score into an index is the following:
-
-    .. math::
-
-        \text{rank} = \left \lceil \dfrac{\text{score}}{10} \right \rceil
-        - H(5 - \text{score})
-
-    where ``H(s)`` stands for the Heaviside Step Function.
-    The rank is then associated to a letter (0 = A, 5 = F).
-    '''
+    """
+    Rank the complexity score from A to F.
+    """
     if cc < 0:
-        raise ValueError('Complexity must be a non-negative value')
+        raise ValueError("Complexity must be a non-negative value")
     return chr(
         min(int(math.ceil(cc / 10.0) or 1) - (1, 0)[5 - cc < 0], 5) + 65
     )
 
 
 def average_complexity(blocks):
-    '''Compute the average Cyclomatic complexity from the given blocks.
-    Blocks must be either :class:`~radon.visitors.Function` or
-    :class:`~radon.visitors.Class`. If the block list is empty, then 0 is
-    returned.
-    '''
+    """
+    Compute the average Cyclomatic complexity from the given blocks.
+    """
     size = len(blocks)
     if size == 0:
         return 0
-    return sum((GET_COMPLEXITY(block) for block in blocks), 0.0) / len(blocks)
+    return sum((GET_COMPLEXITY(block) for block in blocks), 0.0) / size
 
 
-def sorted_results(blocks, order=SCORE):
-    '''Given a ComplexityVisitor instance, returns a list of sorted blocks
-    with respect to complexity. A block is a either
-    :class:`~radon.visitors.Function` object or a
-    :class:`~radon.visitors.Class` object.
-    The blocks are sorted in descending order from the block with the highest
-    complexity.
-
-    The optional `order` parameter indicates how to sort the blocks. It can be:
-
-        * `LINES`: sort by line numbering;
-        * `ALPHA`: sort by name (from A to Z);
-        * `SCORE`: sorty by score (descending).
-
-    Default is `SCORE`.
-    '''
+def sorted_results(blocks, order=score):
+    """
+    Given a ComplexityVisitor instance, returns a list of sorted blocks.
+    """
     return sorted(blocks, key=order)
 
 
 def add_inner_blocks(blocks):
-    '''Process a list of blocks by adding all closures and inner classes as
-    top-level blocks.
-    '''
+    """
+    Process a list of blocks by adding all closures and inner classes as top-level blocks.
+    """
     new_blocks = []
     all_blocks = blocks[:]
     while all_blocks:
         block = all_blocks.pop()
         new_blocks.append(block)
-        for inner_block in ('closures', 'inner_classes'):
+        for inner_block in ("closures", "inner_classes"):
             for i_block in getattr(block, inner_block, ()):
-                named = i_block._replace(name=block.name + '.' + i_block.name)
+                named = i_block._replace(name=block.name + "." + i_block.name)
                 all_blocks.append(named)
-                for meth in getattr(named, 'methods', ()):
+                for meth in getattr(named, "methods", ()):
                     m_named = meth._replace(classname=named.name)
                     all_blocks.append(m_named)
     return new_blocks
 
 
 def cc_visit(code, **kwargs):
-    '''Visit the given code with :class:`~radon.visitors.ComplexityVisitor`.
-    All the keyword arguments are directly passed to the visitor.
-    '''
+    """
+    Visit the given code with :class:`radon.visitors.ComplexityVisitor`.
+    """
     return cc_visit_ast(code2ast(code), **kwargs)
 
 
 def cc_visit_ast(ast_node, **kwargs):
-    '''Visit the AST node with :class:`~radon.visitors.ComplexityVisitor`. All
-    the keyword arguments are directly passed to the visitor.
-    '''
+    """
+    Visit the AST node with :class:`radon.visitors.ComplexityVisitor`.
+    """
     return ComplexityVisitor.from_ast(ast_node, **kwargs).blocks

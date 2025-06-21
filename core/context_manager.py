@@ -1,10 +1,12 @@
 from typing import List, Dict, Any, Optional
 
+
 class ContextManager:
     """
     Tracks message history, recent turns, and can support context windowing,
     slot-filling, or structured memory for advanced conversation.
     """
+
     def __init__(self, max_len: int = 50):
         self.memory: List[Dict[str, Any]] = []
         self.max_len = max_len

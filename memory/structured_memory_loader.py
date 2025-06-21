@@ -6,6 +6,7 @@ from typing import Dict, Any
 
 MEMORY_ROOT = os.path.dirname(__file__)
 
+
 def load_json_modules_from(folder: str) -> Dict[str, Any]:
     """
     Load all JSON files from the given subfolder under memory/.
@@ -30,6 +31,7 @@ def load_json_modules_from(folder: str) -> Dict[str, Any]:
         except Exception as e:
             print(f"[StructuredMemory] Failed to load {fname}: {e}")
     return modules
+
 
 def load_all_structured_memory() -> Dict[str, Dict[str, Any]]:
     """

@@ -1,11 +1,14 @@
 from typing import List, Dict, Any
 
+
 def analyze_code(code: str) -> Dict[str, Any]:
     # Implement code analysis logic here
     return {}
 
+
 def summarize_issues(issues: List[Dict[str, Any]]) -> str:
     return ""
+
 
 def recommend_fixes(issues: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     return []
@@ -26,10 +29,12 @@ def compute_aggregates(metrics: List[Dict[str, Any]]) -> Dict[str, Any]:
         'avg_imports_per_file': avg_imports,
     }
 
+
 def find_top_offenders(metrics: List[Dict[str, Any]], metric_name: str) -> List[str]:
     sorted_metrics = sorted(metrics, key=lambda m: m.get(metric_name, 0), reverse=True)[:5]
     top_files = [m['file'] for m in sorted_metrics]
     return top_files
+
 
 def find_longest_function(metrics: List[Dict[str, Any]]) -> Dict[str, Any]:
     longest_func = None
@@ -40,6 +45,7 @@ def find_longest_function(metrics: List[Dict[str, Any]]) -> Dict[str, Any]:
                 longest_func = {'file': m['file'], **lf}
                 max_length = lf['length']
     return longest_func or {}
+
 
 def summarize_metrics(metrics: List[Dict[str, Any]]) -> Dict[str, Any]:
     aggregates = compute_aggregates(metrics)

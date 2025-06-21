@@ -5,6 +5,7 @@ from PyQt5.QtWidgets import (
 )
 from PyQt5.QtCore import Qt
 
+
 class MainWindow(QMainWindow):
     """
     Dante Lab Assistant main window:
@@ -72,8 +73,11 @@ class MainWindow(QMainWindow):
         self.statusBar().showMessage(f"Theme switched to {theme}")
 
     def _show_about(self):
-        QMessageBox.information(self, "About Dante",
+        QMessageBox.information(
+            self,
+            "About Dante",
             "Dante Lab Assistant v1.0\nAn AI-powered lab notebook and conversational partner.")
+
 
 if __name__ == '__main__':
     app = QApplication(sys.argv)

@@ -18,11 +18,13 @@ SUGGESTED_STRUCTURE = {
     "history": [], "human_element": [], "utils": [], "scripts": [], "misc": []
 }
 
+
 def should_skip(path: Path):
     return (
         any(part in SKIP_FOLDERS for part in path.parts)
         or path.name == Path(__file__).name
     )
+
 
 def resolve_stdlib_conflicts(root_dir: Path, skip_dirs):
     stdlib_modules = set(sys.builtin_module_names)
@@ -40,6 +42,7 @@ def resolve_stdlib_conflicts(root_dir: Path, skip_dirs):
             conflicts.append((path, new_path))
     return conflicts
 
+
 def restore_files_from_legacy():
     legacy_dir = ROOT_DIR / "legacy"
     if not legacy_dir.exists():
@@ -51,8 +54,10 @@ def restore_files_from_legacy():
         print(f"Restoring {bak_file} -> {restore_path}")
         shutil.move(str(bak_file), restore_path)
 
+
 def collect_py_files():
     return [p for p in ROOT_DIR.rglob("*.py") if not should_skip(p)]
+
 
 def collect_junk():
     junk = []
@@ -67,6 +72,7 @@ def collect_junk():
             junk.append(path)
     return junk
 
+
 def archive_files(files):
     for file in files:
         backup_dir = file.parent / "backup"
@@ -74,6 +80,7 @@ def archive_files(files):
         dest = backup_dir / file.name
         print(f"Archiving {file} -> {dest}")
         shutil.move(str(file), dest)
+
 
 def remove_files(files):
     for file in files:
@@ -85,6 +92,7 @@ def remove_files(files):
             print(f"Deleted {file}")
         except Exception as e:
             print(f"Failed to delete {file}: {e}")
+
 
 def suggest_structure(files):
     plan = {k: [] for k in SUGGESTED_STRUCTURE}
@@ -100,6 +108,7 @@ def suggest_structure(files):
             plan["misc"].append(file)
     return plan
 
+
 def move_files(plan):
     for cat, files in plan.items():
         dest_folder = ROOT_DIR / cat
@@ -110,6 +119,7 @@ def move_files(plan):
                 print(f"Moving {file} -> {dest}")
                 shutil.move(str(file), dest)
 
+
 def build_import_mapping(plan):
     mapping = {}
     for cat, files in plan.items():
@@ -118,6 +128,7 @@ def build_import_mapping(plan):
             new_path = f"{cat}.{file.stem}"
             mapping[old_path] = new_path
     return mapping
+
 
 def update_imports(mapping, verbose=False):
     pyfiles = [p for p in ROOT_DIR.rglob("*.py") if not should_skip(p)]
@@ -138,6 +149,7 @@ def update_imports(mapping, verbose=False):
                     bar.write(f"Failed to update {pyfile}: {e}")
             bar.update()
 
+
 if __name__ == "__main__":
     print("\n🔍 Resolving standard library conflicts...")
     resolve_stdlib_conflicts(ROOT_DIR, SKIP_FOLDERS)
@@ -150,7 +162,8 @@ if __name__ == "__main__":
     junk_files = collect_junk()
 
     print("\n📁 Archiving .bak/.ai files into local backups...")
-    archive_files([p for p in py_files if any(p.name.endswith(suffix) for suffix in ARCHIVE_SUFFIXES)])
+    archive_files([p for p in py_files if any(p.name.endswith(suffix)
+                  for suffix in ARCHIVE_SUFFIXES)])
 
     print("\n🗑️ Removing junk files...")
     remove_files(junk_files)

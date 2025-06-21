@@ -1,23 +1,26 @@
-# code_review/embed_ingest.py
-import misc.misc.json
-from misc.pathlib import Path
-from misc.typing import List
-from misc.misc.config import misc.misc.cfg  # or wherever your cfg is defined
+# === FILE: code_review/embed_ingest.py ===
+
+import argparse
+import json
+from pathlib import Path
+import shutil
+
 import chromadb
-print("INGEST DB PATH:", str(cfg.cache_dir / 'chroma_db'))
-chroma = chromadb.PersistentClient(path=r"C:\Users\wjone\Dante\code_review\cache\chroma_db")
-from sentence_transformers import misc.SentenceTransformer
-from .config import misc.misc.cfg, logger
+from sentence_transformers import SentenceTransformer
 
-
-# OR, if you’re not using cfg:
-embedding_model = SentenceTransformer(cfg.embedding_model_name if hasattr(cfg, 'embedding_model_name') else 'all-MiniLM-L6-v2')
+from code_review.config import cfg, logger  # Update import path as needed
 
 COLLECTION_NAME = 'code_review_reports'
 
 
-def ingest_reports(json_paths: List[Path]):
+def get_embedding_model():
+    model_name = getattr(cfg, 'embedding_model_name', 'all-MiniLM-L6-v2')
+    return SentenceTransformer(model_name)
+
+
+def ingest_reports(json_paths):
     print("Starting ingestion!")
+    chroma = chromadb.PersistentClient(path=str(cfg.cache_dir / "chroma_db"))
     if COLLECTION_NAME in [col.name for col in chroma.list_collections()]:
         collection = chroma.get_collection(COLLECTION_NAME)
         print(f"Using existing collection: {COLLECTION_NAME}")
@@ -25,9 +28,12 @@ def ingest_reports(json_paths: List[Path]):
         collection = chroma.create_collection(name=COLLECTION_NAME)
         print(f"Created new collection: {COLLECTION_NAME}")
 
+    embedding_model = get_embedding_model()
+
     for path in json_paths:
         print(f"Loading {path}")
-        data = json.loads(path.read_text(encoding='utf-8'))
+        with open(path, encoding='utf-8') as f:
+            data = json.load(f)
 
         if not isinstance(data, list):
             print(f"ERROR: Data in {path} is not a list! Got {type(data)}")
@@ -55,28 +61,28 @@ def ingest_reports(json_paths: List[Path]):
                         'complexity': item.get('avg_cyclomatic_complexity'),
                         'cognitive_complexity': item.get('avg_cognitive_complexity'),
                         'long_functions': item.get('long_functions_count'),
-                        # add other useful stats as desired
                     }],
                     embeddings=[embedding]
                 )
-                print(f"[{idx+1}/{len(data)}] Ingested embedding for {doc_id}")
+                print(f"[{idx + 1}/{len(data)}] Ingested embedding for {doc_id}")
             except Exception as e:
-                print(f"FAILED to ingest {item.get('file','(no file)')}: {e}")
+                print(f"FAILED to ingest {item.get('file', '(no file)')}: {e}")
 
     print("Ingestion complete.")
     print(f"Final collection count: {collection.count()}")
-if __name__ == '__main__':
-    import misc.misc.argparse
 
-    parser = argparse.ArgumentParser(description='Ingest code review reports into ChromaDB')
-    parser.add_argument('reports', nargs='+', type=Path, help='Paths to JSON report files')
-    args = parser.parse_args()
-    ingest_reports(args.reports)
-
-    import shutil
 
 def backup_file(path):
     backup_path = str(path) + ".bak"
     shutil.copy2(path, backup_path)
     print(f"Backup created: {backup_path}")
     return backup_path
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(
+        description='Ingest code review reports into ChromaDB')
+    parser.add_argument('reports', nargs='+', type=Path,
+                        help='Paths to JSON report files')
+    args = parser.parse_args()
+    ingest_reports(args.reports)

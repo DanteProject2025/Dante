@@ -19,7 +19,7 @@ class MemoryStrategiesModule(Module):
     def chunking(self, payload: dict):
         data = payload.get("data", "")
         # simplistic chunk: group by 3
-        chunks = [data[i : i + 3] for i in range(0, len(data), 3)]
+        chunks = [data[i: i + 3] for i in range(0, len(data), 3)]
         print(f"[Strategies] Chunked into {chunks}")
 
     def rehearsal(self, payload: dict):

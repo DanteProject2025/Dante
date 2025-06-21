@@ -2,6 +2,7 @@ from core.dialogue_manager import DialogueManager
 from core.llm_engine import LLMEengine
 from core.prompt import PromptBuilder
 
+
 class ChatController:
     """
     Orchestrates user-chat interactions:
@@ -11,6 +12,7 @@ class ChatController:
       - Detects and executes function calls
       - Logs messages in context
     """
+
     def __init__(self, model_name: str = 'gpt2', intent_config_path: str = 'modules/intent.json'):
         self.dialogue = DialogueManager(intent_config_path=intent_config_path)
         self.llm = LLMEengine(model_name=model_name)

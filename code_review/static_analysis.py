@@ -1,39 +1,34 @@
-# code_review/static_analysis.py
-import misc.os
-import misc.misc.ast
+# === FILE: code_review/static_analysis.py ===
+
+import os
+import ast
 import pickle
 import time
-from misc.pathlib import Path
-from misc.misc.concurrent.futures import ProcessPoolExecutor, as_completed
-from misc.misc.flake8.api import misc.misc.legacy as flake8
+from pathlib import Path
+from concurrent.futures import ProcessPoolExecutor, as_completed
 import networkx as nx
-from .config import misc.misc.cfg, logger
+from .config import cfg, logger
 from .complexity import analyze_complexity
 
-# Setup cache directory for static analysis
-CACHE_DIR = cfg.cache_dir / 'static_cache'
-if cfg.cache_enabled:
-    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+try:
+    from flake8.api import legacy as flake8
+except ImportError:
+    import sys
+    print("flake8 is required. Please install it: pip install flake8")
+    sys.exit(1)
 
 # Setup cache directory for static analysis
 CACHE_DIR = cfg.cache_dir / 'static_cache'
-if cfg.cache_enabled:
+if getattr(cfg, "cache_enabled", True):
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
-# Directories to skip entirely
 EXCLUDE_DIRS = {"venv", "__pycache__", "site-packages"}
 
-# (Optional) Skip giant files >100 KB
 MAX_FILE_SIZE = getattr(cfg, 'max_file_size', 100_000)
-
-# Configurable thresholds
 LONG_FUNC_THRESHOLD = getattr(cfg, 'long_function_threshold', 50)
 
 
 def _file_key(path: Path) -> str:
-    """
-    Generate a cache key based on file path, size, and modification time.
-    """
     stat = path.stat()
     return f"{path.resolve()}:{stat.st_size}:{int(stat.st_mtime)}"
 
@@ -64,9 +59,6 @@ def _save_cache(key: str, data):
 
 
 def _extract_imports(source: str) -> set:
-    """
-    Parse AST to extract imported module names.
-    """
     tree = ast.parse(source)
     imports = set()
     for node in ast.walk(tree):
@@ -80,14 +72,11 @@ def _extract_imports(source: str) -> set:
 
 
 def analyze_file(path: Path) -> dict:
-    """
-    Perform static analysis on a Python file, returning a summary of metrics.
-    """
     key = _file_key(path)
-    if cfg.cache_enabled:
+    if getattr(cfg, "cache_enabled", True):
         cached = _load_cache(key)
         if cached:
-            logger.debug(f"Loaded static metrics from misc.misc.cache for {path}")
+            logger.debug(f"Loaded static metrics from cache for {path}")
             return cached
 
     start = time.perf_counter()
@@ -101,7 +90,6 @@ def analyze_file(path: Path) -> dict:
     classes = [n for n in ast.walk(tree) if isinstance(n, ast.ClassDef)]
     funcs = [n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)]
 
-    # Long function detection
     long_functions = []
     for node in funcs:
         if hasattr(node, 'end_lineno'):
@@ -113,26 +101,25 @@ def analyze_file(path: Path) -> dict:
                     'length': length
                 })
 
-    # Imports
     imports = _extract_imports(source)
 
     # Flake8 linting (ignore line-length)
-    style_guide = flake8.get_style_guide(ignore=['E501'], max_line_length=cfg.file_read_buffer)
+    style_guide = flake8.get_style_guide(ignore=['E501'])
     report = style_guide.check_files([str(path)])
     all_issues = report.get_statistics('')
     flake8_errors = [i for i in all_issues if i.startswith('E')]
     flake8_warnings = [i for i in all_issues if i.startswith('W')]
 
-    # Build import misc.misc.graph node and compute centrality
+    # Build import graph node and compute centrality
     graph = nx.DiGraph()
     graph.add_node(str(path))
     for mod in imports:
         graph.add_edge(str(path), mod)
     centrality = nx.degree_centrality(graph).get(str(path), 0)
 
-    # Derived metrics
     block_cc = [b['cyclomatic_complexity'] for b in comp_metrics['blocks']]
-    block_cog = [b['cognitive_complexity'] for b in comp_metrics['blocks'] if b['cognitive_complexity'] is not None]
+    block_cog = [b['cognitive_complexity']
+                 for b in comp_metrics['blocks'] if b['cognitive_complexity'] is not None]
     high_cc = sum(1 for b in comp_metrics['blocks'] if b['flag_cyclomatic'])
     high_cog = sum(1 for b in comp_metrics['blocks'] if b['flag_cognitive'])
 
@@ -148,8 +135,8 @@ def analyze_file(path: Path) -> dict:
         'halstead': comp_metrics['halstead'],
 
         # Complexity summaries
-        'avg_cyclomatic_complexity': round(sum(block_cc)/len(block_cc), 2) if block_cc else 0,
-        'avg_cognitive_complexity': round(sum(block_cog)/len(block_cog), 2) if block_cog else 0,
+        'avg_cyclomatic_complexity': round(sum(block_cc) / len(block_cc), 2) if block_cc else 0,
+        'avg_cognitive_complexity': round(sum(block_cog) / len(block_cog), 2) if block_cog else 0,
         'high_cyclomatic_count': high_cc,
         'high_cognitive_count': high_cog,
         'long_functions': long_functions,
@@ -172,40 +159,29 @@ def analyze_file(path: Path) -> dict:
         'import_graph': nx.to_dict_of_lists(graph)
     }
 
-    if cfg.cache_enabled:
+    if getattr(cfg, "cache_enabled", True):
         _save_cache(key, result)
 
     return result
 
 
 def analyze_project(root: str) -> list:
-    """
-    Walk the project directory to find .py files and analyze each in parallel.
-    Returns a list of per-file metrics.
-    """
     py_files = []
     for dirpath, dirnames, filenames in os.walk(root):
-        # 1) Skip any excluded directory
         if any(excl in dirpath.split(os.sep) for excl in EXCLUDE_DIRS):
             continue
-
-        # 2) Don’t descend into those dirs
         dirnames[:] = [d for d in dirnames if d not in EXCLUDE_DIRS]
-
         for fname in filenames:
             if not fname.endswith('.py'):
                 continue
             path = Path(dirpath) / fname
-
-            # 3) Skip very large files
             if path.stat().st_size > MAX_FILE_SIZE:
                 logger.debug(f"Skipping large file: {path}")
                 continue
-
             py_files.append(path)
 
     metrics = []
-    with ProcessPoolExecutor(max_workers=cfg.max_workers) as executor:
+    with ProcessPoolExecutor(max_workers=getattr(cfg, "max_workers", 4)) as executor:
         futures = {executor.submit(analyze_file, p): p for p in py_files}
         for fut in as_completed(futures):
             try:
@@ -213,6 +189,7 @@ def analyze_project(root: str) -> list:
                 if res:
                     metrics.append(res)
             except Exception as e:
-                logger.debug(f"Skipping file {path} due to analysis error: {e}")
+                logger.debug(f"Skipping file due to analysis error: {e}")
 
     return metrics
+

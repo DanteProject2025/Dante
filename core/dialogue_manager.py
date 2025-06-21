@@ -5,6 +5,7 @@ from .intent_classifier import IntentClassifier
 from .action_dispatcher import ActionDispatcher
 from .context_manager import ContextManager
 
+
 class DialogueManager:
     """
     Advanced DialogueManager: handles context, intent, slot-filling, and turn-by-turn dialogue for an AI agent.
@@ -40,23 +41,23 @@ class DialogueManager:
         # Preprocess
         for fn in self.pre_processors:
             message = fn(message)
-        
+
         # Intent classification
         intent = self.intent_classifier.classify(message)
         self.current_intent = intent
-        
+
         # Slot filling (stub)
         slots = self._extract_slots(message, intent)
         self._collect_slots(slots)
-        
+
         # Action dispatch
         response = self.action_dispatcher.dispatch(intent, slots)
         self.context_manager.update(message)
-        
+
         # Postprocess
         for fn in self.post_processors:
             response = fn(response)
-        
+
         # Save history
         turn = {
             "timestamp": time.time(),

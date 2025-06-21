@@ -1,10 +1,12 @@
 from typing import Callable, Dict, Any
 
+
 class ActionDispatcher:
     """
     Handles mapping intents (and slots) to callable actions.
     Use register_action to add/replace new intent-action mappings.
     """
+
     def __init__(self):
         self.actions: Dict[str, Callable[..., Any]] = {}
 

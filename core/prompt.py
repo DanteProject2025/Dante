@@ -2,6 +2,7 @@ import sys
 from pathlib import Path
 sys.path.append(str(Path(__file__).resolve().parent))
 
+
 class PromptBuilder:
     def __init__(self, context_manager=None):
         self.context_manager = context_manager

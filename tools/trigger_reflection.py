@@ -33,10 +33,6 @@ for u in updates:
         if decision["accepted"]:
             apply_patch(u["module"], patch, reason=decision["reasoning"])
 
-from identity.runtime.identity_patcher import apply_patch
-from identity.runtime.identity_reasoner import (decide_on_patch,
-                                                review_discrepancies)
-
 
 def auto_update_identity_from_reflection():
     print("[AutoPatch] Reviewing identity modules for unrealized aspirations...")

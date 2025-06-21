@@ -64,7 +64,7 @@ def review_patches():
 
     for i, patch in enumerate(patches):
         print("\n" + "=" * 60)
-        print(f"Patch {i+1}/{len(patches)}")
+        print(f"Patch {i + 1}/{len(patches)}")
         print(patch["reflection"][:1000])
         print("=" * 60)
         decision = (

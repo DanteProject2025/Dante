@@ -9,6 +9,7 @@ try:
 except ImportError:
     TRANSFORMERS_AVAILABLE = False
 
+
 class LLMEengine:
     """
     Flexible LLM Engine supporting both Ollama API and HuggingFace transformers for local models.
@@ -16,6 +17,7 @@ class LLMEengine:
     - Set `engine='hf'` to use HuggingFace transformers.
     - Set `model_name` to model ("mistral", "llama3", or local HF path).
     """
+
     def __init__(
         self,
         model_name: str = 'mistral',
@@ -27,7 +29,8 @@ class LLMEengine:
         self.model_name = model_name
         self.engine = engine
         self.ollama_host = ollama_host.rstrip('/')
-        self.device = device or ('cuda' if TRANSFORMERS_AVAILABLE and torch.cuda.is_available() else 'cpu')
+        self.device = device or (
+            'cuda' if TRANSFORMERS_AVAILABLE and torch.cuda.is_available() else 'cpu')
         self.gen_kwargs = {
             'max_new_tokens': 256,
             'temperature': 0.7,

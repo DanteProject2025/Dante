@@ -2,12 +2,14 @@ import re
 import json
 from typing import Dict, Any, Optional
 
+
 class IntentClassifier:
     """
     Rule-based + keyword + pattern matching intent classifier.
     Can be extended to use ML/NLP models for real intent classification.
     Loads config from a JSON or use defaults.
     """
+
     def __init__(self, config_path: Optional[str] = None):
         self.intent_patterns = {}
         if config_path:

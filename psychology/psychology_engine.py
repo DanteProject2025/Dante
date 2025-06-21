@@ -3,6 +3,7 @@ import json
 from .domain_manager import DomainManager
 from .event_bus import EventBus
 
+
 class PsychologyEngine:
     def __init__(self, registry_path: str, rules_path: str):
         # Load registry
@@ -25,7 +26,10 @@ class PsychologyEngine:
                 # Support both direct and alias lookups:
                 dom = self.domains.get(tgt) or self.domains.get(f"{tgt}_module")
                 if not dom:
-                    raise KeyError(f"Target domain '{tgt}' not found in domains: {list(self.domains.keys())}")
+                    raise KeyError(
+                        f"Target domain '{tgt}' not found in domains: {
+                            list(
+                                self.domains.keys())}")
                 for mod in dom.all_modules():
                     getattr(mod, act)(mapped)
 
