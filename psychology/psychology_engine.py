@@ -3,12 +3,13 @@ import json
 from .domain_manager import DomainManager
 from .event_bus import EventBus
 
-
 class PsychologyEngine:
     def __init__(self, registry_path: str, rules_path: str):
+        # Load registry
         cfg = json.load(open(registry_path, "r"))["dante_psychology"]
-        reg = cfg["registry"]
-        self.domains = {name: DomainManager(name, reg[name]) for name in reg}
+        # Build domains from flat list, passing "" for pattern
+        self.domains = {name: DomainManager(name, "") for name in cfg["modules"]}
+        # Load rules
         self.rules = json.load(open(rules_path, "r"))["interaction_matrix"]
         self._wire_rules()
 
@@ -21,7 +22,11 @@ class PsychologyEngine:
 
             def handler(payload, tgt=tgt_dom, act=action, mapv=mapping):
                 mapped = {out: payload.get(inp) for inp, out in mapv.items()}
-                for mod in self.domains[tgt].all_modules():
+                # Support both direct and alias lookups:
+                dom = self.domains.get(tgt) or self.domains.get(f"{tgt}_module")
+                if not dom:
+                    raise KeyError(f"Target domain '{tgt}' not found in domains: {list(self.domains.keys())}")
+                for mod in dom.all_modules():
                     getattr(mod, act)(mapped)
 
             EventBus.subscribe(src_evt, handler)

@@ -6,13 +6,17 @@
   "self_actualization": 0.08,
   "history_self_actualization": [
     {
-      "timestamp": "2025-06-21T00:46:13.705616+00:00",
+      "timestamp": "2025-06-21T14:56:36.223399+00:00",
+      "score": 0.08
+    },
+    {
+      "timestamp": "2025-06-21T14:58:11.229875+00:00",
       "score": 0.08
     }
   ],
   "self_efficacy": 0.5,
   "traits": {
-    "openness": 0.55,
+    "openness": 0.5,
     "conscientiousness": 0.5,
     "extraversion": 0.55,
     "agreeableness": 0.5,
@@ -20,7 +24,7 @@
   },
   "motivation_history": [
     {
-      "timestamp": "2025-06-21T00:46:13.718752+00:00",
+      "timestamp": "2025-06-21T14:56:36.239494+00:00",
       "before": {
         "instincts": null,
         "drive_levels": null,
@@ -29,6 +33,63 @@
         "expectancy_value": null,
         "self_determination": null,
         "hierarchy_stage": null
+      },
+      "after": {
+        "instincts": {
+          "food": 0.0,
+          "shelter": 0.0,
+          "affiliation": 0.0,
+          "self_preservation": 0.0
+        },
+        "drive_levels": {},
+        "arousal_optimal": 0.5,
+        "needs": {
+          "physiological": 0.0,
+          "safety": 0.0,
+          "social": 0.0,
+          "esteem": 0.0,
+          "cognitive": 0.0,
+          "aesthetic": 0.0,
+          "self_actualization": 0.0
+        },
+        "expectancy_value": {},
+        "self_determination": {
+          "autonomy": 0.0,
+          "competence": 0.0,
+          "relatedness": 0.0,
+          "composite_index": 0.0
+        },
+        "hierarchy_stage": "physiological"
+      }
+    },
+    {
+      "timestamp": "2025-06-21T14:58:11.243893+00:00",
+      "before": {
+        "instincts": {
+          "food": 0.0,
+          "shelter": 0.0,
+          "affiliation": 0.0,
+          "self_preservation": 0.0
+        },
+        "drive_levels": {},
+        "arousal_optimal": 0.5,
+        "needs": {
+          "physiological": 0.0,
+          "safety": 0.0,
+          "social": 0.0,
+          "esteem": 0.0,
+          "cognitive": 0.0,
+          "aesthetic": 0.0,
+          "self_actualization": 0.0
+        },
+        "expectancy_value": {},
+        "self_determination": {
+          "autonomy": 0.0,
+          "competence": 0.0,
+          "relatedness": 0.0,
+          "composite_index": 0.0
+        },
+        "hierarchy_stage": "physiological"
       },
       "after": {
         "instincts": {
@@ -67,7 +128,16 @@
   },
   "instinct_history": [
     {
-      "timestamp": "2025-06-21T00:46:13.718767+00:00",
+      "timestamp": "2025-06-21T14:56:36.239502+00:00",
+      "instincts": {
+        "food": 0.0,
+        "shelter": 0.0,
+        "affiliation": 0.0,
+        "self_preservation": 0.0
+      }
+    },
+    {
+      "timestamp": "2025-06-21T14:58:11.243904+00:00",
       "instincts": {
         "food": 0.0,
         "shelter": 0.0,
@@ -79,14 +149,24 @@
   "drive_levels": {},
   "drive_history": [
     {
-      "timestamp": "2025-06-21T00:46:13.718797+00:00",
+      "timestamp": "2025-06-21T14:56:36.239519+00:00",
+      "drive_levels": {}
+    },
+    {
+      "timestamp": "2025-06-21T14:58:11.243924+00:00",
       "drive_levels": {}
     }
   ],
   "arousal_optimal": 0.5,
   "arousal_history": [
     {
-      "timestamp": "2025-06-21T00:46:13.718806+00:00",
+      "timestamp": "2025-06-21T14:56:36.239525+00:00",
+      "optimal": 0.5,
+      "stress": 0.0,
+      "boredom": 0.0
+    },
+    {
+      "timestamp": "2025-06-21T14:58:11.243929+00:00",
       "optimal": 0.5,
       "stress": 0.0,
       "boredom": 0.0
@@ -103,7 +183,25 @@
   },
   "needs_history": [
     {
-      "timestamp": "2025-06-21T00:46:13.718815+00:00",
+      "timestamp": "2025-06-21T14:56:36.239530+00:00",
+      "needs": {
+        "physiological": 0.0,
+        "safety": 0.0,
+        "social": 0.0,
+        "esteem": 0.0,
+        "cognitive": 0.0,
+        "aesthetic": 0.0,
+        "self_actualization": 0.0
+      },
+      "unmet_deficiency": [
+        "physiological",
+        "safety",
+        "social",
+        "esteem"
+      ]
+    },
+    {
+      "timestamp": "2025-06-21T14:58:11.243935+00:00",
       "needs": {
         "physiological": 0.0,
         "safety": 0.0,
@@ -124,7 +222,11 @@
   "expectancy_value": {},
   "expectancy_history": [
     {
-      "timestamp": "2025-06-21T00:46:13.718834+00:00",
+      "timestamp": "2025-06-21T14:56:36.239540+00:00",
+      "profile": {}
+    },
+    {
+      "timestamp": "2025-06-21T14:58:11.243946+00:00",
       "profile": {}
     }
   ],
@@ -136,7 +238,16 @@
   },
   "sd_history": [
     {
-      "timestamp": "2025-06-21T00:46:13.718839+00:00",
+      "timestamp": "2025-06-21T14:56:36.239543+00:00",
+      "sd": {
+        "autonomy": 0.0,
+        "competence": 0.0,
+        "relatedness": 0.0,
+        "composite_index": 0.0
+      }
+    },
+    {
+      "timestamp": "2025-06-21T14:58:11.243950+00:00",
       "sd": {
         "autonomy": 0.0,
         "competence": 0.0,
@@ -148,35 +259,45 @@
   "hierarchy_stage": "physiological",
   "hierarchy_history": [
     {
-      "timestamp": "2025-06-21T00:46:13.718856+00:00",
+      "timestamp": "2025-06-21T14:56:36.239553+00:00",
+      "stage": "physiological"
+    },
+    {
+      "timestamp": "2025-06-21T14:58:11.243962+00:00",
       "stage": "physiological"
     }
   ],
   "attitudes": {},
   "attitude_history": [
     {
-      "timestamp": "2025-06-21T00:46:13.731430+00:00",
+      "timestamp": "2025-06-21T14:56:36.251917+00:00",
+      "attitudes": {}
+    },
+    {
+      "timestamp": "2025-06-21T14:58:11.259650+00:00",
       "attitudes": {}
     }
   ],
   "emotional_state": {
     "expressions": [],
     "appraisals": [],
-    "detected_emotions": [
-      "joy",
-      "fear"
-    ]
+    "detected_emotions": []
   },
   "emotion_history": [
     {
-      "timestamp": "2025-06-21T00:46:13.741242+00:00",
+      "timestamp": "2025-06-21T14:56:36.264464+00:00",
       "state": {
         "expressions": [],
         "appraisals": [],
-        "detected_emotions": [
-          "joy",
-          "fear"
-        ]
+        "detected_emotions": []
+      }
+    },
+    {
+      "timestamp": "2025-06-21T14:58:11.275545+00:00",
+      "state": {
+        "expressions": [],
+        "appraisals": [],
+        "detected_emotions": []
       }
     }
   ]

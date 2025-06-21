@@ -1,0 +1,16 @@
+{
+  "dante_psychology": {
+    "modules": [
+      "development_module",
+      "identity_module",
+      "learning_module",
+      "memory_module",
+      "memory_strategies_module",
+      "memory_types_module",
+      "retrieval_module",
+      "working_memory_module",
+      "encoding_module"
+    ],
+    "description": "Registry of all psychology modules for Dante AI."
+  }
+}
