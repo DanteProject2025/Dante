@@ -13,6 +13,34 @@ import time
 from code_review.embed_ingest import ingest_reports
 from code_review.config import cfg  # Ensure you have a code_review/config.py with cfg defined
 
+# ---- Neural Network Growth Stubs ----
+import json
+
+NETWORK_CONNECTIONS_LOG = []
+
+def record_new_interaction(src_module, dst_module, event_type, signal_strength=1.0):
+    """
+    Log a potential neural connection between two modules.
+    """
+    entry = {
+        "from": src_module,
+        "to": dst_module,
+        "event": event_type,
+        "strength": signal_strength,
+        "timestamp": datetime.now().isoformat()
+    }
+    NETWORK_CONNECTIONS_LOG.append(entry)
+    with open("network_connections_log.json", "a") as f:
+        f.write(json.dumps(entry) + "\n")
+    print(f"[STUB] Would connect {src_module} → {dst_module} on '{event_type}' (strength={signal_strength})")
+
+def suggest_module_hooks(module_name, hook_name, reason=None):
+    """
+    Placeholder for adding hooks/callbacks to modules.
+    """
+    print(f"[STUB] Suggest adding hook '{hook_name}' to '{module_name}'. Reason: {reason or 'Future extensibility'}")
+# ---- End Neural Network Growth Stubs ----
+
 
 def connect_collection():
     chroma = chromadb.PersistentClient(path=str(cfg.cache_dir / "chroma_db"))
@@ -111,10 +139,33 @@ def auto_refactor_file(meta, model="mistral", dry_run=True):
     # Remove code fences if present
     new_code = strip_code_fences(new_code)
 
+    # === INSERT HERE: Format new_code with Black before comparing/writing ===
+    try:
+        import black
+        mode = black.Mode()
+        new_code = black.format_str(new_code, mode=mode)
+    except ImportError:
+        print("Black formatter not found; skipping code formatting.")
+
     if new_code.strip().upper() == "NO CHANGE NEEDED":
         return False, "No change needed."
     if new_code.strip() == original_code.strip():
         return False, "No substantive changes."
+
+    # --- Neural Network Refactor Logging ---
+    record_new_interaction(
+        src_module=meta.get('path', 'unknown'),
+        dst_module="refactor_system",
+        event_type="auto_refactor_applied"
+    )
+
+    if explanation and ("hook" in explanation or "event" in explanation or "callback" in explanation):
+        suggest_module_hooks(
+            module_name=meta.get('path', 'unknown'),
+            hook_name="proposed_hook_from_llm",
+            reason=explanation
+        )
+    # --- End Neural Network Refactor Logging ---
 
     if not dry_run:
         backup_file(path)
