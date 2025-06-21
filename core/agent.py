@@ -1,102 +1,94 @@
-from misc.__future__ import misc.misc.annotations
+# === FILE: core/agent.py ===
 
-import misc.misc.asyncio
-from misc.typing import AsyncGenerator, Dict, Iterable, List, Optional, Union
+import logging
+from typing import Optional, Dict, Any, List, Callable
 
-from huggingface_hub import ChatCompletionInputMessage, ChatCompletionStreamOutput, MCPClient
+from core.llm_engine import LLMEengine
+from core.dialogue_manager import DialogueManager
+from core.prompt import PromptBuilder
 
-from .._providers import PROVIDER_OR_POLICY_T
-from .constants import DEFAULT_SYSTEM_PROMPT, EXIT_LOOP_TOOLS, MAX_NUM_TURNS
+logger = logging.getLogger("dante.agent")
 
 
-class Agent(MCPClient):
+class DanteAgent:
     """
-    Implementation of a Simple Agent, which is a simple while loop built right on top of an [`MCPClient`].
-
-    <Tip warning={true}>
-
-    This class is experimental and might be subject to breaking changes in the future without prior notice.
-
-    </Tip>
-
-    Args:
-        model (`str`, *optional*):
-            The model to run inference with. Can be a model id hosted on the Hugging Face Hub, e.g. `meta-llama/Meta-Llama-3-8B-Instruct`
-            or a URL to a deployed Inference Endpoint or other local or remote endpoint.
-        servers (`Iterable[Dict]`):
-            MCP servers to connect to. Each server is a dictionary containing a `type` key and a `config` key. The `type` key can be `"stdio"` or `"sse"`, and the `config` key is a dictionary of arguments for the server.
-        provider (`str`, *optional*):
-            Name of the provider to use for inference. Defaults to "auto" i.e. the first of the providers available for the model, sorted by the user's order in https://hf.co/settings/inference-providers.
-            If model is a URL or `base_url` is passed, then `provider` is not used.
-        base_url (`str`, *optional*):
-            The base URL to run inference. Defaults to None.
-        api_key (`str`, *optional*):
-            Token to use for authentication. Will default to the locally Hugging Face saved token if not provided. You can also use your own provider API key to interact directly with the provider's service.
-        prompt (`str`, *optional*):
-            The system prompt to use for the agent. Defaults to the default system prompt in `constants.py`.
+    Advanced conversational agent for Dante.
+    - Orchestrates context, memory, LLM interaction, and tool/plugin calls.
+    - Tracks conversation state, user and system turns, and function outputs.
+    - Easily extended to handle new tool types, LLM backends, and memory logic.
     """
 
     def __init__(
         self,
-        *,
-        model: Optional[str] = None,
-        servers: Iterable[Dict],
-        provider: Optional[PROVIDER_OR_POLICY_T] = None,
-        base_url: Optional[str] = None,
-        api_key: Optional[str] = None,
-        prompt: Optional[str] = None,
+        model_name: str = "mistral",
+        engine: str = "ollama",
+        use_tools: bool = False,
+        memory_context: Optional[List[str]] = None,
+        tool_registry: Optional[Dict[str, Callable]] = None,
+        ollama_host: str = "http://localhost:11434"
     ):
-        super().__init__(model=model, provider=provider, base_url=base_url, api_key=api_key)
-        self._servers_cfg = list(servers)
-        self.messages: List[Union[Dict, ChatCompletionInputMessage]] = [
-            {"role": "system", "content": prompt or DEFAULT_SYSTEM_PROMPT}
-        ]
+        self.dialogue = DialogueManager()
+        self.llm = LLMEengine(model_name=model_name, engine=engine, ollama_host=ollama_host)
+        self.prompter = PromptBuilder(context_manager=self.dialogue.context)
+        self.memory = memory_context or []
+        self.use_tools = use_tools
+        self.tool_registry = tool_registry or {}
 
-    async def load_tools(self) -> None:
-        for cfg in self._servers_cfg:
-            await self.add_mcp_server(cfg["type"], **cfg["config"])
-
-    async def run(
-        self,
-        user_input: str,
-        *,
-        abort_event: Optional[asyncio.Event] = None,
-    ) -> AsyncGenerator[Union[ChatCompletionStreamOutput, ChatCompletionInputMessage], None]:
+    def respond(self, user_input: str) -> str:
         """
-        Run the agent with the given user input.
-
-        Args:
-            user_input (`str`):
-                The user input to run the agent with.
-            abort_event (`asyncio.Event`, *optional*):
-                An event that can be used to abort the agent. If the event is set, the agent will stop running.
+        Full-cycle conversational response.
+        - Updates context/memory
+        - Builds LLM prompt
+        - Handles function/tool-calling if requested
         """
-        self.messages.append({"role": "user", "content": user_input})
+        logger.info(f"User input: {user_input}")
+        self.memory.append(user_input)
+        self.dialogue.context.append(user_input)
+        prompt = self.prompter.build(user_input)
 
-        num_turns: int = 0
-        next_turn_should_call_tools = True
+        # Core LLM query
+        output = self.llm.query(prompt)
 
-        while True:
-            if abort_event and abort_event.is_set():
-                return
+        # Tool/function call detection (simple pattern; extend as needed)
+        if self.use_tools and output.startswith("TOOL:"):
+            tool_cmd = output[len("TOOL:"):].strip()
+            tool_name, *tool_args = tool_cmd.split()
+            if tool_name in self.tool_registry:
+                logger.info(f"Calling tool: {tool_name} with args: {tool_args}")
+                result = self.tool_registry[tool_name](*tool_args)
+                tool_output = f"[{tool_name} result]: {result}"
+                self.memory.append(tool_output)
+                return tool_output
 
-            async for item in self.process_single_turn_with_tools(
-                self.messages,
-                exit_loop_tools=EXIT_LOOP_TOOLS,
-                exit_if_first_chunk_no_tool=(num_turns > 0 and next_turn_should_call_tools),
-            ):
-                yield item
+        self.memory.append(output)
+        self.dialogue.context.append(output)
+        logger.info(f"AI response: {output}")
+        return output
 
-            num_turns += 1
-            last = self.messages[-1]
+    def add_tool(self, name: str, func: Callable):
+        """Register a new tool/plugin for invocation."""
+        self.tool_registry[name] = func
 
-            if last.get("role") == "tool" and last.get("name") in {t.function.name for t in EXIT_LOOP_TOOLS}:
-                return
+    def get_conversation(self) -> List[str]:
+        """Get all turns (memory) so far."""
+        return self.memory
 
-            if last.get("role") != "tool" and num_turns > MAX_NUM_TURNS:
-                return
+    def reset(self):
+        """Reset memory/context for new conversation."""
+        self.memory = []
+        self.dialogue.context = []
 
-            if last.get("role") != "tool" and next_turn_should_call_tools:
-                return
 
-            next_turn_should_call_tools = last.get("role") != "tool"
+# Example tool function for demonstration
+def get_time_tool(*args):
+    import datetime
+    return datetime.datetime.now().isoformat()
+
+
+# === Example usage ===
+if __name__ == "__main__":
+    agent = DanteAgent(model_name="mistral", engine="ollama", use_tools=True)
+    agent.add_tool("get_time", get_time_tool)
+    print(agent.respond("Hello Dante!"))
+    print(agent.respond("TOOL: get_time"))
+    print(agent.get_conversation())

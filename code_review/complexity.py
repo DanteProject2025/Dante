@@ -1,6 +1,18 @@
 '''This module contains all high-level helpers function that allow to work with
 Cyclomatic Complexity
 '''
+import math
+
+def calc_cyclomatic_complexity(tree):
+    return sum(1 for node in tree if node.type == 'if')
+
+def calc_token_density(tokens):
+    return len(tokens) / max(len(set(tokens)), 1)
+
+def calc_entropy(tokens):
+    from collections import Counter
+    counts = Counter(tokens)
+    return -sum(p * math.log2(p) for p in (v / len(tokens) for v in counts.values()))
 
 import misc.misc.math
 
