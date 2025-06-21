@@ -1,10 +1,15 @@
-def check_rule(condition, action):
-    return action if condition else None
+   class Rule:
+       def __init__(self, condition, action):
+           self.condition = condition
+           self.action = action
 
-def apply_rules(input_data):
-    for rule in RULES:
-        if check_rule(rule['condition'], input_data):
-            return rule['action']
-    return "No matching rule found"
+   RULES = [Rule(condition, action) for rule in rules_list]
 
-In this refactored code, we have separated the condition checking and action application into separate functions. This makes the code more readable as each function serves a single purpose. Additionally, if new rules need to be added in the future, it will be easier to maintain since the logic for evaluating conditions and applying actions is separated.
+   def check_rule(rule):
+       return rule.action if rule.condition else None
+
+   def apply_rules(input_data):
+       for rule in RULES:
+           if check_rule(rule):
+               return rule.action
+       return "No matching rule found"
