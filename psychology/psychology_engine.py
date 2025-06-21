@@ -8,9 +8,9 @@ class PsychologyEngine:
     def __init__(self, registry_path: str, rules_path: str):
         # Load registry
         cfg = json.load(open(registry_path, "r"))["dante_psychology"]
-        # Build domains from flat list, passing "" for pattern
-        self.domains = {name: DomainManager(name, "") for name in cfg["modules"]}
-        # Load rules
+        # Use "modules" if present, otherwise "registry" (to match test files)
+        module_names = cfg.get("modules") or list(cfg.get("registry", {}).keys())
+        self.domains = {name: DomainManager(name, "") for name in module_names}
         self.rules = json.load(open(rules_path, "r"))["interaction_matrix"]
         self._wire_rules()
 
