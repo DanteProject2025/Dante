@@ -10,6 +10,8 @@ from datetime import datetime, timezone
 from typing import Any, Dict, List
 
 from identity.identity import load_identity, save_identity
+from typing import Dict, Any
+from psychology.state import update_emotion_slice
 
 logger = logging.getLogger(__name__)
 UNIVERSAL_EMOTIONS = ["joy", "sadness", "anger", "fear", "surprise", "disgust"]
@@ -66,6 +68,8 @@ def integrate_emotion(reflection: str, context: Dict[str, Any]) -> Dict[str, Any
         {"timestamp": datetime.now(timezone.utc).isoformat(), "state": state.copy()}
     )
     save_identity(identity)
+        # --- New: update unified psychology state ---
+    update_emotion_slice(context or {})
     logger.debug(f"Emotional state integrated: {state}")
     return identity
 

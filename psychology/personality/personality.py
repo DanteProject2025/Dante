@@ -7,6 +7,7 @@ import logging
 from typing import Any, Dict
 
 from identity.identity import load_identity, save_identity
+from psychology.state import update_personality_slice
 
 from .behaviorist import record_reinforcement
 from .humanistic import update_self_actualization
@@ -56,3 +57,27 @@ def integrate_personality(
     # Persist changes
     save_identity(identity)
     return identity
+def integrate_personality(reflection_text: str, context: Dict[str, Any]) -> None:
+    """
+    Existing personality integration logic...
+
+    reflection_text: full reflection (for qualitative notes)
+    context: output of _parse_personality_context(...)
+    """
+    # ... your existing personality logic here ...
+
+    # --- New: update unified psychology state ---
+    notes = []
+
+    # Add a short note summarizing what changed (very lightweight, you can improve later)
+    if "reinforcement_event" in context:
+        notes.append("Reinforcement event observed in last reflection.")
+    if "situation_data" in context:
+        notes.append("Situation data updated from last reflection.")
+
+    personality_update = {
+        "traits": {},  # if you derive trait deltas, you can plug them here
+        "notes": notes,
+    }
+
+    update_personality_slice(personality_update)

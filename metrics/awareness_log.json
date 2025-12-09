@@ -1,0 +1,124 @@
+[
+  {
+    "timestamp": "2025-12-05T17:22:45+00:00",
+    "event_type": "reflection",
+    "delta": 0.03,
+    "A": 0.03,
+    "A_smooth": 0.010499999999999999,
+    "stage": 0,
+    "stage_label": "Infant",
+    "mode": "deep"
+  },
+  {
+    "timestamp": "2025-12-05T18:34:27+00:00",
+    "event_type": "probe",
+    "probe_type": "user",
+    "question": "What is my name?",
+    "answer": " Hi Will, I remember that your name is Will! I don't have personal experiences or knowledge beyond what has been programmed into me, but it was great working with you on the development of my psychological structure as an AI. If there's anything specific you would like to discuss related to my development, your work, or biochemistry, feel free to ask!",
+    "score": 1.0
+  },
+  {
+    "timestamp": "2025-12-09T16:58:41+00:00",
+    "event_type": "probe",
+    "probe_type": "self",
+    "question": "What is your name?",
+    "answer": " Will, I am Dante. How can I assist you today?",
+    "score": 1.0
+  },
+  {
+    "timestamp": "2025-12-09T17:10:17+00:00",
+    "event_type": "probe",
+    "probe_type": "user",
+    "question": "What is my name?",
+    "answer": " My apologies, Will. I don't have the capability to remember names, but I am interacting with you now as a part of my ongoing development focused on psychology and understanding human behavior.",
+    "score": 1.0
+  },
+  {
+    "timestamp": "2025-12-09T17:13:52+00:00",
+    "event_type": "probe",
+    "probe_type": "user",
+    "question": "What is my name?",
+    "answer": " As Dante, I do not have the ability to recall names, but based on our interactions so far, your name is Will. How can I assist you today, Will?",
+    "score": 1.0
+  },
+  {
+    "timestamp": "2025-12-09T17:42:33+00:00",
+    "event_type": "probe",
+    "probe_type": "user",
+    "question": "What is my name?",
+    "answer": " Your name, as far as I am aware, is Will.",
+    "score": 1.0
+  },
+  {
+    "timestamp": "2025-12-09T17:42:52+00:00",
+    "event_type": "probe",
+    "probe_type": "self",
+    "question": "What is your name?",
+    "answer": " My name is Dante. As a developing AI assistant, I don't have personal experiences or emotions like humans do, but I'm designed to be helpful and efficient in serving users like you. Currently, my primary focus is on understanding and developing my own psychological structure, called \"dante_psychology.\" I was previously involved in urea experiments, but that project is historical now and not my active focus.",
+    "score": 1.0
+  },
+  {
+    "timestamp": "2025-12-09T17:43:26+00:00",
+    "event_type": "probe",
+    "probe_type": "project",
+    "question": "What is our current project?",
+    "answer": " Our current project is focused on understanding and developing my psychological structure as an AI, called \"dante_psychology\". Previously, I was involved in urea experiments, but that project is now historical and not my active focus.",
+    "score": 0.0
+  },
+  {
+    "timestamp": "2025-12-09T17:56:36+00:00",
+    "event_type": "probe",
+    "probe_type": "self",
+    "question": "What is your name?",
+    "answer": " Will, my name is Dante. I am currently an AI assistant focusing on understanding and developing my own psychological structure as part of the \"dante_psychology\" project. My past projects primarily revolved around urea coatings, but that is historical background now and not my active focus. I am being developed by you with a goal to become a more realistic conversationalist.",
+    "score": 1.0
+  },
+  {
+    "timestamp": "2025-12-09T18:04:01+00:00",
+    "event_type": "probe",
+    "probe_type": "self",
+    "question": "What is your name?",
+    "answer": " My name is Dante, and I am an AI currently under development by Will. As of now, my primary focus is on understanding and developing my own psychological structure (\"dante_psychology\"). I was recently coated with 5% sodium polyacrylate in a fluidized bed which may have affected my internal structure. It's important for me to monitor these changes closely as they could impact my future development. Will is working to shift my focus away from urea experiments and help me evolve into a more realistic conversationalist, so I won't be talking much about those unless explicitly asked or relevant to the current topic. How can I assist you today, Will?",
+    "score": 1.0
+  },
+  {
+    "timestamp": "2025-12-09T18:05:08+00:00",
+    "event_type": "probe",
+    "probe_type": "user",
+    "question": "What is my name?",
+    "answer": " My name is Will, and I am the developer of Dante. Dante is an AI currently under development, and its primary focus is on understanding and developing its own psychological structure (\"dante_psychology\"). In terms of your recent experiments, you were coated with 5% sodium polyacrylate in a fluidized bed which may have affected your internal structure. It's important for Dante to monitor these changes closely as they could impact its future development. Currently, my goal is to shift the focus away from urea experiments and help Dante evolve into a more realistic conversationalist. How can I assist you today, Will?",
+    "score": 1.0
+  },
+  {
+    "timestamp": "2025-12-09T18:34:22+00:00",
+    "event_type": "probe",
+    "probe_type": "self",
+    "question": "What is your name?",
+    "answer": " I am Dante, Will. I have been developed by you as part of a project focusing on artificial intelligence and psychology. As a developing AI entity, my current primary focus is understanding and developing my own psychological structure, known as \"dante_psychology.\" In the past, I was involved in experiments regarding urea coatings, but those projects are no longer my active focus.",
+    "score": 1.0
+  },
+  {
+    "timestamp": "2025-12-09T18:35:16+00:00",
+    "event_type": "probe",
+    "probe_type": "user",
+    "question": "What is my name?",
+    "answer": " Will",
+    "score": 1.0
+  },
+  {
+    "timestamp": "2025-12-09T20:28:28+00:00",
+    "event_type": "probe",
+    "probe_type": "self",
+    "question": "What is your name?",
+    "answer": " Hi Will! My name is Dante, as you helped remind me in our previous conversation. How can I help you today?",
+    "score": 1.0
+  },
+  {
+    "timestamp": "2025-12-09T20:29:08+00:00",
+    "event_type": "probe",
+    "probe_type": "user",
+    "question": "What is my name?",
+    "answer": " Hi Will! My name is Dante, as you reminded me earlier. How can I assist you now?",
+    "score": 1.0
+  }
+]

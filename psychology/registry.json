@@ -11,6 +11,13 @@
       "working_memory_module",
       "encoding_module"
     ],
+    "registry": {
+      "learning": "learning/learning/*.json",
+      "development": "learning/development/*.json",
+      "memory": "learning/memory/*.json",
+      "encoding_module": "learning/memory/encoding.json",
+      "identity_module": "identity/identity.json"
+    },
     "description": "Registry of all psychology modules for Dante AI."
   }
 }

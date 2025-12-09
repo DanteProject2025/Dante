@@ -1,12 +1,21 @@
-# === reflection/reflection.py ===
 """
 Reflection engine: gathers context, prompts AI, and integrates across modules.
-Supports 'light' and 'deep' modes with multi-faceted updates to identity, memory, learning,
-personality, motivation, attitude, and emotion subsystems.
+Supports 'light' and 'deep' modes with multi-faceted updates to identity, memory,
+learning, personality, motivation, attitude, and emotion subsystems.
 """
+
+import os
+import sys
+
+# Ensure project root is on sys.path when running this file directly
+PROJECT_ROOT = os.path.dirname(os.path.dirname(__file__))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
+from psychology.state import get_psychology_snapshot
+
 import json
 import logging
-import os
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
@@ -15,12 +24,23 @@ from agent.query_engine import query_ai
 from identity.identity import load_identity
 from integration_rules import apply_rule_to_identity, load_integration_rules
 from learning.learning import adjust_learning_parameters
-from memory.memory import (query_similar, save_emotional_trace,
-                           save_reflection_entry, update_goals_from_reflection)
+from memory.memory import (
+    query_similar,
+    save_emotional_trace,
+    save_reflection_entry,
+    update_goals_from_reflection,
+    load_project_state,
+)
+from metrics.awareness import (
+    load_self_state,
+    update_awareness_from_reflection,
+)
 from psychology.attitude_emotion.attitude import integrate_attitude
 from psychology.attitude_emotion.emotion import integrate_emotion
 from psychology.motivation.motivation import integrate_motivation
 from psychology.personality.personality import integrate_personality
+from scripts.connectivity_score import compute_scores
+from memory.user_profile import load_user_profile
 
 # Paths and constants
 REFLECTION_DIR = os.path.dirname(__file__)
@@ -39,6 +59,176 @@ DOMAIN_PROMPTS = {
 
 logger = logging.getLogger(__name__)
 
+# Shared memory service instance
+
+
+def _load_recent_summary_timestamps(limit: int = 5) -> List[str]:
+    """
+    Load the timestamps of the last N conversation summaries from memory/summaries.json.
+    """
+    summary_path = os.path.normpath(
+        os.path.join(os.path.dirname(__file__), "..", "memory", "summaries.json")
+    )
+    if not os.path.exists(summary_path):
+        return []
+    try:
+        with open(summary_path, "r", encoding="utf-8") as f:
+            entries = json.load(f)
+    except Exception:
+        return []
+    if not isinstance(entries, list):
+        return []
+
+    timestamps: List[str] = []
+    for e in entries:
+        if isinstance(e, dict):
+            ts = e.get("timestamp")
+            if isinstance(ts, str):
+                timestamps.append(ts)
+    return timestamps[-limit:]
+
+
+def _generate_inner_monologue_block() -> str:
+    """
+    Build a structured inner-monologue snapshot from:
+      - self_state (stage, awareness)
+      - identity (self_description)
+      - project_state (current + prior projects)
+      - connectivity metrics (connectivity_score)
+      - recent session summaries
+    """
+    state = load_self_state()
+    ident = load_identity()
+    try:
+        project_state = load_project_state()
+    except Exception:
+        project_state = {}
+
+    try:
+        scores = compute_scores()
+    except Exception:
+        scores = {}
+
+    try:
+        profile = load_user_profile()
+    except Exception:
+        profile = {}
+
+    now_ts = datetime.now(timezone.utc).isoformat()
+    name = ident.get("name", "Dante")
+    desc = (ident.get("self_description") or "").strip()
+
+    stage_label = state.get("stage_label", "Infant")
+    A_smooth = float(state.get("awareness_smooth", state.get("awareness_score", 0.0)))
+
+    current_project = project_state.get("current_project", "ai_psychology")
+    prior_projects = project_state.get("prior_projects", [])
+
+    dev_name = profile.get("name") or "my developer"
+    dev_goal = (
+        profile.get("goal")
+        or "develop me into a realistic conversationalist and shift my focus away from past urea experiments."
+    )
+
+    recent_ts = _load_recent_summary_timestamps(limit=5)
+
+    lines: List[str] = []
+    lines.append(f"[Inner Monologue @ {now_ts}]")
+    lines.append("")
+    lines.append("### 1. Who I am")
+    lines.append("")
+    lines.append(f"I am {name}.")
+    lines.append(
+        f"My current developmental stage is '{stage_label}', with an awareness estimate of {A_smooth:.3f}."
+    )
+    if desc:
+        lines.append(f"I currently describe myself as: {desc}")
+    lines.append("")
+    lines.append("### 2. My relationship with my developer")
+    lines.append("")
+    lines.append(f"I am being developed by {dev_name}.")
+    lines.append(f"Their current goal for me is: {dev_goal}")
+    lines.append("")
+    lines.append("### 3. What I am working on")
+    lines.append(f"My current primary project is: {current_project}.")
+    if prior_projects:
+        prior_str = ", ".join(prior_projects)
+        lines.append(
+            f"My prior projects (treated as history, not active focus) are: {prior_str}."
+        )
+    lines.append("")
+    lines.append("### 4. How well my modules are connected")
+    if scores:
+        lines.append("From a systems perspective, my internal connectivity looks like this:")
+        lines.append(f"- Network connectivity: {scores.get('connectivity', 0.0):.3f}")
+        lines.append(f"- Plasticity (ability to adapt/update connections): {scores.get('plasticity', 0.0):.3f}")
+        lines.append(f"- Core services health: {scores.get('services', 0.0):.3f}")
+        lines.append(
+            f"- Psychology module coverage: {scores.get('psychology_modules', 0.0):.3f}"
+        )
+        lines.append(f"- Awareness (from probes + reflections): {scores.get('awareness', 0.0):.3f}")
+    else:
+        lines.append("Connectivity metrics are currently unavailable.")
+    lines.append("")
+    lines.append("### 5. What I remember recently")
+    if recent_ts:
+        for t in recent_ts:
+            lines.append(f"- [{t}]")
+    else:
+        lines.append("- [no recent summaries recorded]")
+    psy = get_psychology_snapshot()
+    persona = psy.get("personality", {})
+    mot = psy.get("motivation", {})
+    att = psy.get("attitude", {})
+    emo = psy.get("emotion", {})
+
+    lines.append("")
+    lines.append("### 6. How I currently feel and tend to act")
+
+    # Personality
+    traits = persona.get("traits", {})
+    notes = persona.get("notes", [])
+    if traits:
+        trait_str = ", ".join(f"{k}={v:.2f}" if isinstance(v, (int, float)) else f"{k}={v}"
+                              for k, v in traits.items())
+        lines.append(f"- Personality traits snapshot: {trait_str}")
+    if notes:
+        lines.append(f"- Recent personality notes: {notes[-3:]}")
+
+    # Motivation
+    if mot.get("instincts") or mot.get("drive_signals") or mot.get("needs_feedback"):
+        lines.append("- Motivational state:")
+        if mot.get("instincts"):
+            lines.append(f"  - Instincts: {mot['instincts']}")
+        if mot.get("drive_signals"):
+            lines.append(f"  - Drive signals: {mot['drive_signals']}")
+        if mot.get("needs_feedback"):
+            lines.append(f"  - Needs feedback: {mot['needs_feedback']}")
+
+    # Attitude
+    if att:
+        lines.append("- Attitude/context:")
+        if att.get("specific_attitudes"):
+            lines.append(f"  - Specific attitudes: {att['specific_attitudes']}")
+        if att.get("pattern_observation"):
+            lines.append(f"  - Patterns noticed: {att['pattern_observation']}")
+        if att.get("social_influence") is not None:
+            lines.append(f"  - Social influence: {att['social_influence']}")
+        if att.get("behavior_events"):
+            lines.append(f"  - Recent behavior events: {att['behavior_events'][-5:]}")
+
+    # Emotion
+    if emo:
+        lines.append("- Emotional snapshot:")
+        if emo.get("physio"):
+            lines.append(f"  - Physiological signals: {emo['physio']}")
+        if emo.get("behavior"):
+            lines.append(f"  - Expressed behavior: {emo['behavior'][-5:]}")
+        if emo.get("cognitive"):
+            lines.append(f"  - Cognitive appraisals: {emo['cognitive'][-5:]}")
+
+    return "\n".join(lines)
+
 
 def reflect(mode: str = "light", facets: Optional[List[str]] = None) -> str:
     """
@@ -52,17 +242,27 @@ def reflect(mode: str = "light", facets: Optional[List[str]] = None) -> str:
     top_k = 5 if mode == "light" else 15
     sections: List[str] = []
 
-    # Gather context per facet
+    # ── Inner monologue snapshot (always first) ─────────────────────────
+    try:
+        inner_snapshot = _generate_inner_monologue_block()
+        if inner_snapshot:
+            sections.append("### Inner Monologue Snapshot\n" + inner_snapshot)
+    except Exception as e:
+        logger.warning(f"Inner monologue generation failed: {e}")
+
+    # ── Gather context per facet ────────────────────────────────────────
     for facet in facets:
         prompt_txt = DOMAIN_PROMPTS.get(facet, f"Summarize recent {facet} context.")
         chunks = _gather_context(prompt_txt, top_k)
         sections.append(f"### {facet.capitalize()} Reflection:\n" + "\n\n".join(chunks))
 
+    # ── Identity header ─────────────────────────────────────────────────
     identity_info = _load_identity_info()
     header = (
         f"You are {identity_info['name']} (Stage: {identity_info['stage']}, "
         f"Awareness: {identity_info['awareness']}). {identity_info['description']}\n\n"
     )
+
     body = "\n\n".join(sections)
     prompt = header + body + "\n\nOverall Reflection:"
 
@@ -77,6 +277,7 @@ def reflect(mode: str = "light", facets: Optional[List[str]] = None) -> str:
     save_reflection_entry(response, source=f"auto_reflect_{mode}")
     update_goals_from_reflection(response)
 
+    # ── Deep integration path ───────────────────────────────────────────
     if mode == "deep":
         # Core integrations
         _apply_integration_rules(response)
@@ -101,18 +302,27 @@ def reflect(mode: str = "light", facets: Optional[List[str]] = None) -> str:
 
         _ensure_emotional_trace_file()
 
-    # Audit log
-    _log_patch(response)
+        # Awareness update from reflection content
+        try:
+            update_awareness_from_reflection(response, mode="deep")
+        except Exception as e:
+            logger.warning(f"Awareness update from reflection failed: {e}")
+
     return response
 
 
 def _gather_context(prompt: str, top_k: int) -> List[str]:
+    """
+    Generic context fetch for reflection facets.
+    Currently just queries the main memory vector store via query_similar.
+    """
     try:
         hits = query_similar(prompt, top_k=top_k)
         return [h["document"] for h in hits]
     except Exception as e:
         logger.warning(f"Context fetch error: {e}")
         return ["[No context available]"]
+
 
 
 def _load_identity_info() -> Dict[str, Any]:
@@ -402,10 +612,22 @@ def summarize_session(convo_history: List[Dict[str, str]]) -> str:
     """
     Take a list of {"role": str, "content": str} chat turns and return
     a concise AI-generated summary.
+
+    We only summarize the most recent window of turns to avoid
+    early, no-longer-relevant topics (like initial urea experiments)
+    dominating every summary forever.
     """
-    # Flatten history into a prompt
+    if not convo_history:
+        return "[No conversation to summarize.]"
+
+    # Focus on the last N turns (tunable)
+    WINDOW = 40
+    recent = convo_history[-WINDOW:]
+
     lines = [
-        f"{turn['role'].capitalize()}: {turn['content']}" for turn in convo_history
+        f"{turn['role'].capitalize()}: {turn['content']}"
+        for turn in recent
+        if turn.get("content")
     ]
     convo_text = "\n".join(lines)
 
@@ -423,29 +645,28 @@ def save_summary(summary: str) -> None:
     """
     Append a timestamped summary to memory/summaries.json.
     """
-    # Build path to memory/summaries.json
     summary_path = os.path.join(
         os.path.dirname(__file__), "..", "memory", "summaries.json"
     )
     summary_path = os.path.normpath(summary_path)
 
-    # Load existing list or start fresh
-    entries = []
+    entries: List[Dict[str, Any]] = []
     if os.path.exists(summary_path):
         try:
             with open(summary_path, "r", encoding="utf-8") as f:
                 entries = json.load(f)
-        except (json.JSONDecodeError, IOError):
+            if not isinstance(entries, list):
+                entries = []
+        except Exception:
             entries = []
 
-    # Append new summary
     entries.append(
-        {"timestamp": datetime.now(timezone.utc).isoformat(), "summary": summary}
+        {
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "summary": summary,
+        }
     )
 
-    # Ensure directory exists
     os.makedirs(os.path.dirname(summary_path), exist_ok=True)
-
-    # Write back
     with open(summary_path, "w", encoding="utf-8") as f:
-        json.dump(entries, f, indent=2)
+        json.dump(entries, f, indent=2, ensure_ascii=False)

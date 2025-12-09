@@ -1,8 +1,12 @@
 # === agent/query_engine.py ===
+import shutil
 import subprocess
 
 
 def query_ai(prompt: str) -> str:
+    if not shutil.which("ollama"):
+        raise RuntimeError("Ollama binary not found. Please install/configure Ollama before chatting.")
+
     print("[AI] Querying Mistral via Ollama...")
     print(f"[DEBUG] Prompt sent:\n{prompt[:200]}...")
 

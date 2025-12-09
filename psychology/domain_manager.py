@@ -74,28 +74,13 @@ class DomainManager:
                     cfg = json.load(open(path, "r"))
                     name = Path(path).stem
                     # select subclass: for memory domain, possibly specialized
-                    if self.domain == "memory":
-                        module_cls = mem_map.get(name, default_cls)
-                    else:
-                        module_cls = default_cls
-                    # Instantiate the appropriate subclass
-                    self.modules[name] = module_cls(cfg)
-                except Exception:
-                    continue
-            for path in glob.glob(pat):
-                try:
-                    cfg = json.load(open(path, "r"))
-                    name = Path(path).stem
-                    # Instantiate the appropriate subclass
+                    module_cls = mem_map.get(name, default_cls) if self.domain == "memory" else default_cls
                     self.modules[name] = module_cls(cfg)
                 except Exception:
                     continue
 
     def get_module(self, name: str) -> Module:
         return self.modules.get(name)
-
-    def all_modules(self):
-        return list(self.modules.values())
 
     def all_modules(self):
         return list(self.modules.values())

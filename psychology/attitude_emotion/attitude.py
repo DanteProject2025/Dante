@@ -7,6 +7,8 @@ from datetime import datetime, timezone
 from typing import Any, Dict
 
 from identity.identity import load_identity, save_identity
+from typing import Dict, Any
+from psychology.state import update_attitude_slice, update_motivation_slice
 
 from .attitude_behavior import process_behavior_influence
 
@@ -63,7 +65,10 @@ def integrate_attitude(reflection: str, context: Dict[str, Any]) -> Dict[str, An
             "attitudes": attitudes.copy(),
         }
     )
+    
     save_identity(identity)
+    # --- New: update unified psychology state ---
+    update_attitude_slice(context or {})
     logger.debug(f"Attitudes integrated: {attitudes}")
     return identity
 

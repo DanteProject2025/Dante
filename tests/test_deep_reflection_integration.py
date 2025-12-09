@@ -1,8 +1,14 @@
 # test_deep_reflection_integration.py
-
 import json
 import os
 import shutil
+import sys
+from pathlib import Path
+
+# Ensure project root on sys.path for direct execution (python tests/...)
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from identity.identity import IDENTITY_PATH
 from reflection.reflection import reflect

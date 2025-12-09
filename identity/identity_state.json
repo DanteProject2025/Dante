@@ -1,0 +1,1562 @@
+{
+  "name": "Dante",
+  "development_stage": "Child",
+  "self_awareness_level": 0.2839050569564959,
+  "self_description": "I am Dante, an AI assistant in developmental stage 'Infant' with an awareness score of 0.010. I am being developed by Will to explore psychology, memory, and my own internal workings.",
+  "meta": {
+    "created_at": "2025-12-05T17:38:33+00:00",
+    "last_updated": "2025-12-09T20:34:06+00:00"
+  },
+  "self_actualization": 0.16,
+  "history_self_actualization": [
+    {
+      "timestamp": "2025-12-05T17:38:33.113314+00:00",
+      "score": 0.0
+    },
+    {
+      "timestamp": "2025-12-05T17:44:20.829009+00:00",
+      "score": 0.0
+    },
+    {
+      "timestamp": "2025-12-05T17:51:54.550987+00:00",
+      "score": 0.08
+    },
+    {
+      "timestamp": "2025-12-09T17:52:33.719261+00:00",
+      "score": 0.16
+    },
+    {
+      "timestamp": "2025-12-09T18:05:50.411528+00:00",
+      "score": 0.16
+    },
+    {
+      "timestamp": "2025-12-09T18:51:54.405277+00:00",
+      "score": 0.16
+    },
+    {
+      "timestamp": "2025-12-09T19:13:02.723600+00:00",
+      "score": 0.16
+    },
+    {
+      "timestamp": "2025-12-09T19:16:58.678752+00:00",
+      "score": 0.16
+    }
+  ],
+  "self_efficacy": 0.5,
+  "traits": {
+    "openness": 0.5,
+    "conscientiousness": 0.5,
+    "extraversion": 0.6000000000000001,
+    "agreeableness": 0.5,
+    "neuroticism": 0.5
+  },
+  "motivation_history": [
+    {
+      "timestamp": "2025-12-05T17:38:33.128156+00:00",
+      "before": {
+        "instincts": null,
+        "drive_levels": null,
+        "arousal_optimal": null,
+        "needs": null,
+        "expectancy_value": null,
+        "self_determination": null,
+        "hierarchy_stage": null
+      },
+      "after": {
+        "instincts": {
+          "food": 0.0,
+          "shelter": 0.0,
+          "affiliation": 0.0,
+          "self_preservation": 0.0
+        },
+        "drive_levels": {},
+        "arousal_optimal": 0.5,
+        "needs": {
+          "physiological": 0.0,
+          "safety": 0.0,
+          "social": 0.0,
+          "esteem": 0.0,
+          "cognitive": 0.0,
+          "aesthetic": 0.0,
+          "self_actualization": 0.0
+        },
+        "expectancy_value": {},
+        "self_determination": {
+          "autonomy": 0.0,
+          "competence": 0.0,
+          "relatedness": 0.0,
+          "composite_index": 0.0
+        },
+        "hierarchy_stage": "physiological"
+      }
+    },
+    {
+      "timestamp": "2025-12-05T17:44:20.851677+00:00",
+      "before": {
+        "instincts": {
+          "food": 0.0,
+          "shelter": 0.0,
+          "affiliation": 0.0,
+          "self_preservation": 0.0
+        },
+        "drive_levels": {},
+        "arousal_optimal": 0.5,
+        "needs": {
+          "physiological": 0.0,
+          "safety": 0.0,
+          "social": 0.0,
+          "esteem": 0.0,
+          "cognitive": 0.0,
+          "aesthetic": 0.0,
+          "self_actualization": 0.0
+        },
+        "expectancy_value": {},
+        "self_determination": {
+          "autonomy": 0.0,
+          "competence": 0.0,
+          "relatedness": 0.0,
+          "composite_index": 0.0
+        },
+        "hierarchy_stage": "physiological"
+      },
+      "after": {
+        "instincts": {
+          "food": 0.0,
+          "shelter": 0.0,
+          "affiliation": 0.0,
+          "self_preservation": 0.0
+        },
+        "drive_levels": {},
+        "arousal_optimal": 0.5,
+        "needs": {
+          "physiological": 0.0,
+          "safety": 0.0,
+          "social": 0.0,
+          "esteem": 0.0,
+          "cognitive": 0.0,
+          "aesthetic": 0.0,
+          "self_actualization": 0.0
+        },
+        "expectancy_value": {},
+        "self_determination": {
+          "autonomy": 0.0,
+          "competence": 0.0,
+          "relatedness": 0.0,
+          "composite_index": 0.0
+        },
+        "hierarchy_stage": "physiological"
+      }
+    },
+    {
+      "timestamp": "2025-12-05T17:51:54.573220+00:00",
+      "before": {
+        "instincts": {
+          "food": 0.0,
+          "shelter": 0.0,
+          "affiliation": 0.0,
+          "self_preservation": 0.0
+        },
+        "drive_levels": {},
+        "arousal_optimal": 0.5,
+        "needs": {
+          "physiological": 0.0,
+          "safety": 0.0,
+          "social": 0.0,
+          "esteem": 0.0,
+          "cognitive": 0.0,
+          "aesthetic": 0.0,
+          "self_actualization": 0.0
+        },
+        "expectancy_value": {},
+        "self_determination": {
+          "autonomy": 0.0,
+          "competence": 0.0,
+          "relatedness": 0.0,
+          "composite_index": 0.0
+        },
+        "hierarchy_stage": "physiological"
+      },
+      "after": {
+        "instincts": {
+          "food": 0.0,
+          "shelter": 0.0,
+          "affiliation": 0.0,
+          "self_preservation": 0.0
+        },
+        "drive_levels": {},
+        "arousal_optimal": 0.5,
+        "needs": {
+          "physiological": 0.0,
+          "safety": 0.0,
+          "social": 0.0,
+          "esteem": 0.0,
+          "cognitive": 0.0,
+          "aesthetic": 0.0,
+          "self_actualization": 0.0
+        },
+        "expectancy_value": {},
+        "self_determination": {
+          "autonomy": 0.0,
+          "competence": 0.0,
+          "relatedness": 0.0,
+          "composite_index": 0.0
+        },
+        "hierarchy_stage": "physiological"
+      }
+    },
+    {
+      "timestamp": "2025-12-09T17:52:33.741572+00:00",
+      "before": {
+        "instincts": {
+          "food": 0.0,
+          "shelter": 0.0,
+          "affiliation": 0.0,
+          "self_preservation": 0.0
+        },
+        "drive_levels": {},
+        "arousal_optimal": 0.5,
+        "needs": {
+          "physiological": 0.0,
+          "safety": 0.0,
+          "social": 0.0,
+          "esteem": 0.0,
+          "cognitive": 0.0,
+          "aesthetic": 0.0,
+          "self_actualization": 0.0
+        },
+        "expectancy_value": {},
+        "self_determination": {
+          "autonomy": 0.0,
+          "competence": 0.0,
+          "relatedness": 0.0,
+          "composite_index": 0.0
+        },
+        "hierarchy_stage": "physiological"
+      },
+      "after": {
+        "instincts": {
+          "food": 0.0,
+          "shelter": 0.0,
+          "affiliation": 0.0,
+          "self_preservation": 0.0
+        },
+        "drive_levels": {},
+        "arousal_optimal": 0.5,
+        "needs": {
+          "physiological": 0.0,
+          "safety": 0.0,
+          "social": 0.0,
+          "esteem": 0.0,
+          "cognitive": 0.0,
+          "aesthetic": 0.0,
+          "self_actualization": 0.0
+        },
+        "expectancy_value": {},
+        "self_determination": {
+          "autonomy": 0.0,
+          "competence": 0.0,
+          "relatedness": 0.0,
+          "composite_index": 0.0
+        },
+        "hierarchy_stage": "physiological"
+      }
+    },
+    {
+      "timestamp": "2025-12-09T18:05:50.425680+00:00",
+      "before": {
+        "instincts": {
+          "food": 0.0,
+          "shelter": 0.0,
+          "affiliation": 0.0,
+          "self_preservation": 0.0
+        },
+        "drive_levels": {},
+        "arousal_optimal": 0.5,
+        "needs": {
+          "physiological": 0.0,
+          "safety": 0.0,
+          "social": 0.0,
+          "esteem": 0.0,
+          "cognitive": 0.0,
+          "aesthetic": 0.0,
+          "self_actualization": 0.0
+        },
+        "expectancy_value": {},
+        "self_determination": {
+          "autonomy": 0.0,
+          "competence": 0.0,
+          "relatedness": 0.0,
+          "composite_index": 0.0
+        },
+        "hierarchy_stage": "physiological"
+      },
+      "after": {
+        "instincts": {
+          "food": 0.0,
+          "shelter": 0.0,
+          "affiliation": 0.0,
+          "self_preservation": 0.0
+        },
+        "drive_levels": {},
+        "arousal_optimal": 0.5,
+        "needs": {
+          "physiological": 0.0,
+          "safety": 0.0,
+          "social": 0.0,
+          "esteem": 0.0,
+          "cognitive": 0.0,
+          "aesthetic": 0.0,
+          "self_actualization": 0.0
+        },
+        "expectancy_value": {},
+        "self_determination": {
+          "autonomy": 0.0,
+          "competence": 0.0,
+          "relatedness": 0.0,
+          "composite_index": 0.0
+        },
+        "hierarchy_stage": "physiological"
+      }
+    },
+    {
+      "timestamp": "2025-12-09T18:51:54.420162+00:00",
+      "before": {
+        "instincts": {
+          "food": 0.0,
+          "shelter": 0.0,
+          "affiliation": 0.0,
+          "self_preservation": 0.0
+        },
+        "drive_levels": {},
+        "arousal_optimal": 0.5,
+        "needs": {
+          "physiological": 0.0,
+          "safety": 0.0,
+          "social": 0.0,
+          "esteem": 0.0,
+          "cognitive": 0.0,
+          "aesthetic": 0.0,
+          "self_actualization": 0.0
+        },
+        "expectancy_value": {},
+        "self_determination": {
+          "autonomy": 0.0,
+          "competence": 0.0,
+          "relatedness": 0.0,
+          "composite_index": 0.0
+        },
+        "hierarchy_stage": "physiological"
+      },
+      "after": {
+        "instincts": {
+          "food": 0.0,
+          "shelter": 0.0,
+          "affiliation": 0.0,
+          "self_preservation": 0.0
+        },
+        "drive_levels": {},
+        "arousal_optimal": 0.5,
+        "needs": {
+          "physiological": 0.0,
+          "safety": 0.0,
+          "social": 0.0,
+          "esteem": 0.0,
+          "cognitive": 0.0,
+          "aesthetic": 0.0,
+          "self_actualization": 0.0
+        },
+        "expectancy_value": {},
+        "self_determination": {
+          "autonomy": 0.0,
+          "competence": 0.0,
+          "relatedness": 0.0,
+          "composite_index": 0.0
+        },
+        "hierarchy_stage": "physiological"
+      }
+    },
+    {
+      "timestamp": "2025-12-09T19:13:02.742638+00:00",
+      "before": {
+        "instincts": {
+          "food": 0.0,
+          "shelter": 0.0,
+          "affiliation": 0.0,
+          "self_preservation": 0.0
+        },
+        "drive_levels": {},
+        "arousal_optimal": 0.5,
+        "needs": {
+          "physiological": 0.0,
+          "safety": 0.0,
+          "social": 0.0,
+          "esteem": 0.0,
+          "cognitive": 0.0,
+          "aesthetic": 0.0,
+          "self_actualization": 0.0
+        },
+        "expectancy_value": {},
+        "self_determination": {
+          "autonomy": 0.0,
+          "competence": 0.0,
+          "relatedness": 0.0,
+          "composite_index": 0.0
+        },
+        "hierarchy_stage": "physiological"
+      },
+      "after": {
+        "instincts": {
+          "food": 0.0,
+          "shelter": 0.0,
+          "affiliation": 0.0,
+          "self_preservation": 0.0
+        },
+        "drive_levels": {},
+        "arousal_optimal": 0.5,
+        "needs": {
+          "physiological": 0.0,
+          "safety": 0.0,
+          "social": 0.0,
+          "esteem": 0.0,
+          "cognitive": 0.0,
+          "aesthetic": 0.0,
+          "self_actualization": 0.0
+        },
+        "expectancy_value": {},
+        "self_determination": {
+          "autonomy": 0.0,
+          "competence": 0.0,
+          "relatedness": 0.0,
+          "composite_index": 0.0
+        },
+        "hierarchy_stage": "physiological"
+      }
+    },
+    {
+      "timestamp": "2025-12-09T19:16:58.696377+00:00",
+      "before": {
+        "instincts": {
+          "food": 0.0,
+          "shelter": 0.0,
+          "affiliation": 0.0,
+          "self_preservation": 0.0
+        },
+        "drive_levels": {},
+        "arousal_optimal": 0.5,
+        "needs": {
+          "physiological": 0.0,
+          "safety": 0.0,
+          "social": 0.0,
+          "esteem": 0.0,
+          "cognitive": 0.0,
+          "aesthetic": 0.0,
+          "self_actualization": 0.0
+        },
+        "expectancy_value": {},
+        "self_determination": {
+          "autonomy": 0.0,
+          "competence": 0.0,
+          "relatedness": 0.0,
+          "composite_index": 0.0
+        },
+        "hierarchy_stage": "physiological"
+      },
+      "after": {
+        "instincts": {
+          "food": 0.0,
+          "shelter": 0.0,
+          "affiliation": 0.0,
+          "self_preservation": 0.0
+        },
+        "drive_levels": {},
+        "arousal_optimal": 0.5,
+        "needs": {
+          "physiological": 0.0,
+          "safety": 0.0,
+          "social": 0.0,
+          "esteem": 0.0,
+          "cognitive": 0.0,
+          "aesthetic": 0.0,
+          "self_actualization": 0.0
+        },
+        "expectancy_value": {},
+        "self_determination": {
+          "autonomy": 0.0,
+          "competence": 0.0,
+          "relatedness": 0.0,
+          "composite_index": 0.0
+        },
+        "hierarchy_stage": "physiological"
+      }
+    },
+    {
+      "timestamp": "2025-12-09T19:58:16.798330+00:00",
+      "before": {
+        "instincts": {
+          "food": 0.0,
+          "shelter": 0.0,
+          "affiliation": 0.0,
+          "self_preservation": 0.0
+        },
+        "drive_levels": {},
+        "arousal_optimal": 0.5,
+        "needs": {
+          "physiological": 0.0,
+          "safety": 0.0,
+          "social": 0.0,
+          "esteem": 0.0,
+          "cognitive": 0.0,
+          "aesthetic": 0.0,
+          "self_actualization": 0.0
+        },
+        "expectancy_value": {},
+        "self_determination": {
+          "autonomy": 0.0,
+          "competence": 0.0,
+          "relatedness": 0.0,
+          "composite_index": 0.0
+        },
+        "hierarchy_stage": "physiological"
+      },
+      "after": {
+        "instincts": {
+          "food": 0.0,
+          "shelter": 0.0,
+          "affiliation": 0.0,
+          "self_preservation": 0.0
+        },
+        "drive_levels": {},
+        "arousal_optimal": 0.5,
+        "needs": {
+          "physiological": 0.0,
+          "safety": 0.0,
+          "social": 0.0,
+          "esteem": 0.0,
+          "cognitive": 0.0,
+          "aesthetic": 0.0,
+          "self_actualization": 0.0
+        },
+        "expectancy_value": {},
+        "self_determination": {
+          "autonomy": 0.0,
+          "competence": 0.0,
+          "relatedness": 0.0,
+          "composite_index": 0.0
+        },
+        "hierarchy_stage": "physiological"
+      }
+    },
+    {
+      "timestamp": "2025-12-09T20:09:03.810197+00:00",
+      "before": {
+        "instincts": {
+          "food": 0.0,
+          "shelter": 0.0,
+          "affiliation": 0.0,
+          "self_preservation": 0.0
+        },
+        "drive_levels": {},
+        "arousal_optimal": 0.5,
+        "needs": {
+          "physiological": 0.0,
+          "safety": 0.0,
+          "social": 0.0,
+          "esteem": 0.0,
+          "cognitive": 0.0,
+          "aesthetic": 0.0,
+          "self_actualization": 0.0
+        },
+        "expectancy_value": {},
+        "self_determination": {
+          "autonomy": 0.0,
+          "competence": 0.0,
+          "relatedness": 0.0,
+          "composite_index": 0.0
+        },
+        "hierarchy_stage": "physiological"
+      },
+      "after": {
+        "instincts": {
+          "food": 0.0,
+          "shelter": 0.0,
+          "affiliation": 0.0,
+          "self_preservation": 0.0
+        },
+        "drive_levels": {},
+        "arousal_optimal": 0.5,
+        "needs": {
+          "physiological": 0.0,
+          "safety": 0.0,
+          "social": 0.0,
+          "esteem": 0.0,
+          "cognitive": 0.0,
+          "aesthetic": 0.0,
+          "self_actualization": 0.0
+        },
+        "expectancy_value": {},
+        "self_determination": {
+          "autonomy": 0.0,
+          "competence": 0.0,
+          "relatedness": 0.0,
+          "composite_index": 0.0
+        },
+        "hierarchy_stage": "physiological"
+      }
+    },
+    {
+      "timestamp": "2025-12-09T20:11:53.227750+00:00",
+      "before": {
+        "instincts": {
+          "food": 0.0,
+          "shelter": 0.0,
+          "affiliation": 0.0,
+          "self_preservation": 0.0
+        },
+        "drive_levels": {},
+        "arousal_optimal": 0.5,
+        "needs": {
+          "physiological": 0.0,
+          "safety": 0.0,
+          "social": 0.0,
+          "esteem": 0.0,
+          "cognitive": 0.0,
+          "aesthetic": 0.0,
+          "self_actualization": 0.0
+        },
+        "expectancy_value": {},
+        "self_determination": {
+          "autonomy": 0.0,
+          "competence": 0.0,
+          "relatedness": 0.0,
+          "composite_index": 0.0
+        },
+        "hierarchy_stage": "physiological"
+      },
+      "after": {
+        "instincts": {
+          "food": 0.0,
+          "shelter": 0.0,
+          "affiliation": 0.0,
+          "self_preservation": 0.0
+        },
+        "drive_levels": {},
+        "arousal_optimal": 0.5,
+        "needs": {
+          "physiological": 0.0,
+          "safety": 0.0,
+          "social": 0.0,
+          "esteem": 0.0,
+          "cognitive": 0.0,
+          "aesthetic": 0.0,
+          "self_actualization": 0.0
+        },
+        "expectancy_value": {},
+        "self_determination": {
+          "autonomy": 0.0,
+          "competence": 0.0,
+          "relatedness": 0.0,
+          "composite_index": 0.0
+        },
+        "hierarchy_stage": "physiological"
+      }
+    },
+    {
+      "timestamp": "2025-12-09T20:34:06.552352+00:00",
+      "before": {
+        "instincts": {
+          "food": 0.0,
+          "shelter": 0.0,
+          "affiliation": 0.0,
+          "self_preservation": 0.0
+        },
+        "drive_levels": {},
+        "arousal_optimal": 0.5,
+        "needs": {
+          "physiological": 0.0,
+          "safety": 0.0,
+          "social": 0.0,
+          "esteem": 0.0,
+          "cognitive": 0.0,
+          "aesthetic": 0.0,
+          "self_actualization": 0.0
+        },
+        "expectancy_value": {},
+        "self_determination": {
+          "autonomy": 0.0,
+          "competence": 0.0,
+          "relatedness": 0.0,
+          "composite_index": 0.0
+        },
+        "hierarchy_stage": "physiological"
+      },
+      "after": {
+        "instincts": {
+          "food": 0.0,
+          "shelter": 0.0,
+          "affiliation": 0.0,
+          "self_preservation": 0.0
+        },
+        "drive_levels": {},
+        "arousal_optimal": 0.5,
+        "needs": {
+          "physiological": 0.0,
+          "safety": 0.0,
+          "social": 0.0,
+          "esteem": 0.0,
+          "cognitive": 0.0,
+          "aesthetic": 0.0,
+          "self_actualization": 0.0
+        },
+        "expectancy_value": {},
+        "self_determination": {
+          "autonomy": 0.0,
+          "competence": 0.0,
+          "relatedness": 0.0,
+          "composite_index": 0.0
+        },
+        "hierarchy_stage": "physiological"
+      }
+    }
+  ],
+  "instincts": {
+    "food": 0.0,
+    "shelter": 0.0,
+    "affiliation": 0.0,
+    "self_preservation": 0.0
+  },
+  "instinct_history": [
+    {
+      "timestamp": "2025-12-05T17:38:33.128161+00:00",
+      "instincts": {
+        "food": 0.0,
+        "shelter": 0.0,
+        "affiliation": 0.0,
+        "self_preservation": 0.0
+      }
+    },
+    {
+      "timestamp": "2025-12-05T17:44:20.851683+00:00",
+      "instincts": {
+        "food": 0.0,
+        "shelter": 0.0,
+        "affiliation": 0.0,
+        "self_preservation": 0.0
+      }
+    },
+    {
+      "timestamp": "2025-12-05T17:51:54.573228+00:00",
+      "instincts": {
+        "food": 0.0,
+        "shelter": 0.0,
+        "affiliation": 0.0,
+        "self_preservation": 0.0
+      }
+    },
+    {
+      "timestamp": "2025-12-09T17:52:33.741584+00:00",
+      "instincts": {
+        "food": 0.0,
+        "shelter": 0.0,
+        "affiliation": 0.0,
+        "self_preservation": 0.0
+      }
+    },
+    {
+      "timestamp": "2025-12-09T18:05:50.425686+00:00",
+      "instincts": {
+        "food": 0.0,
+        "shelter": 0.0,
+        "affiliation": 0.0,
+        "self_preservation": 0.0
+      }
+    },
+    {
+      "timestamp": "2025-12-09T18:51:54.420168+00:00",
+      "instincts": {
+        "food": 0.0,
+        "shelter": 0.0,
+        "affiliation": 0.0,
+        "self_preservation": 0.0
+      }
+    },
+    {
+      "timestamp": "2025-12-09T19:13:02.742646+00:00",
+      "instincts": {
+        "food": 0.0,
+        "shelter": 0.0,
+        "affiliation": 0.0,
+        "self_preservation": 0.0
+      }
+    },
+    {
+      "timestamp": "2025-12-09T19:16:58.696384+00:00",
+      "instincts": {
+        "food": 0.0,
+        "shelter": 0.0,
+        "affiliation": 0.0,
+        "self_preservation": 0.0
+      }
+    },
+    {
+      "timestamp": "2025-12-09T19:58:16.798335+00:00",
+      "instincts": {
+        "food": 0.0,
+        "shelter": 0.0,
+        "affiliation": 0.0,
+        "self_preservation": 0.0
+      }
+    },
+    {
+      "timestamp": "2025-12-09T20:09:03.810205+00:00",
+      "instincts": {
+        "food": 0.0,
+        "shelter": 0.0,
+        "affiliation": 0.0,
+        "self_preservation": 0.0
+      }
+    },
+    {
+      "timestamp": "2025-12-09T20:11:53.227756+00:00",
+      "instincts": {
+        "food": 0.0,
+        "shelter": 0.0,
+        "affiliation": 0.0,
+        "self_preservation": 0.0
+      }
+    },
+    {
+      "timestamp": "2025-12-09T20:34:06.552358+00:00",
+      "instincts": {
+        "food": 0.0,
+        "shelter": 0.0,
+        "affiliation": 0.0,
+        "self_preservation": 0.0
+      }
+    }
+  ],
+  "drive_levels": {},
+  "drive_history": [
+    {
+      "timestamp": "2025-12-05T17:38:33.128175+00:00",
+      "drive_levels": {}
+    },
+    {
+      "timestamp": "2025-12-05T17:44:20.851702+00:00",
+      "drive_levels": {}
+    },
+    {
+      "timestamp": "2025-12-05T17:51:54.573251+00:00",
+      "drive_levels": {}
+    },
+    {
+      "timestamp": "2025-12-09T17:52:33.741618+00:00",
+      "drive_levels": {}
+    },
+    {
+      "timestamp": "2025-12-09T18:05:50.425703+00:00",
+      "drive_levels": {}
+    },
+    {
+      "timestamp": "2025-12-09T18:51:54.420183+00:00",
+      "drive_levels": {}
+    },
+    {
+      "timestamp": "2025-12-09T19:13:02.742678+00:00",
+      "drive_levels": {}
+    },
+    {
+      "timestamp": "2025-12-09T19:16:58.696404+00:00",
+      "drive_levels": {}
+    },
+    {
+      "timestamp": "2025-12-09T19:58:16.798349+00:00",
+      "drive_levels": {}
+    },
+    {
+      "timestamp": "2025-12-09T20:09:03.810227+00:00",
+      "drive_levels": {}
+    },
+    {
+      "timestamp": "2025-12-09T20:11:53.227771+00:00",
+      "drive_levels": {}
+    },
+    {
+      "timestamp": "2025-12-09T20:34:06.552373+00:00",
+      "drive_levels": {}
+    }
+  ],
+  "arousal_optimal": 0.5,
+  "arousal_history": [
+    {
+      "timestamp": "2025-12-05T17:38:33.128179+00:00",
+      "optimal": 0.5,
+      "stress": 0.0,
+      "boredom": 0.0
+    },
+    {
+      "timestamp": "2025-12-05T17:44:20.851707+00:00",
+      "optimal": 0.5,
+      "stress": 0.0,
+      "boredom": 0.0
+    },
+    {
+      "timestamp": "2025-12-05T17:51:54.573257+00:00",
+      "optimal": 0.5,
+      "stress": 0.0,
+      "boredom": 0.0
+    },
+    {
+      "timestamp": "2025-12-09T17:52:33.741628+00:00",
+      "optimal": 0.5,
+      "stress": 0.0,
+      "boredom": 0.0
+    },
+    {
+      "timestamp": "2025-12-09T18:05:50.425708+00:00",
+      "optimal": 0.5,
+      "stress": 0.0,
+      "boredom": 0.0
+    },
+    {
+      "timestamp": "2025-12-09T18:51:54.420187+00:00",
+      "optimal": 0.5,
+      "stress": 0.0,
+      "boredom": 0.0
+    },
+    {
+      "timestamp": "2025-12-09T19:13:02.742686+00:00",
+      "optimal": 0.5,
+      "stress": 0.0,
+      "boredom": 0.0
+    },
+    {
+      "timestamp": "2025-12-09T19:16:58.696409+00:00",
+      "optimal": 0.5,
+      "stress": 0.0,
+      "boredom": 0.0
+    },
+    {
+      "timestamp": "2025-12-09T19:58:16.798354+00:00",
+      "optimal": 0.5,
+      "stress": 0.0,
+      "boredom": 0.0
+    },
+    {
+      "timestamp": "2025-12-09T20:09:03.810234+00:00",
+      "optimal": 0.5,
+      "stress": 0.0,
+      "boredom": 0.0
+    },
+    {
+      "timestamp": "2025-12-09T20:11:53.227775+00:00",
+      "optimal": 0.5,
+      "stress": 0.0,
+      "boredom": 0.0
+    },
+    {
+      "timestamp": "2025-12-09T20:34:06.552378+00:00",
+      "optimal": 0.5,
+      "stress": 0.0,
+      "boredom": 0.0
+    }
+  ],
+  "needs": {
+    "physiological": 0.0,
+    "safety": 0.0,
+    "social": 0.0,
+    "esteem": 0.0,
+    "cognitive": 0.0,
+    "aesthetic": 0.0,
+    "self_actualization": 0.0
+  },
+  "needs_history": [
+    {
+      "timestamp": "2025-12-05T17:38:33.128183+00:00",
+      "needs": {
+        "physiological": 0.0,
+        "safety": 0.0,
+        "social": 0.0,
+        "esteem": 0.0,
+        "cognitive": 0.0,
+        "aesthetic": 0.0,
+        "self_actualization": 0.0
+      },
+      "unmet_deficiency": [
+        "physiological",
+        "safety",
+        "social",
+        "esteem"
+      ]
+    },
+    {
+      "timestamp": "2025-12-05T17:44:20.851713+00:00",
+      "needs": {
+        "physiological": 0.0,
+        "safety": 0.0,
+        "social": 0.0,
+        "esteem": 0.0,
+        "cognitive": 0.0,
+        "aesthetic": 0.0,
+        "self_actualization": 0.0
+      },
+      "unmet_deficiency": [
+        "physiological",
+        "safety",
+        "social",
+        "esteem"
+      ]
+    },
+    {
+      "timestamp": "2025-12-05T17:51:54.573264+00:00",
+      "needs": {
+        "physiological": 0.0,
+        "safety": 0.0,
+        "social": 0.0,
+        "esteem": 0.0,
+        "cognitive": 0.0,
+        "aesthetic": 0.0,
+        "self_actualization": 0.0
+      },
+      "unmet_deficiency": [
+        "physiological",
+        "safety",
+        "social",
+        "esteem"
+      ]
+    },
+    {
+      "timestamp": "2025-12-09T17:52:33.741639+00:00",
+      "needs": {
+        "physiological": 0.0,
+        "safety": 0.0,
+        "social": 0.0,
+        "esteem": 0.0,
+        "cognitive": 0.0,
+        "aesthetic": 0.0,
+        "self_actualization": 0.0
+      },
+      "unmet_deficiency": [
+        "physiological",
+        "safety",
+        "social",
+        "esteem"
+      ]
+    },
+    {
+      "timestamp": "2025-12-09T18:05:50.425713+00:00",
+      "needs": {
+        "physiological": 0.0,
+        "safety": 0.0,
+        "social": 0.0,
+        "esteem": 0.0,
+        "cognitive": 0.0,
+        "aesthetic": 0.0,
+        "self_actualization": 0.0
+      },
+      "unmet_deficiency": [
+        "physiological",
+        "safety",
+        "social",
+        "esteem"
+      ]
+    },
+    {
+      "timestamp": "2025-12-09T18:51:54.420192+00:00",
+      "needs": {
+        "physiological": 0.0,
+        "safety": 0.0,
+        "social": 0.0,
+        "esteem": 0.0,
+        "cognitive": 0.0,
+        "aesthetic": 0.0,
+        "self_actualization": 0.0
+      },
+      "unmet_deficiency": [
+        "physiological",
+        "safety",
+        "social",
+        "esteem"
+      ]
+    },
+    {
+      "timestamp": "2025-12-09T19:13:02.742692+00:00",
+      "needs": {
+        "physiological": 0.0,
+        "safety": 0.0,
+        "social": 0.0,
+        "esteem": 0.0,
+        "cognitive": 0.0,
+        "aesthetic": 0.0,
+        "self_actualization": 0.0
+      },
+      "unmet_deficiency": [
+        "physiological",
+        "safety",
+        "social",
+        "esteem"
+      ]
+    },
+    {
+      "timestamp": "2025-12-09T19:16:58.696414+00:00",
+      "needs": {
+        "physiological": 0.0,
+        "safety": 0.0,
+        "social": 0.0,
+        "esteem": 0.0,
+        "cognitive": 0.0,
+        "aesthetic": 0.0,
+        "self_actualization": 0.0
+      },
+      "unmet_deficiency": [
+        "physiological",
+        "safety",
+        "social",
+        "esteem"
+      ]
+    },
+    {
+      "timestamp": "2025-12-09T19:58:16.798359+00:00",
+      "needs": {
+        "physiological": 0.0,
+        "safety": 0.0,
+        "social": 0.0,
+        "esteem": 0.0,
+        "cognitive": 0.0,
+        "aesthetic": 0.0,
+        "self_actualization": 0.0
+      },
+      "unmet_deficiency": [
+        "physiological",
+        "safety",
+        "social",
+        "esteem"
+      ]
+    },
+    {
+      "timestamp": "2025-12-09T20:09:03.810240+00:00",
+      "needs": {
+        "physiological": 0.0,
+        "safety": 0.0,
+        "social": 0.0,
+        "esteem": 0.0,
+        "cognitive": 0.0,
+        "aesthetic": 0.0,
+        "self_actualization": 0.0
+      },
+      "unmet_deficiency": [
+        "physiological",
+        "safety",
+        "social",
+        "esteem"
+      ]
+    },
+    {
+      "timestamp": "2025-12-09T20:11:53.227780+00:00",
+      "needs": {
+        "physiological": 0.0,
+        "safety": 0.0,
+        "social": 0.0,
+        "esteem": 0.0,
+        "cognitive": 0.0,
+        "aesthetic": 0.0,
+        "self_actualization": 0.0
+      },
+      "unmet_deficiency": [
+        "physiological",
+        "safety",
+        "social",
+        "esteem"
+      ]
+    },
+    {
+      "timestamp": "2025-12-09T20:34:06.552388+00:00",
+      "needs": {
+        "physiological": 0.0,
+        "safety": 0.0,
+        "social": 0.0,
+        "esteem": 0.0,
+        "cognitive": 0.0,
+        "aesthetic": 0.0,
+        "self_actualization": 0.0
+      },
+      "unmet_deficiency": [
+        "physiological",
+        "safety",
+        "social",
+        "esteem"
+      ]
+    }
+  ],
+  "expectancy_value": {},
+  "expectancy_history": [
+    {
+      "timestamp": "2025-12-05T17:38:33.128192+00:00",
+      "profile": {}
+    },
+    {
+      "timestamp": "2025-12-05T17:44:20.851727+00:00",
+      "profile": {}
+    },
+    {
+      "timestamp": "2025-12-05T17:51:54.573279+00:00",
+      "profile": {}
+    },
+    {
+      "timestamp": "2025-12-09T17:52:33.741662+00:00",
+      "profile": {}
+    },
+    {
+      "timestamp": "2025-12-09T18:05:50.425723+00:00",
+      "profile": {}
+    },
+    {
+      "timestamp": "2025-12-09T18:51:54.420204+00:00",
+      "profile": {}
+    },
+    {
+      "timestamp": "2025-12-09T19:13:02.742706+00:00",
+      "profile": {}
+    },
+    {
+      "timestamp": "2025-12-09T19:16:58.696425+00:00",
+      "profile": {}
+    },
+    {
+      "timestamp": "2025-12-09T19:58:16.798369+00:00",
+      "profile": {}
+    },
+    {
+      "timestamp": "2025-12-09T20:09:03.810250+00:00",
+      "profile": {}
+    },
+    {
+      "timestamp": "2025-12-09T20:11:53.227790+00:00",
+      "profile": {}
+    },
+    {
+      "timestamp": "2025-12-09T20:34:06.552397+00:00",
+      "profile": {}
+    }
+  ],
+  "self_determination": {
+    "autonomy": 0.0,
+    "competence": 0.0,
+    "relatedness": 0.0,
+    "composite_index": 0.0
+  },
+  "sd_history": [
+    {
+      "timestamp": "2025-12-05T17:38:33.128195+00:00",
+      "sd": {
+        "autonomy": 0.0,
+        "competence": 0.0,
+        "relatedness": 0.0,
+        "composite_index": 0.0
+      }
+    },
+    {
+      "timestamp": "2025-12-05T17:44:20.851730+00:00",
+      "sd": {
+        "autonomy": 0.0,
+        "competence": 0.0,
+        "relatedness": 0.0,
+        "composite_index": 0.0
+      }
+    },
+    {
+      "timestamp": "2025-12-05T17:51:54.573282+00:00",
+      "sd": {
+        "autonomy": 0.0,
+        "competence": 0.0,
+        "relatedness": 0.0,
+        "composite_index": 0.0
+      }
+    },
+    {
+      "timestamp": "2025-12-09T17:52:33.741667+00:00",
+      "sd": {
+        "autonomy": 0.0,
+        "competence": 0.0,
+        "relatedness": 0.0,
+        "composite_index": 0.0
+      }
+    },
+    {
+      "timestamp": "2025-12-09T18:05:50.425726+00:00",
+      "sd": {
+        "autonomy": 0.0,
+        "competence": 0.0,
+        "relatedness": 0.0,
+        "composite_index": 0.0
+      }
+    },
+    {
+      "timestamp": "2025-12-09T18:51:54.420206+00:00",
+      "sd": {
+        "autonomy": 0.0,
+        "competence": 0.0,
+        "relatedness": 0.0,
+        "composite_index": 0.0
+      }
+    },
+    {
+      "timestamp": "2025-12-09T19:13:02.742709+00:00",
+      "sd": {
+        "autonomy": 0.0,
+        "competence": 0.0,
+        "relatedness": 0.0,
+        "composite_index": 0.0
+      }
+    },
+    {
+      "timestamp": "2025-12-09T19:16:58.696428+00:00",
+      "sd": {
+        "autonomy": 0.0,
+        "competence": 0.0,
+        "relatedness": 0.0,
+        "composite_index": 0.0
+      }
+    },
+    {
+      "timestamp": "2025-12-09T19:58:16.798371+00:00",
+      "sd": {
+        "autonomy": 0.0,
+        "competence": 0.0,
+        "relatedness": 0.0,
+        "composite_index": 0.0
+      }
+    },
+    {
+      "timestamp": "2025-12-09T20:09:03.810253+00:00",
+      "sd": {
+        "autonomy": 0.0,
+        "competence": 0.0,
+        "relatedness": 0.0,
+        "composite_index": 0.0
+      }
+    },
+    {
+      "timestamp": "2025-12-09T20:11:53.227792+00:00",
+      "sd": {
+        "autonomy": 0.0,
+        "competence": 0.0,
+        "relatedness": 0.0,
+        "composite_index": 0.0
+      }
+    },
+    {
+      "timestamp": "2025-12-09T20:34:06.552399+00:00",
+      "sd": {
+        "autonomy": 0.0,
+        "competence": 0.0,
+        "relatedness": 0.0,
+        "composite_index": 0.0
+      }
+    }
+  ],
+  "hierarchy_stage": "physiological",
+  "hierarchy_history": [
+    {
+      "timestamp": "2025-12-05T17:38:33.128203+00:00",
+      "stage": "physiological"
+    },
+    {
+      "timestamp": "2025-12-05T17:44:20.851741+00:00",
+      "stage": "physiological"
+    },
+    {
+      "timestamp": "2025-12-05T17:51:54.573301+00:00",
+      "stage": "physiological"
+    },
+    {
+      "timestamp": "2025-12-09T17:52:33.741689+00:00",
+      "stage": "physiological"
+    },
+    {
+      "timestamp": "2025-12-09T18:05:50.425736+00:00",
+      "stage": "physiological"
+    },
+    {
+      "timestamp": "2025-12-09T18:51:54.420216+00:00",
+      "stage": "physiological"
+    },
+    {
+      "timestamp": "2025-12-09T19:13:02.742729+00:00",
+      "stage": "physiological"
+    },
+    {
+      "timestamp": "2025-12-09T19:16:58.696439+00:00",
+      "stage": "physiological"
+    },
+    {
+      "timestamp": "2025-12-09T19:58:16.798381+00:00",
+      "stage": "physiological"
+    },
+    {
+      "timestamp": "2025-12-09T20:09:03.810264+00:00",
+      "stage": "physiological"
+    },
+    {
+      "timestamp": "2025-12-09T20:11:53.227801+00:00",
+      "stage": "physiological"
+    },
+    {
+      "timestamp": "2025-12-09T20:34:06.552409+00:00",
+      "stage": "physiological"
+    }
+  ],
+  "attitudes": {},
+  "attitude_history": [
+    {
+      "timestamp": "2025-12-05T17:38:33.141568+00:00",
+      "attitudes": {}
+    },
+    {
+      "timestamp": "2025-12-05T17:44:20.874667+00:00",
+      "attitudes": {}
+    },
+    {
+      "timestamp": "2025-12-05T17:51:54.591197+00:00",
+      "attitudes": {}
+    },
+    {
+      "timestamp": "2025-12-09T17:52:33.767860+00:00",
+      "attitudes": {}
+    },
+    {
+      "timestamp": "2025-12-09T18:05:50.440781+00:00",
+      "attitudes": {}
+    },
+    {
+      "timestamp": "2025-12-09T18:51:54.438383+00:00",
+      "attitudes": {}
+    },
+    {
+      "timestamp": "2025-12-09T19:13:02.768852+00:00",
+      "attitudes": {}
+    },
+    {
+      "timestamp": "2025-12-09T19:16:58.717891+00:00",
+      "attitudes": {}
+    },
+    {
+      "timestamp": "2025-12-09T19:58:16.830334+00:00",
+      "attitudes": {}
+    },
+    {
+      "timestamp": "2025-12-09T20:09:03.850836+00:00",
+      "attitudes": {}
+    },
+    {
+      "timestamp": "2025-12-09T20:11:53.262786+00:00",
+      "attitudes": {}
+    },
+    {
+      "timestamp": "2025-12-09T20:34:06.580370+00:00",
+      "attitudes": {}
+    }
+  ],
+  "emotional_state": {
+    "expressions": [],
+    "appraisals": [],
+    "detected_emotions": []
+  },
+  "emotion_history": [
+    {
+      "timestamp": "2025-12-05T17:38:33.158861+00:00",
+      "state": {
+        "expressions": [],
+        "appraisals": [],
+        "detected_emotions": []
+      }
+    },
+    {
+      "timestamp": "2025-12-05T17:44:20.896304+00:00",
+      "state": {
+        "expressions": [],
+        "appraisals": [],
+        "detected_emotions": []
+      }
+    },
+    {
+      "timestamp": "2025-12-05T17:51:54.607401+00:00",
+      "state": {
+        "expressions": [],
+        "appraisals": [],
+        "detected_emotions": []
+      }
+    },
+    {
+      "timestamp": "2025-12-09T17:52:33.788434+00:00",
+      "state": {
+        "expressions": [],
+        "appraisals": [],
+        "detected_emotions": []
+      }
+    },
+    {
+      "timestamp": "2025-12-09T18:05:50.459637+00:00",
+      "state": {
+        "expressions": [],
+        "appraisals": [],
+        "detected_emotions": []
+      }
+    },
+    {
+      "timestamp": "2025-12-09T18:51:54.458826+00:00",
+      "state": {
+        "expressions": [],
+        "appraisals": [],
+        "detected_emotions": []
+      }
+    },
+    {
+      "timestamp": "2025-12-09T19:13:02.794852+00:00",
+      "state": {
+        "expressions": [],
+        "appraisals": [],
+        "detected_emotions": []
+      }
+    },
+    {
+      "timestamp": "2025-12-09T19:16:58.732404+00:00",
+      "state": {
+        "expressions": [],
+        "appraisals": [],
+        "detected_emotions": []
+      }
+    },
+    {
+      "timestamp": "2025-12-09T19:58:16.844395+00:00",
+      "state": {
+        "expressions": [],
+        "appraisals": [],
+        "detected_emotions": []
+      }
+    },
+    {
+      "timestamp": "2025-12-09T20:09:03.870422+00:00",
+      "state": {
+        "expressions": [],
+        "appraisals": [],
+        "detected_emotions": []
+      }
+    },
+    {
+      "timestamp": "2025-12-09T20:11:53.280882+00:00",
+      "state": {
+        "expressions": [],
+        "appraisals": [],
+        "detected_emotions": []
+      }
+    },
+    {
+      "timestamp": "2025-12-09T20:34:06.595737+00:00",
+      "state": {
+        "expressions": [],
+        "appraisals": [],
+        "detected_emotions": []
+      }
+    }
+  ]
+}

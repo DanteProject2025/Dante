@@ -8,6 +8,8 @@ from datetime import datetime, timezone
 from typing import Any, Dict
 
 from identity.identity import load_identity, save_identity
+from typing import Dict, Any
+from psychology.state import update_motivation_slice
 
 from .drive_arousal import compute_optimal_arousal, update_drive_levels
 from .expectancy_value import apply_expectancy_value
@@ -73,7 +75,8 @@ def integrate_motivation(events: Dict[str, Any]) -> Dict[str, Any]:
         "hierarchy_stage": identity.get("hierarchy_stage"),
     }
     history.append(snapshot)
-
+    # --- New: update unified psychology state ---
+    update_motivation_slice(events or {})
     save_identity(identity)
     return identity
 
